@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第II編 パラメータシート — Microsoft Configuration Manager</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="doc">
+
+<nav class="nav">
+  <a href="index.html">表紙・構成</a>
+  <a href="01_technical_spec.html">第I編 技術仕様書</a>
+  <a href="02_parameter_sheet.html" class="current">第II編 パラメータシート</a>
+  <a href="03_source_list.html">別冊 出典一覧表</a>
+</nav>
+
+<div class="docmeta">
+  <p class="kicker">DOCUMENT II / PARAMETER SHEET</p>
+  <h1>Microsoft Configuration Manager<br>（current branch）パラメータシート</h1>
+  <table>
+    <tr><th>文書番号</th><td>MCM-PARAM-2026-01（v1.0）</td></tr>
+    <tr><th>作成日</th><td>2026-09-19</td></tr>
+    <tr><th>収録件数</th><td>19 区分・626 パラメータ</td></tr>
+    <tr><th>列の意味</th><td>ID／パラメータ／既定値／設定可能範囲・上限／単位／適用スコープ／出典（別冊の出典 ID）</td></tr>
+    <tr><th>凡例</th><td><span class="tag dt">変更不可</span> 設定変更できない値　<span class="tag dt">未確認</span> 公式ドキュメントで原文を確認できていない値　<span class="tag na">非サポート</span> サポートされない構成　「—」該当なし・既定値なし</td></tr>
+  </table>
+</div>
+
+<div class="filter">
+  <input id="q" type="search" placeholder="キーワード検索（例：120、TPM、WSUS、CMG、メンテナンス、8530）">
+  <select id="grp">
+    <option value="">すべての区分</option>
+    <option value="VER">VER｜バージョン・サービシング・ライフサイクル</option>
+    <option value="CFG">CFG｜サポート構成（OS・SQL・ADK・コンソール）</option>
+    <option value="PRQ">PRQ｜前提コンポーネント・インストール要件</option>
+    <option value="SCL">SCL｜規模・スケール上限</option>
+    <option value="HWR">HWR｜推奨ハードウェア・ディスク</option>
+    <option value="PRT">PRT｜ポート・通信経路</option>
+    <option value="NET">NET｜インターネットエンドポイント・プロキシ</option>
+    <option value="BND">BND｜境界・境界グループ</option>
+    <option value="DSC">DSC｜探索（ディスカバリ）</option>
+    <option value="CLI">CLI｜クライアント展開・ccmsetup</option>
+    <option value="CST">CST｜クライアント設定</option>
+    <option value="COL">COL｜コレクション・メンテナンスウィンドウ</option>
+    <option value="CNT">CNT｜コンテンツ管理・配布ポイント</option>
+    <option value="APP">APP｜アプリ・スクリプト・CMPivot</option>
+    <option value="SUM">SUM｜ソフトウェア更新管理</option>
+    <option value="OSD">OSD｜OS 展開</option>
+    <option value="CLD">CLD｜クラウド接続（CMG・共同管理・テナントアタッチ）</option>
+    <option value="SEC">SEC｜セキュリティ・RBAC・アカウント</option>
+    <option value="OPS">OPS｜運用・保守・可用性</option>
+  </select>
+  <span class="count" id="count"></span>
+</div>
+
+<div class="tbl-wrap">
+<table class="tbl" id="ps">
+<thead>
+<tr>
+  <th style="width:82px">ID</th>
+  <th style="width:250px">パラメータ</th>
+  <th style="width:140px">既定値</th>
+  <th>設定可能範囲・上限</th>
+  <th style="width:70px">単位</th>
+  <th style="width:120px">適用スコープ</th>
+  <th style="width:72px">出典</th>
+</tr>
+</thead>
+<tbody>
+
+<tr class="grp"><td colspan="7">VER｜バージョン・サービシング・ライフサイクル（30 件）</td></tr>
+<tr><td class="id">VER-001</td><td>current branch 各版のサポート期間</td><td>—</td><td>GA から 18 か月</td><td>か月</td><td>サイト</td><td class="src">S-14</td></tr>
+<tr><td class="id">VER-002</td><td>更新のリリース頻度</td><td>—</td><td>年に数回（a few times per year）</td><td>—</td><td>製品</td><td class="src">S-14</td></tr>
+<tr><td class="id">VER-003</td><td>サービシングフェーズ</td><td>—</td><td>Security and Critical Updates（最新版のみ）／Security Updates (Only)（旧版）</td><td>—</td><td>サイト</td><td class="src">S-14</td></tr>
+<tr><td class="id">VER-004</td><td>クリティカル更新の受領条件</td><td>—</td><td><strong>最新の current branch を導入していること</strong></td><td>—</td><td>サイト</td><td class="src">S-14</td></tr>
+<tr><td class="id">VER-005</td><td>バージョン 2603 のビルド番号</td><td>—</td><td>5.00.9146.1000</td><td>—</td><td>サイト</td><td class="src">S-13</td></tr>
+<tr><td class="id">VER-006</td><td>バージョン 2603 の提供開始日</td><td>—</td><td>2026-05-05</td><td>日付</td><td>サイト</td><td class="src">S-13</td></tr>
+<tr><td class="id">VER-007</td><td>バージョン 2603 のサポート終了日</td><td>—</td><td>2027-11-05</td><td>日付</td><td>サイト</td><td class="src">S-13</td></tr>
+<tr><td class="id">VER-008</td><td>2603 を適用できる元バージョン</td><td>—</td><td>2409 以降</td><td>—</td><td>サイト</td><td class="src">S-18</td></tr>
+<tr><td class="id">VER-009</td><td>バージョン 2509 のビルド番号</td><td>—</td><td>5.00.9141</td><td>—</td><td>サイト</td><td class="src">S-13</td></tr>
+<tr><td class="id">VER-010</td><td>バージョン 2509 の提供開始日</td><td>—</td><td>2025-11-12</td><td>日付</td><td>サイト</td><td class="src">S-13</td></tr>
+<tr><td class="id">VER-011</td><td>バージョン 2509 のサポート終了日</td><td>—</td><td>2027-05-12</td><td>日付</td><td>サイト</td><td class="src">S-13</td></tr>
+<tr><td class="id">VER-012</td><td>2509 を適用できる元バージョン</td><td>—</td><td>2403 以降</td><td>—</td><td>サイト</td><td class="src">S-19</td></tr>
+<tr><td class="id">VER-013</td><td>現行のベースライン版</td><td>—</td><td>2509（2603 はベースラインではない）</td><td>—</td><td>サイト</td><td class="src">S-13</td></tr>
+<tr><td class="id">VER-014</td><td>バージョン 2503 のビルド番号</td><td>—</td><td>5.00.9135</td><td>—</td><td>サイト</td><td class="src">S-13</td></tr>
+<tr><td class="id">VER-015</td><td>バージョン 2503 のサポート終了日</td><td>—</td><td><strong>2026-09-30</strong></td><td>日付</td><td>サイト</td><td class="src">S-13</td></tr>
+<tr><td class="id">VER-016</td><td>バージョン 2409 のサポート終了日</td><td>—</td><td>2026-06-04（<span class="tag na">終了済</span>）</td><td>日付</td><td>サイト</td><td class="src">S-13</td></tr>
+<tr><td class="id">VER-017</td><td>バージョン 2403 のサポート終了日</td><td>—</td><td>2025-10-22（<span class="tag na">終了済</span>）</td><td>日付</td><td>サイト</td><td class="src">S-13</td></tr>
+<tr><td class="id">VER-018</td><td>評価版の使用可能期間</td><td>—</td><td>180 日。ライセンス版へのアップグレード可</td><td>日</td><td>サイト</td><td class="src">S-15</td></tr>
+<tr><td class="id">VER-019</td><td>テクニカルプレビューのクライアント上限</td><td>—</td><td>10</td><td>台</td><td>サイト</td><td class="src">S-15</td></tr>
+<tr><td class="id">VER-020</td><td>テクニカルプレビューのサイト構成</td><td>—</td><td>単一プライマリサイトのみ</td><td>—</td><td>サイト</td><td class="src">S-15</td></tr>
+<tr><td class="id">VER-021</td><td>LTSB のベースバージョン</td><td>—</td><td>1606</td><td>—</td><td>サイト</td><td class="src">S-15</td></tr>
+<tr><td class="id">VER-022</td><td>LTSB のサポート期間</td><td>—</td><td>GA（2016 年 10 月）から 10 年間のクリティカルセキュリティ更新</td><td>年</td><td>サイト</td><td class="src">S-15</td></tr>
+<tr><td class="id">VER-023</td><td>LTSB へ切り替えられる SA 失効日</td><td>—</td><td>2016-10-01 より後に失効した場合</td><td>日付</td><td>ライセンス</td><td class="src">S-16</td></tr>
+<tr><td class="id">VER-024</td><td>階層内のブランチ混在</td><td>—</td><td><span class="tag na">非サポート</span>（全サイト同一ブランチ）</td><td>—</td><td>階層</td><td class="src">S-15</td></tr>
+<tr><td class="id">VER-025</td><td>current branch から LTSB への変換</td><td>—</td><td><span class="tag na">不可</span>。アンインストール後に LTSB を新規導入する</td><td>—</td><td>サイト</td><td class="src">S-15</td></tr>
+<tr><td class="id">VER-026</td><td>サービス接続ポイントの同期頻度（オンライン）</td><td>1 日 1 回</td><td>自動（Microsoft クラウドと毎日同期）</td><td>回/日</td><td>階層</td><td class="src">S-13</td></tr>
+<tr><td class="id">VER-027</td><td>更新適用時の子プライマリサイト</td><td>自動適用</td><td>サービスウィンドウでタイミングを制御可能</td><td>—</td><td>階層</td><td class="src">S-13</td></tr>
+<tr><td class="id">VER-028</td><td>セカンダリサイトの更新</td><td>手動</td><td><strong>自動更新されない</strong>。コンソールから手動で開始</td><td>—</td><td>サイト</td><td class="src">S-13</td></tr>
+<tr><td class="id">VER-029</td><td>CD.Latest からの新規階層構築</td><td>—</td><td><span class="tag na">不可</span>（復旧と追加サイト構築には使用可）</td><td>—</td><td>サイト</td><td class="src">S-13</td></tr>
+<tr><td class="id">VER-030</td><td>ConfigMgr が含まれるライセンス</td><td>—</td><td>Intune USL／EMS E3・E5／M365 E3・E5・F3。<strong>M365 Business Premium には含まれない</strong></td><td>—</td><td>ライセンス</td><td class="src">S-16</td></tr>
+
+<tr class="grp"><td colspan="7">CFG｜サポート構成（OS・SQL・ADK・コンソール）（42 件）</td></tr>
+<tr><td class="id">CFG-001</td><td>サイトサーバーの OS（CAS／プライマリ／セカンダリ）</td><td>—</td><td>Windows Server 2016／2019／2022／2025</td><td>—</td><td>サイトサーバー</td><td class="src">S-02</td></tr>
+<tr><td class="id">CFG-002</td><td>Windows Server 2025 のエディション</td><td>—</td><td>Datacenter: Azure Edition、Standard、Datacenter</td><td>—</td><td>サイトサーバー</td><td class="src">S-02</td></tr>
+<tr><td class="id">CFG-003</td><td>Windows Server 2012／2012 R2</td><td>—</td><td><span class="tag na">非サポート</span>（2023-10-10 に ESU フェーズへ移行）</td><td>—</td><td>サイトサーバー</td><td class="src">S-02</td></tr>
+<tr><td class="id">CFG-004</td><td>サポート終了 OS 検出時の挙動（2309）</td><td>—</td><td>サイトアップグレード時に通知</td><td>—</td><td>サイト</td><td class="src">S-02</td></tr>
+<tr><td class="id">CFG-005</td><td>サポート終了 OS 検出時の挙動（2403 以降）</td><td>—</td><td><strong>サイトアップグレードをブロック</strong></td><td>—</td><td>サイト</td><td class="src">S-02</td></tr>
+<tr><td class="id">CFG-006</td><td>サイトシステムサーバーのアーキテクチャ</td><td>—</td><td>64 ビット必須（例外：一部 32 ビット OS の配布ポイント）</td><td>—</td><td>サイトシステム</td><td class="src">S-08</td></tr>
+<tr><td class="id">CFG-007</td><td>Server Core 上のサイトシステム</td><td>—</td><td><span class="tag na">非サポート</span>（例外：配布ポイント）</td><td>—</td><td>サイトシステム</td><td class="src">S-08</td></tr>
+<tr><td class="id">CFG-008</td><td>Server Core 配布ポイントがサポートする OS</td><td>—</td><td>Windows Server 2025／2022／2019／2016、version 1809／1803／1709</td><td>—</td><td>配布ポイント</td><td class="src">S-02</td></tr>
+<tr><td class="id">CFG-009</td><td>クライアント OS 上の配布ポイント</td><td>—</td><td>Windows 11／Windows 10（x86・x64）</td><td>—</td><td>配布ポイント</td><td class="src">S-02</td></tr>
+<tr><td class="id">CFG-010</td><td>クライアント OS／Server Core 配布ポイントの制限</td><td>—</td><td>既定の WDS による PXE・マルチキャストは<span class="tag na">非サポート</span>。WDS なし PXE レスポンダーのみ可</td><td>—</td><td>配布ポイント</td><td class="src">S-02</td></tr>
+<tr><td class="id">CFG-011</td><td>サイトデータベースサーバーと RODC</td><td>—</td><td><span class="tag na">非サポート</span></td><td>—</td><td>DB サーバー</td><td class="src">S-02</td></tr>
+<tr><td class="id">CFG-012</td><td>セカンダリサイトサーバーとドメインコントローラー</td><td>—</td><td><span class="tag na">非サポート</span>（いかなる DC 上でも不可）</td><td>—</td><td>サイトサーバー</td><td class="src">S-02</td></tr>
+<tr><td class="id">CFG-013</td><td>クライアント OS（Windows 11）</td><td>—</td><td>2107 以降でサポート。Enterprise／Pro／Education／Pro Education／Pro for Workstation</td><td>—</td><td>クライアント</td><td class="src">S-03／S-04</td></tr>
+<tr><td class="id">CFG-014</td><td>Windows 11 25H2（10.0.26200）</td><td>—</td><td>2509 以降でサポート（2503 は非サポート）</td><td>—</td><td>クライアント</td><td class="src">S-04</td></tr>
+<tr><td class="id">CFG-015</td><td>Windows 11 24H2（10.0.26100）</td><td>—</td><td>2503／2509／2603 でサポート</td><td>—</td><td>クライアント</td><td class="src">S-04</td></tr>
+<tr><td class="id">CFG-016</td><td>Windows 11 23H2（10.0.22631）</td><td>—</td><td>2503／2509／2603 でサポート</td><td>—</td><td>クライアント</td><td class="src">S-04</td></tr>
+<tr><td class="id">CFG-017</td><td>Windows 11 の識別方法</td><td>—</td><td>Operating System プロパティは Windows 10 と同一。<strong>Operating System Build 10.0.22000 以降</strong>で判別する</td><td>—</td><td>クライアント</td><td class="src">S-04</td></tr>
+<tr><td class="id">CFG-018</td><td>Windows 11 ARM64 クライアント</td><td>—</td><td>2107＋更新ロールアップ以降</td><td>—</td><td>クライアント</td><td class="src">S-04</td></tr>
+<tr><td class="id">CFG-019</td><td>Windows 11 ARM64 の OS 展開</td><td>—</td><td>2403 以降</td><td>—</td><td>クライアント</td><td class="src">S-04</td></tr>
+<tr><td class="id">CFG-020</td><td>Windows 11 のオフラインサービシング</td><td>—</td><td><span class="tag na">非サポート</span>（UUP による配信方式変更のため）</td><td>—</td><td>OSD</td><td class="src">S-04</td></tr>
+<tr><td class="id">CFG-021</td><td>サーバー OS クライアント（Windows Server 2025）</td><td>—</td><td>2409 以降。IoT／Standard／Datacenter／Datacenter: Azure Edition</td><td>—</td><td>クライアント</td><td class="src">S-03</td></tr>
+<tr><td class="id">CFG-022</td><td>サーバー OS クライアント（Windows Server 2022）</td><td>—</td><td>2107 以降。<strong>Windows Server IoT 2022 for Storage は非サポート</strong></td><td>—</td><td>クライアント</td><td class="src">S-03</td></tr>
+<tr><td class="id">CFG-023</td><td>Server Core クライアントの Software Center</td><td>—</td><td><span class="tag na">非サポート</span></td><td>—</td><td>クライアント</td><td class="src">S-03</td></tr>
+<tr><td class="id">CFG-024</td><td>Windows Embedded の書き込みフィルター</td><td>—</td><td>EWF／FBWF／UWF 有効時は<strong>電源管理を除く全機能</strong>をサポート</td><td>—</td><td>クライアント</td><td class="src">S-03</td></tr>
+<tr><td class="id">CFG-025</td><td>macOS クライアント</td><td>—</td><td><span class="tag na">サポート終了</span>（2022-12-31）</td><td>日付</td><td>クライアント</td><td class="src">S-03</td></tr>
+<tr><td class="id">CFG-026</td><td>ESU 対象 OS のサポート範囲</td><td>—</td><td>ESU 更新の展開、Windows 11 への機能更新、OSD による Windows 11 化の 3 シナリオのみ</td><td>—</td><td>クライアント</td><td class="src">S-03</td></tr>
+<tr><td class="id">CFG-027</td><td>ESU 関連修正の提供範囲</td><td>—</td><td><strong>最新 current branch のみ。旧版へバックポートされない</strong></td><td>—</td><td>サイト</td><td class="src">S-03</td></tr>
+<tr><td class="id">CFG-028</td><td>Exchange Server コネクタの対応版</td><td>—</td><td>Exchange Online、2016、2013、2010 SP1／SP2</td><td>—</td><td>階層</td><td class="src">S-03</td></tr>
+<tr><td class="id">CFG-029</td><td>コンソールの OS</td><td>—</td><td>Windows Server 2025（2409 以降）／2022（2107 以降）／2019／2016、Windows 11（x64）、Windows 10（x86・x64）</td><td>—</td><td>コンソール</td><td class="src">S-05</td></tr>
+<tr><td class="id">CFG-030</td><td>SQL Server のアーキテクチャ</td><td>—</td><td>64 ビット必須</td><td>—</td><td>DB サーバー</td><td class="src">S-06</td></tr>
+<tr><td class="id">CFG-031</td><td>必要な SQL Server 機能</td><td>—</td><td>Database Engine Services のみ</td><td>—</td><td>DB サーバー</td><td class="src">S-06</td></tr>
+<tr><td class="id">CFG-032</td><td>SQL Server 2025</td><td>RTM</td><td>CAS／プライマリ／セカンダリ。<strong>2603 でサポート追加</strong></td><td>—</td><td>DB サーバー</td><td class="src">S-06</td></tr>
+<tr><td class="id">CFG-033</td><td>SQL Server 2022</td><td>RTM</td><td>2303 でサポート追加。互換性レベル 160 は 2603 以降</td><td>—</td><td>DB サーバー</td><td class="src">S-06</td></tr>
+<tr><td class="id">CFG-034</td><td>SQL Server 2019 の最低 CU</td><td>—</td><td>CU5 以降（スカラー UDF インライン化の問題対応）</td><td>—</td><td>DB サーバー</td><td class="src">S-06</td></tr>
+<tr><td class="id">CFG-035</td><td>SQL Server 2017 の最低 CU</td><td>—</td><td>CU2 以降</td><td>—</td><td>DB サーバー</td><td class="src">S-06</td></tr>
+<tr><td class="id">CFG-036</td><td>SQL Server 2014</td><td>—</td><td><span class="tag na">非推奨</span>（2409 で非推奨化、SQL 側は 2024 年 7 月にサポート終了）</td><td>—</td><td>DB サーバー</td><td class="src">S-06</td></tr>
+<tr><td class="id">CFG-037</td><td>SQL Server Express の適用範囲</td><td>—</td><td>セカンダリサイトのみ。2509 には SQL 2022 Express が同梱</td><td>—</td><td>セカンダリ</td><td class="src">S-06</td></tr>
+<tr><td class="id">CFG-038</td><td>推奨する互換性レベル</td><td>—</td><td>SQL 2025→170、2022→150（160 は 2603 以降）、2019→150、2017→140、2016→130</td><td>—</td><td>DB サーバー</td><td class="src">S-06</td></tr>
+<tr><td class="id">CFG-039</td><td>サポートされない SQL 構成</td><td>—</td><td>NLB 構成の FCI、CSV 上の FCI、データベースミラーリング、ピアツーピアレプリケーション</td><td>—</td><td>DB サーバー</td><td class="src">S-06</td></tr>
+<tr><td class="id">CFG-040</td><td>SQL トランザクションレプリケーション</td><td>—</td><td>管理ポイントのデータベースレプリカ用途のみサポート</td><td>—</td><td>DB サーバー</td><td class="src">S-06</td></tr>
+<tr><td class="id">CFG-041</td><td>データウェアハウス用 SQL Server</td><td>—</td><td>SQL Server 2012 以降。Standard／Enterprise／Datacenter。サイト DB と同一版でなくてよい</td><td>—</td><td>DWSP</td><td class="src">S-08</td></tr>
+<tr><td class="id">CFG-042</td><td>SSRS のサポート版</td><td>—</td><td>サイトデータベースと同じ SQL Server バージョン</td><td>—</td><td>レポート</td><td class="src">S-06</td></tr>
+
+<tr class="grp"><td colspan="7">PRQ｜前提コンポーネント・インストール要件（30 件）</td></tr>
+<tr><td class="id">PRQ-001</td><td>.NET Framework（サイトサーバー・主要サイトシステム）</td><td>—</td><td><strong>4.8 以上</strong>（2303 以降。2403 のアップグレードに必須）</td><td>—</td><td>サイトシステム</td><td class="src">S-08</td></tr>
+<tr><td class="id">PRQ-002</td><td>.NET Framework の自動インストール</td><td>—</td><td>セットアップは 4.6.2 を導入するが、<strong>4.8 は自動インストールしない</strong></td><td>—</td><td>サイトシステム</td><td class="src">S-08</td></tr>
+<tr><td class="id">PRQ-003</td><td>.NET 4.8 未導入時の挙動</td><td>—</td><td>アップグレードはブロックされないが、<strong>サービス接続ポイントと管理ポイントが正しく動作しない</strong></td><td>—</td><td>サイトシステム</td><td class="src">S-08</td></tr>
+<tr><td class="id">PRQ-004</td><td>.NET 更新時の再起動通知</td><td>—</td><td>状態メッセージ 4979。ConfigMgr は自動再起動を抑止する</td><td>—</td><td>サイトシステム</td><td class="src">S-08</td></tr>
+<tr><td class="id">PRQ-005</td><td>.NET 更新でインプレース更新されるロール</td><td>—</td><td>AI 同期ポイント、管理ポイント、サービス接続ポイント、データウェアハウスサービスポイント</td><td>—</td><td>サイトシステム</td><td class="src">S-08</td></tr>
+<tr><td class="id">PRQ-006</td><td>.NET 更新で再インストールされるロール</td><td>—</td><td>SMS プロバイダー、CRP、登録ポイント、登録プロキシポイント、レポートサービスポイント、SUP</td><td>—</td><td>サイトシステム</td><td class="src">S-08</td></tr>
+<tr><td class="id">PRQ-007</td><td>.NET Framework 3.5</td><td>—</td><td>必要なサイトシステムで Windows 機能として有効化が必要</td><td>—</td><td>サイトシステム</td><td class="src">S-08</td></tr>
+<tr><td class="id">PRQ-008</td><td>SQL ODBC ドライバーの前提条件化</td><td>—</td><td>2309 以降、新規作成・更新の双方で必須</td><td>—</td><td>サイトシステム</td><td class="src">S-08</td></tr>
+<tr><td class="id">PRQ-009</td><td>SQL ODBC ドライバーの最低バージョン</td><td>—</td><td><strong>18.4.1.1 以上</strong>（2503 以降。下回るとアップグレードがブロックされる）</td><td>—</td><td>サイトシステム</td><td class="src">S-08／S-19</td></tr>
+<tr><td class="id">PRQ-010</td><td>導入してはならない ODBC バージョン</td><td>—</td><td><strong>18.6.1.1 および 18.7.1.1</strong>（サイト構成をブロックする既知の問題）</td><td>—</td><td>サイトシステム</td><td class="src">S-08</td></tr>
+<tr><td class="id">PRQ-011</td><td>Visual C++ 再頒布可能（2503 以降）</td><td>—</td><td>2015-2022 版 14.40.33816.0（2107 以前は 2015-2019 版 14.28.29914.0）</td><td>—</td><td>サイトサーバー</td><td class="src">S-08</td></tr>
+<tr><td class="id">PRQ-012</td><td>VC++ のアーキテクチャ要件</td><td>—</td><td>CAS・プライマリは x86 と x64 の両方、セカンダリは x64 のみ</td><td>—</td><td>サイトサーバー</td><td class="src">S-08</td></tr>
+<tr><td class="id">PRQ-013</td><td>SQL Server Native Client への依存</td><td>—</td><td><strong>2603 で全ロールから除去</strong>。2603 適用後は sqlncli をアンインストール可</td><td>—</td><td>サイトシステム</td><td class="src">S-18</td></tr>
+<tr><td class="id">PRQ-014</td><td>SMO／System CLR Types（2603）</td><td>—</td><td>SQL Server 2025 版（SMO 17）へ更新。SQLSysClrTypes.msi と SharedManagementObjects.msi は再頒布可能から除外</td><td>—</td><td>サイトシステム</td><td class="src">S-18</td></tr>
+<tr><td class="id">PRQ-015</td><td>サイトサーバーの Windows 機能</td><td>—</td><td>.NET Framework 3.5、リモート差分圧縮（RDC）</td><td>—</td><td>サイトサーバー</td><td class="src">S-08</td></tr>
+<tr><td class="id">PRQ-016</td><td>リモート SUP 使用時のサイトサーバー要件</td><td>—</td><td>WSUS 管理コンソールのインストール</td><td>—</td><td>サイトサーバー</td><td class="src">S-08</td></tr>
+<tr><td class="id">PRQ-017</td><td>Windows ADK が必要なサイトシステム</td><td>—</td><td>階層最上位サイト、各プライマリサイト、<strong>すべての SMS プロバイダー</strong></td><td>—</td><td>サイトシステム</td><td class="src">S-38</td></tr>
+<tr><td class="id">PRQ-018</td><td>SMS プロバイダーの ADK 用ディスク容量</td><td>—</td><td>最大 650 MB</td><td>MB</td><td>SMS プロバイダー</td><td class="src">S-51</td></tr>
+<tr><td class="id">PRQ-019</td><td>SMS プロバイダーの .NET（管理サービス使用時）</td><td>—</td><td>2107 以降は 4.6.2 必須、4.8 推奨</td><td>—</td><td>SMS プロバイダー</td><td class="src">S-51</td></tr>
+<tr><td class="id">PRQ-020</td><td>サイトデータベースサーバーのリモートレジストリ</td><td>—</td><td>サイトインストール時に有効化が必要</td><td>—</td><td>DB サーバー</td><td class="src">S-08</td></tr>
+<tr><td class="id">PRQ-021</td><td>管理ポイントが許可すべき HTTP 動詞</td><td>—</td><td>GET／POST／CCM_POST／HEAD／PROPFIND</td><td>—</td><td>管理ポイント</td><td class="src">S-08</td></tr>
+<tr><td class="id">PRQ-022</td><td>配布ポイントが許可すべき HTTP 動詞</td><td>—</td><td>GET／HEAD／PROPFIND</td><td>—</td><td>配布ポイント</td><td class="src">S-08</td></tr>
+<tr><td class="id">PRQ-023</td><td>配布ポイントのファイアウォール受信規則</td><td>—</td><td>WMI (DCOM-In)、WMI (WMI-In)。不足時はクライアントで 0x801901F4</td><td>—</td><td>配布ポイント</td><td class="src">S-32</td></tr>
+<tr><td class="id">PRQ-024</td><td>配布ポイントの BITS IIS サーバー拡張</td><td>—</td><td>不要（クライアントからのアップロードがないため）</td><td>—</td><td>配布ポイント</td><td class="src">S-08</td></tr>
+<tr><td class="id">PRQ-025</td><td>登録ポイント／登録プロキシポイントの空きメモリ</td><td>—</td><td>利用可能メモリの 5% 以上（同要件のロール同居でも 5% のまま）</td><td>%</td><td>サイトシステム</td><td class="src">S-08</td></tr>
+<tr><td class="id">PRQ-026</td><td>WSUS の SYSTEM 権限</td><td>—</td><td>SYSTEM を WSUS Administrators に追加、または NT AUTHORITY\SYSTEM を SUSDB の webService ロールへ</td><td>—</td><td>SUP</td><td class="src">S-34</td></tr>
+<tr><td class="id">PRQ-027</td><td>WSUS の Web サイト構成</td><td>カスタムサイト推奨</td><td>既定 Web サイトとの共用は非推奨（特に SUP をサイトサーバーに同居させる場合）</td><td>—</td><td>SUP</td><td class="src">S-34</td></tr>
+<tr><td class="id">PRQ-028</td><td>WSUS コンテンツディレクトリ</td><td>—</td><td>ConfigMgr のパッケージソースと<strong>重複させてはならない</strong></td><td>—</td><td>SUP</td><td class="src">S-34</td></tr>
+<tr><td class="id">PRQ-029</td><td>プライマリサイト SUP のレプリカ WSUS</td><td>—</td><td><span class="tag na">非サポート</span>（構成・同期が失敗する）</td><td>—</td><td>SUP</td><td class="src">S-34</td></tr>
+<tr><td class="id">PRQ-030</td><td>サイトシステム導入後の変更</td><td>—</td><td>ドメイン名・ドメイン参加・コンピューター名の変更は<span class="tag na">非サポート</span></td><td>—</td><td>サイトシステム</td><td class="src">S-08</td></tr>
+
+<tr class="grp"><td colspan="7">SCL｜規模・スケール上限（34 件）</td></tr>
+<tr><td class="id">SCL-001</td><td>CAS 配下の子プライマリサイト数</td><td>—</td><td>25</td><td>サイト</td><td>階層</td><td class="src">S-09</td></tr>
+<tr><td class="id">SCL-002</td><td>プライマリサイト配下のセカンダリサイト数</td><td>—</td><td>250</td><td>サイト</td><td>プライマリ</td><td class="src">S-09</td></tr>
+<tr><td class="id">SCL-003</td><td>セカンダリサイトの子サイト</td><td>—</td><td>持てない</td><td>—</td><td>セカンダリ</td><td class="src">S-09</td></tr>
+<tr><td class="id">SCL-004</td><td>セカンダリサイトより DP を推奨する拠点規模</td><td>—</td><td>クライアント 500 台未満</td><td>台</td><td>拠点</td><td class="src">S-09</td></tr>
+<tr><td class="id">SCL-005</td><td>階層（CAS あり）の Windows デスクトップ</td><td>—</td><td>700,000</td><td>台</td><td>階層</td><td class="src">S-09</td></tr>
+<tr><td class="id">SCL-006</td><td>階層の macOS デバイス</td><td>—</td><td>25,000</td><td>台</td><td>階層</td><td class="src">S-09</td></tr>
+<tr><td class="id">SCL-007</td><td>階層のオンプレミス MDM デバイス</td><td>—</td><td>100,000</td><td>台</td><td>階層</td><td class="src">S-09</td></tr>
+<tr><td class="id">SCL-008</td><td>階層の総デバイス数</td><td>—</td><td>825,000（700,000＋25,000＋100,000）</td><td>台</td><td>階層</td><td class="src">S-09</td></tr>
+<tr><td class="id">SCL-009</td><td>CAS が SQL Standard の場合の階層上限</td><td>—</td><td><strong>50,000</strong>（超える場合は Enterprise が必要）</td><td>台</td><td>階層</td><td class="src">S-06／S-09</td></tr>
+<tr><td class="id">SCL-010</td><td>子プライマリサイトのクライアント数</td><td>—</td><td>150,000（種別不問、階層上限の範囲内）</td><td>台</td><td>プライマリ</td><td class="src">S-09</td></tr>
+<tr><td class="id">SCL-011</td><td>スタンドアロンプライマリサイトの総デバイス数</td><td>—</td><td>175,000</td><td>台</td><td>プライマリ</td><td class="src">S-09</td></tr>
+<tr><td class="id">SCL-012</td><td>スタンドアロンプライマリの Windows クライアント</td><td>—</td><td>150,000</td><td>台</td><td>プライマリ</td><td class="src">S-09</td></tr>
+<tr><td class="id">SCL-013</td><td>スタンドアロンプライマリの macOS</td><td>—</td><td>25,000</td><td>台</td><td>プライマリ</td><td class="src">S-09</td></tr>
+<tr><td class="id">SCL-014</td><td>スタンドアロンプライマリのオンプレミス MDM</td><td>—</td><td>50,000</td><td>台</td><td>プライマリ</td><td class="src">S-09</td></tr>
+<tr><td class="id">SCL-015</td><td>セカンダリサイトのクライアント数</td><td>—</td><td>15,000</td><td>台</td><td>セカンダリ</td><td class="src">S-09</td></tr>
+<tr><td class="id">SCL-016</td><td>Windows Embedded（FBWF／UWF 有効）</td><td>—</td><td>10,000</td><td>台</td><td>プライマリ</td><td class="src">S-09</td></tr>
+<tr><td class="id">SCL-017</td><td>Windows Embedded（EWF 有効・例外未構成）</td><td>—</td><td>3,000</td><td>台</td><td>プライマリ</td><td class="src">S-09</td></tr>
+<tr><td class="id">SCL-018</td><td>プライマリサイトの管理ポイント数</td><td>—</td><td>15</td><td>台</td><td>プライマリ</td><td class="src">S-09</td></tr>
+<tr><td class="id">SCL-019</td><td>セカンダリサイトの管理ポイント数</td><td>—</td><td>1（サイトサーバー上に限る）</td><td>台</td><td>セカンダリ</td><td class="src">S-09</td></tr>
+<tr><td class="id">SCL-020</td><td>管理ポイント 1 台あたりのデバイス数</td><td>—</td><td>25,000（Windows 25,000、かつ MDM 10,000 <em>または</em> macOS 10,000 の一方）</td><td>台</td><td>管理ポイント</td><td class="src">S-09</td></tr>
+<tr><td class="id">SCL-021</td><td>サイトあたりの配布ポイント数</td><td>—</td><td>250（プライマリ・セカンダリ各々）</td><td>台</td><td>サイト</td><td class="src">S-09</td></tr>
+<tr><td class="id">SCL-022</td><td>サイトあたりの追加プル配布ポイント数</td><td>—</td><td>2,000（合計 2,250）</td><td>台</td><td>サイト</td><td class="src">S-09</td></tr>
+<tr><td class="id">SCL-023</td><td>プライマリサイト配下の配布ポイント合計</td><td>—</td><td>5,000（子セカンダリサイトの DP を含む）</td><td>台</td><td>プライマリ</td><td class="src">S-09</td></tr>
+<tr><td class="id">SCL-024</td><td>配布ポイント 1 台あたりのクライアント数</td><td>—</td><td>4,000</td><td>台</td><td>配布ポイント</td><td class="src">S-09</td></tr>
+<tr><td class="id">SCL-025</td><td>配布ポイント 1 台あたりのパッケージ・アプリ数</td><td>—</td><td>10,000</td><td>件</td><td>配布ポイント</td><td class="src">S-09</td></tr>
+<tr><td class="id">SCL-026</td><td>SUP のクライアント数（ロール同居時）</td><td>—</td><td>25,000</td><td>台</td><td>SUP</td><td class="src">S-09</td></tr>
+<tr><td class="id">SCL-027</td><td>SUP のクライアント数（リモート WSUS＋最適化）</td><td>—</td><td>150,000</td><td>台</td><td>SUP</td><td class="src">S-09</td></tr>
+<tr><td class="id">SCL-028</td><td>WsusPool キュー長（150,000 台構成）</td><td>—</td><td>2000 へ引き上げ</td><td>—</td><td>SUP</td><td class="src">S-09／S-10</td></tr>
+<tr><td class="id">SCL-029</td><td>WsusPool プライベートメモリ上限</td><td>—</td><td>4 倍に引き上げ、または 0（無制限）。例：1,843,200 KB → 7,372,800 KB</td><td>KB</td><td>SUP</td><td class="src">S-09</td></tr>
+<tr><td class="id">SCL-030</td><td>フォールバックステータスポイントのクライアント数</td><td>—</td><td>100,000</td><td>台</td><td>FSP</td><td class="src">S-09</td></tr>
+<tr><td class="id">SCL-031</td><td>管理サービス（AdminService）の要求数</td><td>—</td><td>5,000 要求/秒</td><td>req/s</td><td>SMS プロバイダー</td><td class="src">S-09</td></tr>
+<tr><td class="id">SCL-032</td><td>管理サービスのクライアント IP あたり要求数</td><td>—</td><td>200</td><td>req</td><td>SMS プロバイダー</td><td class="src">S-09</td></tr>
+<tr><td class="id">SCL-033</td><td>1 展開あたりのソフトウェア更新数</td><td>—</td><td>1,000（ADR も同じ。超過すると ADR は失敗）</td><td>件</td><td>展開</td><td class="src">S-09／S-35</td></tr>
+<tr><td class="id">SCL-034</td><td>ADR のセキュリティスコープ数</td><td>—</td><td>580 未満（超えると ADR 実行が失敗）</td><td>件</td><td>ADR</td><td class="src">S-09</td></tr>
+
+<tr class="grp"><td colspan="7">HWR｜推奨ハードウェア・ディスク（30 件）</td></tr>
+<tr><td class="id">HWR-001</td><td>性能を制限する要素の優先順</td><td>—</td><td>1. ディスク I/O 性能、2. 利用可能メモリ、3. CPU</td><td>—</td><td>サイトシステム</td><td class="src">S-10</td></tr>
+<tr><td class="id">HWR-002</td><td>推奨する RAID 構成</td><td>—</td><td>すべてのデータドライブで RAID 10</td><td>—</td><td>サイトシステム</td><td class="src">S-10</td></tr>
+<tr><td class="id">HWR-003</td><td>推奨するネットワーク</td><td>—</td><td>1 Gbps イーサネット</td><td>—</td><td>サイトシステム</td><td class="src">S-10</td></tr>
+<tr><td class="id">HWR-004</td><td>スタンドアロンプライマリ（DB 同居）の CPU</td><td>—</td><td>16</td><td>コア</td><td>サイトサーバー</td><td class="src">S-10</td></tr>
+<tr><td class="id">HWR-005</td><td>スタンドアロンプライマリ（DB 同居）のメモリ</td><td>—</td><td>96</td><td>GB</td><td>サイトサーバー</td><td class="src">S-10</td></tr>
+<tr><td class="id">HWR-006</td><td>スタンドアロンプライマリ（DB 同居）の SQL メモリ割当</td><td>—</td><td>80</td><td>%</td><td>サイトサーバー</td><td class="src">S-10</td></tr>
+<tr><td class="id">HWR-007</td><td>スタンドアロンプライマリ（DB リモート）の CPU／メモリ</td><td>—</td><td>8 コア／16 GB</td><td>—</td><td>サイトサーバー</td><td class="src">S-10</td></tr>
+<tr><td class="id">HWR-008</td><td>スタンドアロンプライマリのリモート DB サーバー</td><td>—</td><td>16 コア／72 GB／SQL へ 90%</td><td>—</td><td>DB サーバー</td><td class="src">S-10</td></tr>
+<tr><td class="id">HWR-009</td><td>CAS（DB 同居）の CPU</td><td>—</td><td>20</td><td>コア</td><td>サイトサーバー</td><td class="src">S-10</td></tr>
+<tr><td class="id">HWR-010</td><td>CAS（DB 同居）のメモリ</td><td>—</td><td>128</td><td>GB</td><td>サイトサーバー</td><td class="src">S-10</td></tr>
+<tr><td class="id">HWR-011</td><td>CAS のリモート DB サーバー</td><td>—</td><td>16 コア／96 GB／SQL へ 90%</td><td>—</td><td>DB サーバー</td><td class="src">S-10</td></tr>
+<tr><td class="id">HWR-012</td><td>子プライマリ（DB 同居）</td><td>—</td><td>16 コア／96 GB／SQL へ 80%</td><td>—</td><td>サイトサーバー</td><td class="src">S-10</td></tr>
+<tr><td class="id">HWR-013</td><td>セカンダリサイトサーバー</td><td>—</td><td>8 コア／16 GB</td><td>—</td><td>セカンダリ</td><td class="src">S-10</td></tr>
+<tr><td class="id">HWR-014</td><td>管理ポイント（単独ロール）</td><td>—</td><td>4 コア／8 GB／50 GB</td><td>—</td><td>管理ポイント</td><td class="src">S-10</td></tr>
+<tr><td class="id">HWR-015</td><td>配布ポイント（単独ロール）</td><td>—</td><td>2 コア／8 GB／OS とコンテンツに必要な容量</td><td>—</td><td>配布ポイント</td><td class="src">S-10</td></tr>
+<tr><td class="id">HWR-016</td><td>ソフトウェア更新ポイント（単独ロール）</td><td>—</td><td>8 コア／16 GB／OS と更新に必要な容量</td><td>—</td><td>SUP</td><td class="src">S-10</td></tr>
+<tr><td class="id">HWR-017</td><td>その他すべてのロール（単独）</td><td>—</td><td>4 コア／8 GB／50 GB</td><td>—</td><td>サイトシステム</td><td class="src">S-10</td></tr>
+<tr><td class="id">HWR-018</td><td>アプリケーションとログの最小ディスク</td><td>—</td><td>25 GB（25,000 台 50 GB／50,000 台 100 GB／100,000 台 200 GB／150,000 台 300 GB／CAS 700,000 台 200 GB）</td><td>GB</td><td>サイトサーバー</td><td class="src">S-10</td></tr>
+<tr><td class="id">HWR-019</td><td>サイトデータベース .mdf の目安</td><td>—</td><td>25,000 台ごとに 75 GB（150,000 台で 500 GB、CAS 700,000 台で 2 TB）</td><td>GB</td><td>DB サーバー</td><td class="src">S-10</td></tr>
+<tr><td class="id">HWR-020</td><td>サイトデータベース .ldf の目安</td><td>—</td><td>25,000 台ごとに 25 GB（150,000 台で 150 GB、CAS で 100 GB）</td><td>GB</td><td>DB サーバー</td><td class="src">S-10</td></tr>
+<tr><td class="id">HWR-021</td><td>クライアント 1 台あたりの DB 領域</td><td>—</td><td>5〜10 MB（大規模ほど小さく、小規模サイトほど大きい）</td><td>MB</td><td>DB サーバー</td><td class="src">S-10</td></tr>
+<tr><td class="id">HWR-022</td><td>プライマリサイトの tempdb サイズ</td><td>—</td><td>サイト DB .mdf の 25〜30%</td><td>%</td><td>DB サーバー</td><td class="src">S-10</td></tr>
+<tr><td class="id">HWR-023</td><td>tempdb の .mdf ファイル数</td><td>—</td><td>50,000 台以上のサイトでは 4 つ以上</td><td>ファイル</td><td>DB サーバー</td><td class="src">S-10</td></tr>
+<tr><td class="id">HWR-024</td><td>SQL Server Express のデータベース上限</td><td>—</td><td>10</td><td>GB</td><td>セカンダリ</td><td class="src">S-10</td></tr>
+<tr><td class="id">HWR-025</td><td>クライアントの最小空きディスク</td><td>—</td><td>500 MB（キャッシュ込みで 5 GB 推奨）</td><td>MB</td><td>クライアント</td><td class="src">S-10</td></tr>
+<tr><td class="id">HWR-026</td><td>OS 展開に必要なクライアント RAM</td><td>—</td><td>384 MB 以上</td><td>MB</td><td>クライアント</td><td class="src">S-10</td></tr>
+<tr><td class="id">HWR-027</td><td>Software Center に必要な CPU</td><td>—</td><td>500 MHz 以上</td><td>MHz</td><td>クライアント</td><td class="src">S-10</td></tr>
+<tr><td class="id">HWR-028</td><td>コンソールの最小要件</td><td>—</td><td>Intel i3 相当／2 GB RAM／2 GB ディスク</td><td>—</td><td>コンソール</td><td class="src">S-10</td></tr>
+<tr><td class="id">HWR-029</td><td>コンソールの最小解像度</td><td>—</td><td>96/100%→1024×768、120/125%→1280×960、144/150%→1600×1200、196/200%→2500×1600</td><td>px</td><td>コンソール</td><td class="src">S-10</td></tr>
+<tr><td class="id">HWR-030</td><td>ラボ環境（100 台まで）の推奨</td><td>—</td><td>サイト兼 DB：2〜4 コア／8〜12 GB／100 GB、サイトシステム：1〜4 コア／2〜4 GB／50 GB、クライアント：1〜2 コア／1〜3 GB／30 GB</td><td>—</td><td>ラボ</td><td class="src">S-10</td></tr>
+
+<tr class="grp"><td colspan="7">PRT｜ポート・通信経路（46 件）</td></tr>
+<tr><td class="id">PRT-001</td><td>クライアント→IIS 系サイトシステムの HTTP</td><td>80</td><td>変更可（セットアップまたはサイトのプロパティ）</td><td>TCP</td><td>サイト</td><td class="src">S-11</td></tr>
+<tr><td class="id">PRT-002</td><td>クライアント→IIS 系サイトシステムの HTTPS</td><td>443</td><td>変更可</td><td>TCP</td><td>サイト</td><td class="src">S-11</td></tr>
+<tr><td class="id">PRT-003</td><td>クライアント通知（fast channel）</td><td>10123</td><td>代替ポート可。失敗時は HTTP／HTTPS へフォールバック</td><td>TCP</td><td>管理ポイント</td><td class="src">S-11</td></tr>
+<tr><td class="id">PRT-004</td><td>Express 更新（差分コンテンツ）</td><td>8005</td><td>クライアント設定で変更可。クライアントのファイアウォール開放は不要</td><td>TCP</td><td>配布ポイント／クライアント</td><td class="src">S-11／S-25</td></tr>
+<tr><td class="id">PRT-005</td><td>マルチキャストプロトコル</td><td>63000-64000</td><td>配布ポイントで UDP ポート範囲を指定可能</td><td>UDP</td><td>配布ポイント</td><td class="src">S-11</td></tr>
+<tr><td class="id">PRT-006</td><td>マルチキャストの SMB</td><td>445</td><td>変更不可</td><td>TCP</td><td>配布ポイント</td><td class="src">S-11</td></tr>
+<tr><td class="id">PRT-007</td><td>PXE：DHCP</td><td>67／68</td><td>—</td><td>UDP</td><td>配布ポイント</td><td class="src">S-11</td></tr>
+<tr><td class="id">PRT-008</td><td>PXE：TFTP</td><td>69</td><td>応答は動的高位ポートから返る</td><td>UDP</td><td>配布ポイント</td><td class="src">S-11</td></tr>
+<tr><td class="id">PRT-009</td><td>PXE：BINL</td><td>4011</td><td>—</td><td>UDP</td><td>配布ポイント</td><td class="src">S-11</td></tr>
+<tr><td class="id">PRT-010</td><td>WDS なし PXE レスポンダーの DHCPv6</td><td>547</td><td>—</td><td>UDP</td><td>配布ポイント</td><td class="src">S-11</td></tr>
+<tr><td class="id">PRT-011</td><td>TFTP 転送で使われる動的高位ポート</td><td>—</td><td>Microsoft 定義は 49152-65535。<strong>デバイスの NIC は RFC 1350 の 0-65535 から選ぶ</strong></td><td>—</td><td>PXE</td><td class="src">S-11</td></tr>
+<tr><td class="id">PRT-012</td><td>PXE 有効化時のファイアウォール構成</td><td>—</td><td>ConfigMgr は<strong>受信規則のみ</strong>構成する（送信規則は構成しない）</td><td>—</td><td>配布ポイント</td><td class="src">S-11</td></tr>
+<tr><td class="id">PRT-013</td><td>WinPE ピアキャッシュ：ブロードキャスト</td><td>8004</td><td>クライアント設定で変更可</td><td>UDP</td><td>クライアント</td><td class="src">S-11／S-25</td></tr>
+<tr><td class="id">PRT-014</td><td>WinPE ピアキャッシュ：ダウンロード</td><td>8003</td><td>クライアント設定で変更可。<strong>PKI 環境でも自己署名証明書にバインドされる</strong></td><td>TCP</td><td>クライアント</td><td class="src">S-11／S-25</td></tr>
+<tr><td class="id">PRT-015</td><td>Wake On LAN</td><td>9</td><td>代替ポート可。サイトのプロパティとクライアント設定の値を一致させる</td><td>UDP</td><td>クライアント</td><td class="src">S-11／S-25</td></tr>
+<tr><td class="id">PRT-016</td><td>ウェイクアッププロキシ</td><td>25536</td><td>代替ポート可。ICMP エコー要求も必要</td><td>UDP</td><td>クライアント</td><td class="src">S-11／S-25</td></tr>
+<tr><td class="id">PRT-017</td><td>クライアント→グローバルカタログ DC</td><td>3268</td><td>ワークグループ・インターネット専用クライアントは接続しない</td><td>TCP</td><td>クライアント</td><td class="src">S-11</td></tr>
+<tr><td class="id">PRT-018</td><td>クライアント→SUP（HTTP）</td><td>80 または 8530</td><td>WSUS の構成に依存</td><td>TCP</td><td>SUP</td><td class="src">S-11</td></tr>
+<tr><td class="id">PRT-019</td><td>クライアント→SUP（HTTPS）</td><td>443 または 8531</td><td>同上</td><td>TCP</td><td>SUP</td><td class="src">S-11</td></tr>
+<tr><td class="id">PRT-020</td><td>WSUS の既定ポート（Windows Server 2012 以降）</td><td>8530／8531</td><td>HTTP が 80 の場合、HTTPS は 443 でなければならない</td><td>TCP</td><td>SUP</td><td class="src">S-11</td></tr>
+<tr><td class="id">PRT-021</td><td>SUP を HTTPS 構成した場合の HTTP ポート</td><td>—</td><td><strong>開放が必要</strong>（EULA など非暗号化データが通る）</td><td>—</td><td>SUP</td><td class="src">S-11</td></tr>
+<tr><td class="id">PRT-022</td><td>クライアント→状態移行ポイント</td><td>80／443／445</td><td>HTTP・HTTPS は代替ポート可</td><td>TCP</td><td>SMP</td><td class="src">S-11</td></tr>
+<tr><td class="id">PRT-023</td><td>クライアント→フォールバックステータスポイント</td><td>80</td><td>代替ポート可</td><td>TCP</td><td>FSP</td><td class="src">S-11</td></tr>
+<tr><td class="id">PRT-024</td><td>クライアント→CMG／クラウド配布ポイント</td><td>443</td><td>変更不可</td><td>TCP</td><td>CMG</td><td class="src">S-11</td></tr>
+<tr><td class="id">PRT-025</td><td>CMG 接続ポイント→CMG（VM 1 台）</td><td>443</td><td>変更不可</td><td>TCP</td><td>CMG</td><td class="src">S-11</td></tr>
+<tr><td class="id">PRT-026</td><td>CMG 接続ポイント→CMG（VM 2 台以上）</td><td>10124-10139</td><td>変更不可</td><td>TCP</td><td>CMG</td><td class="src">S-11</td></tr>
+<tr><td class="id">PRT-027</td><td>CMG 接続ポイント→クラシック CMG（TCP-TLS）</td><td>10140-10155</td><td>クラシック配置は 2403 でサポート終了</td><td>TCP</td><td>CMG</td><td class="src">S-11</td></tr>
+<tr><td class="id">PRT-028</td><td>CMG 接続ポイント→管理ポイント</td><td>443／80</td><td>管理ポイントの構成に依存</td><td>TCP</td><td>CMG</td><td class="src">S-11</td></tr>
+<tr><td class="id">PRT-029</td><td>CMG 接続ポイント→SUP</td><td>443/8531、80/8530</td><td>SUP の構成に依存</td><td>TCP</td><td>CMG</td><td class="src">S-11</td></tr>
+<tr><td class="id">PRT-030</td><td>コンソール→クライアント（リモートコントロール）</td><td>2701</td><td>変更不可</td><td>TCP</td><td>コンソール</td><td class="src">S-11</td></tr>
+<tr><td class="id">PRT-031</td><td>コンソール→クライアント（リモートアシスタンス）</td><td>3389</td><td>RDP／RTC</td><td>TCP</td><td>コンソール</td><td class="src">S-11</td></tr>
+<tr><td class="id">PRT-032</td><td>コンソール→サイトサーバー（RPC 初期接続）</td><td>135</td><td>変更不可</td><td>TCP</td><td>コンソール</td><td class="src">S-11</td></tr>
+<tr><td class="id">PRT-033</td><td>コンソール→SMS プロバイダー</td><td>135／動的／443</td><td>RPC エンドポイントマッパー 135、RPC 動的、管理サービスは HTTPS 443</td><td>TCP/UDP</td><td>コンソール</td><td class="src">S-11</td></tr>
+<tr><td class="id">PRT-034</td><td>サイトサーバー⇔サイトシステム</td><td>445／135／動的</td><td>SMB 445、RPC エンドポイントマッパー 135、RPC 動的ポート</td><td>TCP/UDP</td><td>サイト</td><td class="src">S-11</td></tr>
+<tr><td class="id">PRT-035</td><td>サイトサーバー→SQL Server</td><td>1433</td><td>代替ポート可。インストール時は 445／135／動的も必要</td><td>TCP</td><td>サイト</td><td class="src">S-11</td></tr>
+<tr><td class="id">PRT-036</td><td>SQL Server Service Broker（サイト間）</td><td>4022</td><td>代替ポート可</td><td>TCP</td><td>階層</td><td class="src">S-11</td></tr>
+<tr><td class="id">PRT-037</td><td>SQL Server Browser</td><td>1434</td><td>名前付きインスタンス＋非既定ポート時に必要</td><td>UDP</td><td>階層</td><td class="src">S-11</td></tr>
+<tr><td class="id">PRT-038</td><td>SQL Server の動的ポート</td><td>—</td><td><span class="tag na">非サポート</span>。名前付きインスタンスでは静的ポートを手動設定する</td><td>—</td><td>DB サーバー</td><td class="src">S-11</td></tr>
+<tr><td class="id">PRT-039</td><td>サイトサーバー⇔サイトサーバー</td><td>445</td><td>SMB</td><td>TCP</td><td>階層</td><td class="src">S-11</td></tr>
+<tr><td class="id">PRT-040</td><td>管理ポイント／サイトサーバー→DC</td><td>389／636／3268／135／動的</td><td>LDAP／LDAPS／グローバルカタログ／RPC</td><td>TCP/UDP</td><td>サイト</td><td class="src">S-11</td></tr>
+<tr><td class="id">PRT-041</td><td>Exchange コネクタ→Exchange Online</td><td>5986</td><td>WinRM over HTTPS</td><td>TCP</td><td>階層</td><td class="src">S-11</td></tr>
+<tr><td class="id">PRT-042</td><td>Exchange コネクタ→オンプレミス Exchange</td><td>5985</td><td>WinRM over HTTP</td><td>TCP</td><td>階層</td><td class="src">S-11</td></tr>
+<tr><td class="id">PRT-043</td><td>探索・公開で使用するポート</td><td>—</td><td>LDAP 389、LDAPS 636、GC 3268、RPC 135、TCP 1024-5000、TCP 49152-65535</td><td>—</td><td>サイト</td><td class="src">S-11</td></tr>
+<tr><td class="id">PRT-044</td><td>Azure 上で DB がロードバランサー背後にある場合</td><td>—</td><td>各レプリカでファイアウォール例外と分散規則：1433／4022／445／135</td><td>TCP</td><td>DB サーバー</td><td class="src">S-11</td></tr>
+<tr><td class="id">PRT-045</td><td>構成できない通信</td><td>—</td><td>サイト間、サイトサーバー→サイトシステム、コンソール→SMS プロバイダー、コンソール→インターネット、クラウドサービス接続</td><td>—</td><td>サイト</td><td class="src">S-11</td></tr>
+<tr><td class="id">PRT-046</td><td>SQL Server に直接接続するロール</td><td>—</td><td>CRP、登録ポイント、管理ポイント、サイトサーバー、レポートサービスポイント、SMS プロバイダー、SQL→SQL</td><td>—</td><td>サイト</td><td class="src">S-11</td></tr>
+
+<tr class="grp"><td colspan="7">NET｜インターネットエンドポイント・プロキシ（22 件）</td></tr>
+<tr><td class="id">NET-001</td><td>常時許可すべき URL 転送サービス</td><td>—</td><td><code>https://aka.ms</code>、<code>https://go.microsoft.com</code></td><td>—</td><td>全体</td><td class="src">S-12</td></tr>
+<tr><td class="id">NET-002</td><td>サービス接続ポイントの送信ポート</td><td>443</td><td>HTTPS。認証あり／なしの Web プロキシに対応</td><td>TCP</td><td>SCP</td><td class="src">S-12</td></tr>
+<tr><td class="id">NET-003</td><td>サービス接続ポイントが接続できない場合</td><td>—</td><td>クリティカルな状態メッセージ ID <strong>11488</strong>、SMS_SERVICE_CONNECTOR がクリティカル状態</td><td>—</td><td>SCP</td><td class="src">S-12</td></tr>
+<tr><td class="id">NET-004</td><td>更新・サービシングの主要エンドポイント</td><td>—</td><td><code>*.manage.microsoft.com</code>、<code>go.microsoft.com</code>、<code>download.microsoft.com</code>、<code>download.windowsupdate.com</code>、<code>*.akamaiedge.net</code> ほか</td><td>—</td><td>SCP</td><td class="src">S-12</td></tr>
+<tr><td class="id">NET-005</td><td>ConfigMgr ビット配信エンドポイントの移行</td><td>—</td><td>2025 年 3 月以降 <code>configmgrbits.azureedge.net</code> → <code>configmgrbits.cdn.manage.microsoft.com</code></td><td>—</td><td>SCP</td><td class="src">S-12</td></tr>
+<tr><td class="id">NET-006</td><td>configmgrbits エンドポイントの TLS 要件</td><td>—</td><td><strong>特定の暗号スイートを伴う TLS 1.2 のみ</strong></td><td>—</td><td>SCP</td><td class="src">S-12</td></tr>
+<tr><td class="id">NET-007</td><td>管理ポイントのインターネットアクセス（2603 以降）</td><td>—</td><td><code>https://login.microsoftonline.com</code>、<code>https://sts.windows.net</code>（米国政府は <code>login.microsoftonline.us</code>）</td><td>—</td><td>管理ポイント</td><td class="src">S-12／S-18</td></tr>
+<tr><td class="id">NET-008</td><td>管理ポイントのプロキシ構成（2603 以降）</td><td>—</td><td><strong>システム（Local System）コンテキストで構成が必要</strong>。サイトシステムのプロパティや WinHTTP のみのプロキシは使用されない</td><td>—</td><td>管理ポイント</td><td class="src">S-12／S-18</td></tr>
+<tr><td class="id">NET-009</td><td>2603 MISE 障害時のログ</td><td>—</td><td><code>CCM_STS_ManagedBase.log</code> に MiseAuthenticationTicketProviderException（MISE12034）</td><td>—</td><td>管理ポイント</td><td class="src">S-18</td></tr>
+<tr><td class="id">NET-010</td><td>Azure サービス（SCP）</td><td>—</td><td><code>management.azure.com</code>（米国政府は <code>management.usgovcloudapi.net</code>）</td><td>—</td><td>SCP</td><td class="src">S-12</td></tr>
+<tr><td class="id">NET-011</td><td>Microsoft Entra ユーザー探索</td><td>—</td><td><code>https://graph.microsoft.com/</code></td><td>—</td><td>SCP</td><td class="src">S-12</td></tr>
+<tr><td class="id">NET-012</td><td>CMG 接続ポイントのエンドポイント</td><td>—</td><td><code>&lt;prefix&gt;.&lt;region&gt;.cloudapp.azure.com</code>、<code>&lt;prefix&gt;.blob/.table.core.windows.net</code>、<code>&lt;prefix&gt;.vault.azure.net</code></td><td>—</td><td>CMG 接続ポイント</td><td class="src">S-12</td></tr>
+<tr><td class="id">NET-013</td><td>CMG 利用クライアントのエンドポイント</td><td>—</td><td>デプロイ名、ストレージ BLOB、<code>login.microsoftonline.com</code></td><td>—</td><td>クライアント</td><td class="src">S-12</td></tr>
+<tr><td class="id">NET-014</td><td>コンソールのクラウドサービス用エンドポイント</td><td>—</td><td><code>login.microsoftonline.com</code>、<code>aadcdn.msauth.net</code>、<code>aadcdn.msftauth.net</code></td><td>—</td><td>コンソール</td><td class="src">S-12</td></tr>
+<tr><td class="id">NET-015</td><td>ソフトウェア更新（アクティブ SUP）</td><td>—</td><td><code>*.windowsupdate.microsoft.com</code>、<code>*.update.microsoft.com</code>、<code>download.windowsupdate.com</code>、<code>ntservicepack.microsoft.com</code> ほか</td><td>—</td><td>SUP</td><td class="src">S-12</td></tr>
+<tr><td class="id">NET-016</td><td>Microsoft Update への接続ポート</td><td>80／443</td><td>常に固定</td><td>TCP</td><td>SUP</td><td class="src">S-34</td></tr>
+<tr><td class="id">NET-017</td><td>配信最適化のクラウドサービス</td><td>—</td><td><code>*.do.dsp.mp.microsoft.com</code>（MCC 有効 DP も必要）</td><td>—</td><td>クライアント／DP</td><td class="src">S-12</td></tr>
+<tr><td class="id">NET-018</td><td>テナントアタッチのエンドポイント</td><td>—</td><td><code>https://aka.ms/configmgrgateway</code>、<code>https://*.manage.microsoft.com</code>、<code>https://dc.services.visualstudio.com</code></td><td>—</td><td>SCP</td><td class="src">S-12</td></tr>
+<tr><td class="id">NET-019</td><td>テナントアタッチのプロキシタイムアウト推奨</td><td>—</td><td>送信接続に 3 分以上</td><td>分</td><td>SCP</td><td class="src">S-12</td></tr>
+<tr><td class="id">NET-020</td><td>Endpoint analytics（ConfigMgr 管理デバイス）</td><td>—</td><td>サイトシステム側で <code>https://graph.windows.net</code>、<code>https://*.manage.microsoft.com</code>。<strong>デバイス自体の直接アクセスは不要</strong></td><td>—</td><td>SCP</td><td class="src">S-12</td></tr>
+<tr><td class="id">NET-021</td><td>Microsoft 365 Apps 管理</td><td>—</td><td><code>officecdn.microsoft.com</code>、<code>config.office.com</code>、<code>clients.config.office.net</code> ほか</td><td>—</td><td>SUP／SCP</td><td class="src">S-12</td></tr>
+<tr><td class="id">NET-022</td><td>コンソールのフィードバック機能</td><td>—</td><td><code>petrol.office.microsoft.com</code>、各 Watson blob エンドポイント</td><td>—</td><td>コンソール</td><td class="src">S-12</td></tr>
+
+<tr class="grp"><td colspan="7">BND｜境界・境界グループ（16 件）</td></tr>
+<tr><td class="id">BND-001</td><td>既定サイト境界グループ</td><td>自動作成</td><td>名称は <code>Default-Site-Boundary-Group&lt;サイトコード&gt;</code></td><td>—</td><td>サイト</td><td class="src">S-20</td></tr>
+<tr><td class="id">BND-002</td><td>フォールバック時間の既定値</td><td><strong>120</strong></td><td>ロール種別ごとに設定可能（例：配布ポイントを 20 分にするなど）</td><td>分</td><td>境界グループ</td><td class="src">S-20</td></tr>
+<tr><td class="id">BND-003</td><td>既定サイト境界グループへの暗黙リンク</td><td>自動生成</td><td>既定のフォールバック時間は 120 分</td><td>分</td><td>境界グループ</td><td class="src">S-20</td></tr>
+<tr><td class="id">BND-004</td><td>フォールバック先の範囲</td><td>—</td><td><strong>直接の近隣境界グループのみ</strong></td><td>—</td><td>境界グループ</td><td class="src">S-20</td></tr>
+<tr><td class="id">BND-005</td><td>複数の境界グループに属する場合</td><td>—</td><td>現在の境界グループは和集合として扱われ、いずれの近隣へもフォールバックできる</td><td>—</td><td>クライアント</td><td class="src">S-20</td></tr>
+<tr><td class="id">BND-006</td><td>状態移行ポイントのフォールバック</td><td>—</td><td><strong>使用しない</strong>。DP と同居させる場合は別サーバーへ分離する</td><td>—</td><td>SMP</td><td class="src">S-20</td></tr>
+<tr><td class="id">BND-007</td><td>境界グループが提供するサービス</td><td>—</td><td>自動サイト割り当て、DP、SUP、SMP、管理ポイント、優先管理ポイント、CMG</td><td>—</td><td>境界グループ</td><td class="src">S-20</td></tr>
+<tr><td class="id">BND-008</td><td>サイト割り当て後のネットワーク移動</td><td>—</td><td>割り当ては変更されない</td><td>—</td><td>クライアント</td><td class="src">S-20</td></tr>
+<tr><td class="id">BND-009</td><td>異なる割り当てサイトを持つ境界グループの重複</td><td>—</td><td>クライアントは<strong>ランダムに</strong>いずれかのサイトを選ぶ</td><td>—</td><td>クライアント</td><td class="src">S-20</td></tr>
+<tr><td class="id">BND-010</td><td>割り当てサイト変更時の既存クライアント</td><td>—</td><td>再評価されない（新規割り当てにのみ適用）</td><td>—</td><td>クライアント</td><td class="src">S-20</td></tr>
+<tr><td class="id">BND-011</td><td>境界グループに属さないクライアント</td><td>—</td><td>割り当てサイトの既定サイト境界グループを使用する</td><td>—</td><td>クライアント</td><td class="src">S-20</td></tr>
+<tr><td class="id">BND-012</td><td>既定サイト境界グループのクラウドソース設定</td><td>—</td><td>2207 以降、<code>Set-CMDefaultBoundaryGroup</code> の <code>-IncludeCloudBasedSources</code>／<code>-PreferCloudBasedSources</code>。<strong>コンソールからは設定不可</strong>、対象は管理ポイントのみ</td><td>—</td><td>境界グループ</td><td class="src">S-20</td></tr>
+<tr><td class="id">BND-013</td><td>WinPE の境界認識（2509 以降）</td><td>—</td><td>WinPE クライアントの境界グループに<strong>最低 1 つの管理ポイント</strong>が必要</td><td>台</td><td>OSD</td><td class="src">S-19</td></tr>
+<tr><td class="id">BND-014</td><td>境界オブジェクトのセキュリティスコープ</td><td>—</td><td><strong>適用できない</strong>（ロールでのみ保護。権限を与えると階層内の全境界にアクセス可）</td><td>—</td><td>RBAC</td><td class="src">S-49</td></tr>
+<tr><td class="id">BND-015</td><td>境界グループのセキュリティスコープ</td><td>—</td><td>適用できる</td><td>—</td><td>RBAC</td><td class="src">S-49</td></tr>
+<tr><td class="id">BND-016</td><td>境界・境界グループの最大数</td><td>—</td><td><span class="tag dt">未確認</span></td><td>—</td><td>階層</td><td class="src">—</td></tr>
+
+<tr class="grp"><td colspan="7">DSC｜探索（ディスカバリ）（20 件）</td></tr>
+<tr><td class="id">DSC-001</td><td>ハートビート探索の既定状態</td><td><strong>有効</strong></td><td>唯一既定で有効な探索方式。無効化は非推奨</td><td>—</td><td>階層</td><td class="src">S-21</td></tr>
+<tr><td class="id">DSC-002</td><td>ハートビート探索の既定スケジュール</td><td><strong>7 日</strong></td><td>変更可。「Delete Aged Discovery Data」より短くする</td><td>日</td><td>階層</td><td class="src">S-21</td></tr>
+<tr><td class="id">DSC-003</td><td>ハートビート DDR のサイズ</td><td>—</td><td>約 1 KB</td><td>KB</td><td>クライアント</td><td class="src">S-21</td></tr>
+<tr><td class="id">DSC-004</td><td>ハートビート DDR に含まれる情報</td><td>—</td><td>ネットワーク位置、NetBIOS 名、クライアントエージェントのバージョン、稼働状態</td><td>—</td><td>クライアント</td><td class="src">S-21</td></tr>
+<tr><td class="id">DSC-005</td><td>AD フォレスト探索の既定状態</td><td>無効</td><td>階層最上位サイトでのみ実行可能（子プライマリ・セカンダリでは不可）</td><td>—</td><td>階層</td><td class="src">S-21</td></tr>
+<tr><td class="id">DSC-006</td><td>AD グループ探索の既定状態</td><td>無効</td><td>既定ではセキュリティグループのみ。配布グループは別途オプション</td><td>—</td><td>サイト</td><td class="src">S-21</td></tr>
+<tr><td class="id">DSC-007</td><td>AD システム探索の既定状態</td><td>無効</td><td>—</td><td>—</td><td>サイト</td><td class="src">S-21</td></tr>
+<tr><td class="id">DSC-008</td><td>AD ユーザー探索の既定状態</td><td>無効</td><td>—</td><td>—</td><td>サイト</td><td class="src">S-21</td></tr>
+<tr><td class="id">DSC-009</td><td>ネットワーク探索の既定状態</td><td>無効</td><td>探索レベルは「トポロジ」「トポロジとクライアント」「トポロジ、クライアント、クライアント OS」の 3 段階</td><td>—</td><td>サイト</td><td class="src">S-21</td></tr>
+<tr><td class="id">DSC-010</td><td>差分探索の既定周期</td><td><strong>5 分</strong></td><td>AD グループ／システム／ユーザー探索で利用可能</td><td>分</td><td>サイト</td><td class="src">S-21</td></tr>
+<tr><td class="id">DSC-011</td><td>差分探索が検出できない変更</td><td>—</td><td><strong>AD からのリソース削除</strong></td><td>—</td><td>サイト</td><td class="src">S-21</td></tr>
+<tr><td class="id">DSC-012</td><td>古いレコードのフィルター（サインイン）</td><td>—</td><td><code>lastLogonTimeStamp</code> 属性を使用。ドメイン機能レベル Windows Server 2003 以降</td><td>—</td><td>サイト</td><td class="src">S-21</td></tr>
+<tr><td class="id">DSC-013</td><td>古いレコードのフィルター（パスワード）</td><td>—</td><td><code>pwdLastSet</code> 属性を使用</td><td>—</td><td>サイト</td><td class="src">S-21</td></tr>
+<tr><td class="id">DSC-014</td><td>両フィルター併用時の挙動</td><td>—</td><td><strong>いずれかの条件に該当するコンピューターが除外される</strong></td><td>—</td><td>サイト</td><td class="src">S-21</td></tr>
+<tr><td class="id">DSC-015</td><td>AD システム探索の既定属性</td><td>—</td><td>コンピューター名、OS とバージョン、AD コンテナー名、IP アドレス、AD サイト、最終サインオン時刻</td><td>—</td><td>サイト</td><td class="src">S-21</td></tr>
+<tr><td class="id">DSC-016</td><td>Microsoft Entra ユーザー探索の属性</td><td>—</td><td>objectId、displayName、mail、mailNickname、onPremisesSecurityIdentifier、userPrincipalName、tenantID ほか</td><td>—</td><td>階層</td><td class="src">S-21</td></tr>
+<tr><td class="id">DSC-017</td><td>ネットワーク探索のルーターホップ数</td><td>—</td><td>0 以上。<strong>増やすほど探索対象と帯域使用が大きく増える</strong></td><td>ホップ</td><td>サイト</td><td class="src">S-21</td></tr>
+<tr><td class="id">DSC-018</td><td>ネットワーク探索の DHCP 要件</td><td>—</td><td>Microsoft 実装の DHCP のみ。探索実行サーバーのコンピューターアカウントが DHCP Users グループのメンバーである必要がある</td><td>—</td><td>サイト</td><td class="src">S-21</td></tr>
+<tr><td class="id">DSC-019</td><td>AD フォレスト探索が公開する情報</td><td>—</td><td><code>SMS-Site-&lt;サイトコード&gt;</code>、<code>SMS-MP-...</code>、<code>SMS-SLP-...</code>、<code>SMS-&lt;サイトコード&gt;-&lt;AD サイト名／サブネット&gt;</code></td><td>—</td><td>階層</td><td class="src">S-21</td></tr>
+<tr><td class="id">DSC-020</td><td>サーバー探索</td><td>構成不可</td><td><code>SMS_WINNT_SERVER_DISCOVERY_AGENT</code>。サイトシステムのリソースレコードを作成する</td><td>—</td><td>サイト</td><td class="src">S-21</td></tr>
+
+<tr class="grp"><td colspan="7">CLI｜クライアント展開・ccmsetup（40 件）</td></tr>
+<tr><td class="id">CLI-001</td><td>クライアントプッシュの失敗リトライ期間</td><td>—</td><td>最大 7 日間（キャンセル不可）</td><td>日</td><td>サイト</td><td class="src">S-28</td></tr>
+<tr><td class="id">CLI-002</td><td>クライアントプッシュの前提</td><td>—</td><td>探索済みのコンピューターのみ。<strong>ワークグループには使用不可</strong></td><td>—</td><td>サイト</td><td class="src">S-28</td></tr>
+<tr><td class="id">CLI-003</td><td>クライアントプッシュインストールアカウント</td><td>—</td><td>対象のローカル Administrators グループのメンバー。<strong>Domain Admin 権限は不要</strong>。複数指定可</td><td>—</td><td>サイト</td><td class="src">S-50</td></tr>
+<tr><td class="id">CLI-004</td><td>SUP 経由インストールの制約</td><td>—</td><td>クライアントインストールと更新で<strong>同じサーバー</strong>を使い、そのサーバーはプライマリサイトに属する必要がある</td><td>—</td><td>SUP</td><td class="src">S-28</td></tr>
+<tr><td class="id">CLI-005</td><td>Intune MDM 経由インストールの前提</td><td>—</td><td>デバイスがインターネットへアクセスできること</td><td>—</td><td>クライアント</td><td class="src">S-28</td></tr>
+<tr><td class="id">CLI-006</td><td>Intune のコマンドライン長制限</td><td>—</td><td>1,024</td><td>文字</td><td>Intune</td><td class="src">S-27</td></tr>
+<tr><td class="id">CLI-007</td><td>ccmsetup コマンドラインの順序</td><td>—</td><td><strong>CCMSetup パラメーターを先、client.msi プロパティを後</strong></td><td>—</td><td>クライアント</td><td class="src">S-27</td></tr>
+<tr><td class="id">CLI-008</td><td><code>/downloadtimeout</code></td><td><strong>1440</strong></td><td>ダウンロード失敗時の最大タイムアウト</td><td>分</td><td>クライアント</td><td class="src">S-27</td></tr>
+<tr><td class="id">CLI-009</td><td><code>/BITSPriority</code></td><td><strong>NORMAL</strong></td><td>FOREGROUND／HIGH／NORMAL／LOW</td><td>—</td><td>クライアント</td><td class="src">S-27</td></tr>
+<tr><td class="id">CLI-010</td><td><code>/mp</code> でのフォールバック時間</td><td>—</td><td>配布ポイントから 4 時間ダウンロードできない場合、指定した管理ポイントから取得する</td><td>時間</td><td>クライアント</td><td class="src">S-27</td></tr>
+<tr><td class="id">CLI-011</td><td><code>/mp</code> の役割</td><td>—</td><td>ダウンロード元を探すための管理ポイント。<strong>割り当て先の指定ではない</strong></td><td>—</td><td>クライアント</td><td class="src">S-27</td></tr>
+<tr><td class="id">CLI-012</td><td><code>/mp</code> に CMG を指定する場合</td><td>—</td><td><code>https://</code> プレフィックスが必須</td><td>—</td><td>クライアント</td><td class="src">S-27</td></tr>
+<tr><td class="id">CLI-013</td><td><code>/ExcludeFeatures</code> がサポートする値</td><td>—</td><td><code>ClientUI</code> のみ（Software Center を導入しない）</td><td>—</td><td>クライアント</td><td class="src">S-27</td></tr>
+<tr><td class="id">CLI-014</td><td><code>/noservice</code></td><td>既定はサービス実行</td><td>指定すると起動ユーザーのコンテキストで実行</td><td>—</td><td>クライアント</td><td class="src">S-27</td></tr>
+<tr><td class="id">CLI-015</td><td><code>SMSCACHESIZE</code></td><td><strong>5120</strong></td><td>最小 1 MB。<strong>再インストール時に以前より小さくできない</strong>。アップグレード時は無視される</td><td>MB</td><td>クライアント</td><td class="src">S-10／S-27</td></tr>
+<tr><td class="id">CLI-016</td><td><code>SMSCACHEDIR</code></td><td><code>%WinDir%\ccmcache</code></td><td>任意のパス</td><td>—</td><td>クライアント</td><td class="src">S-27</td></tr>
+<tr><td class="id">CLI-017</td><td><code>SMSCACHEFLAGS</code> の値</td><td>—</td><td>PERCENTDISKSPACE／PERCENTFREEDISKSPACE／MAXDRIVE／MAXDRIVESPACE／NTFSONLY／COMPRESS／FAILIFNOSPACE（セミコロン区切りで併用可）</td><td>—</td><td>クライアント</td><td class="src">S-27</td></tr>
+<tr><td class="id">CLI-018</td><td><code>CCMEVALINTERVAL</code></td><td><strong>1440</strong></td><td>1〜1440</td><td>分</td><td>クライアント</td><td class="src">S-27</td></tr>
+<tr><td class="id">CLI-019</td><td><code>CCMEVALHOUR</code></td><td><strong>0</strong>（深夜）</td><td>0〜23</td><td>時</td><td>クライアント</td><td class="src">S-27</td></tr>
+<tr><td class="id">CLI-020</td><td><code>CCMLOGLEVEL</code></td><td><strong>1</strong>（既定）</td><td>0 詳細／1 既定／2 警告とエラー／3 エラーのみ</td><td>—</td><td>クライアント</td><td class="src">S-27</td></tr>
+<tr><td class="id">CLI-021</td><td><code>CCMLOGMAXSIZE</code></td><td><strong>250,000</strong></td><td>最小 10,000</td><td>バイト</td><td>クライアント</td><td class="src">S-27</td></tr>
+<tr><td class="id">CLI-022</td><td><code>CCMLOGMAXHISTORY</code></td><td><strong>1</strong></td><td>0 で履歴を保持しない</td><td>世代</td><td>クライアント</td><td class="src">S-27</td></tr>
+<tr><td class="id">CLI-023</td><td><code>CCMDEBUGLOGGING</code></td><td><strong>0</strong>（無効）</td><td>0／1。本番環境では非推奨</td><td>—</td><td>クライアント</td><td class="src">S-27</td></tr>
+<tr><td class="id">CLI-024</td><td><code>CCMENABLELOGGING</code></td><td><strong>TRUE</strong></td><td>TRUE／FALSE</td><td>—</td><td>クライアント</td><td class="src">S-27</td></tr>
+<tr><td class="id">CLI-025</td><td><code>CCMHTTPPORT</code></td><td><strong>80</strong></td><td>任意</td><td>TCP</td><td>クライアント</td><td class="src">S-27</td></tr>
+<tr><td class="id">CLI-026</td><td><code>CCMHTTPSPORT</code></td><td><strong>443</strong></td><td>任意</td><td>TCP</td><td>クライアント</td><td class="src">S-27</td></tr>
+<tr><td class="id">CLI-027</td><td><code>CCMINSTALLDIR</code></td><td><code>%WinDir%\CCM</code></td><td>任意。<code>ccmcore.dll</code> は常に System32／SysWOW64 に配置される</td><td>—</td><td>クライアント</td><td class="src">S-27</td></tr>
+<tr><td class="id">CLI-028</td><td><code>SMSSITECODE</code></td><td>—</td><td>3 文字のサイトコードまたは <code>AUTO</code>。<code>CCMHOSTNAME</code> 併用時に <code>AUTO</code> は使わない</td><td>—</td><td>クライアント</td><td class="src">S-27</td></tr>
+<tr><td class="id">CLI-029</td><td><code>SMSCONFIGSOURCE</code></td><td><strong>PU</strong></td><td>R（レジストリ）／P（コマンドライン）／M（既存設定）／U（アップグレード）の組み合わせ</td><td>—</td><td>クライアント</td><td class="src">S-27</td></tr>
+<tr><td class="id">CLI-030</td><td><code>PROVISIONTS</code></td><td>—</td><td>タスクシーケンス展開 ID。<strong>ccmsetup.msi でのみ使用可</strong>。起動される TS は<strong>既定のクライアント設定</strong>で動作する</td><td>—</td><td>クライアント</td><td class="src">S-27</td></tr>
+<tr><td class="id">CLI-031</td><td>設定の優先順位（再インストール時）</td><td>—</td><td>1. 既存ローカルポリシー、2. レジストリの前回コマンドライン、3. ccmsetup のパラメーター</td><td>—</td><td>クライアント</td><td class="src">S-27</td></tr>
+<tr><td class="id">CLI-032</td><td>CCMSetup 戻り値</td><td>—</td><td>0 成功／6 エラー／7 再起動が必要／8 セットアップ実行中／9 前提条件評価失敗／10 マニフェストハッシュ検証失敗</td><td>—</td><td>クライアント</td><td class="src">S-27</td></tr>
+<tr><td class="id">CLI-033</td><td>クライアントプッシュで使える CCMSetup パラメーター</td><td>—</td><td>/AllowMetered（2103 以降）、/AlwaysExcludeUpgrade、/BITSPriority、/downloadtimeout、/ExcludeFeatures、/forcereboot、/logon、/skipprereq、/UsePKICert のみ</td><td>—</td><td>サイト</td><td class="src">S-27</td></tr>
+<tr><td class="id">CLI-034</td><td><code>CCMADMINS</code></td><td>—</td><td>クライアント設定・ポリシーへアクセスできるアカウント／グループ（セミコロン区切り）</td><td>—</td><td>クライアント</td><td class="src">S-27</td></tr>
+<tr><td class="id">CLI-035</td><td><code>CCMALWAYSINF</code></td><td>—</td><td>1 で「常にインターネット」。<code>/UsePKICert</code>＋<code>CCMHOSTNAME</code>＋<code>SMSSITECODE</code> と併用</td><td>—</td><td>クライアント</td><td class="src">S-27</td></tr>
+<tr><td class="id">CLI-036</td><td><code>CCMFIRSTCERT</code></td><td>—</td><td>1 で<strong>有効期間が最も長い</strong> PKI 証明書を選択</td><td>—</td><td>クライアント</td><td class="src">S-27</td></tr>
+<tr><td class="id">CLI-037</td><td><code>CCMCERTNAMECHECK</code></td><td>—</td><td>2207 以降。0 で証明書のサブジェクト名チェックをスキップ</td><td>—</td><td>クライアント</td><td class="src">S-27</td></tr>
+<tr><td class="id">CLI-038</td><td><code>MANAGEDINSTALLER</code></td><td>—</td><td>1 で ccmsetup.exe と client.msi をマネージドインストーラーとして設定（WDAC 連携）</td><td>—</td><td>クライアント</td><td class="src">S-27</td></tr>
+<tr><td class="id">CLI-039</td><td><code>NOTIFYONLY</code></td><td>—</td><td>TRUE で状態を報告するのみで修復しない</td><td>—</td><td>クライアント</td><td class="src">S-27</td></tr>
+<tr><td class="id">CLI-040</td><td>クライアントのアンインストール（2111 以降）</td><td>—</td><td><code>/uninstall</code> でクライアントブートストラップ（ccmsetup.msi）も削除される</td><td>—</td><td>クライアント</td><td class="src">S-27</td></tr>
+
+<tr class="grp"><td colspan="7">CST｜クライアント設定（62 件）</td></tr>
+<tr><td class="id">CST-001</td><td>クライアントポリシーポーリング間隔</td><td><strong>60</strong></td><td>変更可。<strong>スケール値はこの既定値が前提</strong></td><td>分</td><td>クライアント</td><td class="src">S-25</td></tr>
+<tr><td class="id">CST-002</td><td>クライアントでのユーザーポリシーの有効化</td><td>—</td><td>Yes／No。No の場合、ユーザー対象の必須アプリを受け取れない</td><td>—</td><td>クライアント</td><td class="src">S-25</td></tr>
+<tr><td class="id">CST-003</td><td>インターネットクライアントのユーザーポリシー要求</td><td>—</td><td>Yes にするには「ユーザーポリシーの有効化」も Yes で、Windows 認証または Entra 認証が成立する必要がある</td><td>—</td><td>クライアント</td><td class="src">S-25</td></tr>
+<tr><td class="id">CST-004</td><td>複数ユーザーセッションでのユーザーポリシー</td><td><strong>無効</strong></td><td>新規インストール時に検出した場合のみ無効化。既存クライアントの更新では従来動作が維持される</td><td>—</td><td>クライアント</td><td class="src">S-25</td></tr>
+<tr><td class="id">CST-005</td><td>クライアントキャッシュサイズ（構成しない場合）</td><td><strong>5,120</strong></td><td>—</td><td>MB</td><td>クライアント</td><td class="src">S-25</td></tr>
+<tr><td class="id">CST-006</td><td>キャッシュサイズの決定方法（構成する場合）</td><td>—</td><td>最大サイズ（MB）と最大サイズ（ディスクの割合）の<strong>小さい方</strong></td><td>—</td><td>クライアント</td><td class="src">S-25</td></tr>
+<tr><td class="id">CST-007</td><td>キャッシュコンテンツの最小保持時間</td><td><strong>1,440</strong></td><td>最大 10,080（1 週間）</td><td>分</td><td>クライアント</td><td class="src">S-25</td></tr>
+<tr><td class="id">CST-008</td><td>ピアキャッシュ：初期ブロードキャストポート</td><td><strong>8004</strong></td><td>変更可（UDP）</td><td>UDP</td><td>クライアント</td><td class="src">S-25</td></tr>
+<tr><td class="id">CST-009</td><td>ピアキャッシュ：ダウンロードポート</td><td><strong>8003</strong></td><td>変更可（TCP）。Windows ファイアウォール規則は自動構成される</td><td>TCP</td><td>クライアント</td><td class="src">S-25</td></tr>
+<tr><td class="id">CST-010</td><td>BranchCache の構成</td><td>—</td><td>「構成する＝No」の場合 ConfigMgr は一切設定しない。無効化は「構成する＝Yes、有効＝No」</td><td>—</td><td>クライアント</td><td class="src">S-25</td></tr>
+<tr><td class="id">CST-011</td><td>PowerShell 実行ポリシー</td><td><strong>All Signed</strong></td><td>Bypass／Restricted／All Signed。PowerShell 2.0 以上が必要</td><td>—</td><td>クライアント</td><td class="src">S-25</td></tr>
+<tr><td class="id">CST-012</td><td>未署名スクリプト失敗時のエラー</td><td>—</td><td>0x87D00327（Script is not signed）、0x87D00320（スクリプトホスト未導入）</td><td>—</td><td>クライアント</td><td class="src">S-25</td></tr>
+<tr><td class="id">CST-013</td><td>期限のランダム化</td><td><strong>有効（最大 2 時間）</strong></td><td>「無効にする」を Yes にすると即時実行。<strong>手動作成の更新展開にのみ適用</strong>され、ADR やアプリ展開には適用されない</td><td>時間</td><td>クライアント</td><td class="src">S-25</td></tr>
+<tr><td class="id">CST-014</td><td>期限後の適用猶予期間</td><td>—</td><td>0〜120（アプリ展開では 1〜120）</td><td>時間</td><td>クライアント</td><td class="src">S-25／S-40</td></tr>
+<tr><td class="id">CST-015</td><td>インストール権限</td><td>—</td><td>All Users／Only Administrators／Only Administrators and primary users／No Users</td><td>—</td><td>クライアント</td><td class="src">S-25</td></tr>
+<tr><td class="id">CST-016</td><td>再起動時の BitLocker PIN 入力の一時停止</td><td>—</td><td>Always／Never。Always でも<strong>ユーザーによる再起動では抑止されない</strong></td><td>—</td><td>クライアント</td><td class="src">S-25</td></tr>
+<tr><td class="id">CST-017</td><td>新しい Software Center の使用</td><td><strong>Yes</strong></td><td>旧 Software Center とアプリケーションカタログはサポート終了</td><td>—</td><td>クライアント</td><td class="src">S-25</td></tr>
+<tr><td class="id">CST-018</td><td>「追加のソフトウェアが展開を管理する」</td><td>—</td><td>該当条件外で有効にすると<strong>更新と必須アプリがインストールされなくなる</strong></td><td>—</td><td>クライアント</td><td class="src">S-25</td></tr>
+<tr><td class="id">CST-019</td><td>期限後にデバイスが再起動されるまでの時間</td><td><strong>90</strong></td><td>最大 20,160（2 週間）。最短のメンテナンスウィンドウより短くする</td><td>分</td><td>クライアント</td><td class="src">S-26</td></tr>
+<tr><td class="id">CST-020</td><td>最終カウントダウン通知の提示時間</td><td><strong>15</strong></td><td>最短のメンテナンスウィンドウより短くする</td><td>分</td><td>クライアント</td><td class="src">S-26</td></tr>
+<tr><td class="id">CST-021</td><td>期限後のリマインダー通知の頻度</td><td><strong>240</strong></td><td>「再起動までの時間」−「最終カウントダウン」より小さくする</td><td>分</td><td>クライアント</td><td class="src">S-26</td></tr>
+<tr><td class="id">CST-022</td><td>ConfigMgr がデバイスの再起動を強制できる</td><td><strong>有効</strong></td><td>無効にすると再起動関連の時間設定が構成できなくなる</td><td>—</td><td>クライアント</td><td class="src">S-26</td></tr>
+<tr><td class="id">CST-023</td><td>進行状況バーの表示</td><td>—</td><td>再起動まで 24 時間未満になると表示される</td><td>時間</td><td>クライアント</td><td class="src">S-26</td></tr>
+<tr><td class="id">CST-024</td><td>Windows ネイティブ再起動（USO）</td><td>—</td><td>2309 以降。期限（日数）と組織名を指定できる</td><td>—</td><td>クライアント</td><td class="src">S-26</td></tr>
+<tr><td class="id">CST-025</td><td>低権限ユーザーによる Windows Server の再起動</td><td>無効</td><td>有効にすると他ユーザー・サービスに影響する可能性がある</td><td>—</td><td>クライアント</td><td class="src">S-26</td></tr>
+<tr><td class="id">CST-026</td><td>ハードウェアインベントリの有効化</td><td><strong>Yes</strong></td><td>—</td><td>—</td><td>クライアント</td><td class="src">S-25</td></tr>
+<tr><td class="id">CST-027</td><td>ハードウェアインベントリのスケジュール</td><td><strong>7 日</strong></td><td>変更可（高頻度化はスケール前提を外れる）</td><td>日</td><td>クライアント</td><td class="src">S-25</td></tr>
+<tr><td class="id">CST-028</td><td>ハードウェアインベントリの最大ランダム遅延</td><td><strong>240</strong></td><td>0〜480</td><td>分</td><td>クライアント</td><td class="src">S-25</td></tr>
+<tr><td class="id">CST-029</td><td>カスタム MIF ファイルの最大サイズ</td><td><strong>250</strong></td><td>1〜5,120。既定のクライアント設定でのみ構成可能</td><td>KB</td><td>クライアント</td><td class="src">S-25</td></tr>
+<tr><td class="id">CST-030</td><td>MIF ファイルの既定パス</td><td>—</td><td>IDMIF：<code>Windows\System32\CCM\Inventory\Idmif</code>、NOIDMIF：<code>...\Noidmif</code></td><td>—</td><td>クライアント</td><td class="src">S-25</td></tr>
+<tr><td class="id">CST-031</td><td>ソフトウェアインベントリの有効化</td><td><strong>Yes</strong></td><td>—</td><td>—</td><td>クライアント</td><td class="src">S-25</td></tr>
+<tr><td class="id">CST-032</td><td>ソフトウェアインベントリのスケジュール</td><td><strong>7 日</strong></td><td>変更可</td><td>日</td><td>クライアント</td><td class="src">S-25</td></tr>
+<tr><td class="id">CST-033</td><td>インベントリレポートの詳細</td><td><strong>Full details</strong></td><td>File only／Product only／Full details</td><td>—</td><td>クライアント</td><td class="src">S-25</td></tr>
+<tr><td class="id">CST-034</td><td>収集ファイルの上限サイズ</td><td>—</td><td><strong>20 MB を超えるファイルは収集しない</strong></td><td>MB</td><td>クライアント</td><td class="src">S-25</td></tr>
+<tr><td class="id">CST-035</td><td>収集ファイルの保存世代</td><td><strong>5</strong></td><td>サイトサーバーの <code>Inboxes\sinv.box\FileCol</code> に保存。未変更のファイルは再収集されない</td><td>世代</td><td>サイトサーバー</td><td class="src">S-25</td></tr>
+<tr><td class="id">CST-036</td><td>ソフトウェア測定の有効化</td><td><strong>Yes</strong></td><td>—</td><td>—</td><td>クライアント</td><td class="src">S-25</td></tr>
+<tr><td class="id">CST-037</td><td>ソフトウェア測定のデータ収集</td><td><strong>7 日</strong></td><td>変更可</td><td>日</td><td>クライアント</td><td class="src">S-25</td></tr>
+<tr><td class="id">CST-038</td><td>ソフトウェア更新スキャンスケジュール</td><td><strong>7 日</strong></td><td><strong>1 日未満を指定すると 1 日に切り上げ</strong>。実行時刻に最大 2 時間のランダム遅延</td><td>日</td><td>クライアント</td><td class="src">S-25</td></tr>
+<tr><td class="id">CST-039</td><td>更新展開の再評価スケジュール</td><td><strong>7 日</strong></td><td>1 日未満は 1 日に切り上げ</td><td>日</td><td>クライアント</td><td class="src">S-25</td></tr>
+<tr><td class="id">CST-040</td><td>更新スキャンでのユーザープロキシ許可</td><td><strong>No</strong></td><td>Yes にすると HTTP ベース WSUS でユーザープロキシを使用できる（セキュリティ上のトレードオフあり）</td><td>—</td><td>クライアント</td><td class="src">S-25</td></tr>
+<tr><td class="id">CST-041</td><td>WSUS の TLS 証明書ピン留め</td><td><strong>Yes</strong></td><td>2103 以降。クライアントの <code>WindowsServerUpdateServices</code> ストアに証明書が必要</td><td>—</td><td>クライアント</td><td class="src">S-25</td></tr>
+<tr><td class="id">CST-042</td><td>期限到達時に他の展開も併せてインストール</td><td><strong>No</strong></td><td>—</td><td>—</td><td>クライアント</td><td class="src">S-25</td></tr>
+<tr><td class="id">CST-043</td><td>併せてインストールする対象期間</td><td><strong>7 日</strong></td><td>1〜23 時間、または 1〜365 日</td><td>日／時間</td><td>クライアント</td><td class="src">S-25</td></tr>
+<tr><td class="id">CST-044</td><td>差分コンテンツのダウンロード許可</td><td>—</td><td>Yes にすると全 Windows 更新で差分ダウンロードが使われる。CMG 利用時はサードパーティ更新がダウンロードされなくなる</td><td>—</td><td>クライアント</td><td class="src">S-25</td></tr>
+<tr><td class="id">CST-045</td><td>差分コンテンツ受信ポート</td><td><strong>8005</strong></td><td>クライアントのファイアウォール開放は不要</td><td>TCP</td><td>クライアント</td><td class="src">S-25</td></tr>
+<tr><td class="id">CST-046</td><td>差分コンテンツの即時フォールバック</td><td><strong>No</strong></td><td>2010 以降。差分ダウンロードジョブの<strong>タイムアウトは 5 分</strong></td><td>—</td><td>クライアント</td><td class="src">S-25</td></tr>
+<tr><td class="id">CST-047</td><td>Microsoft 365 Apps の更新通知</td><td><strong>No</strong></td><td>2111 以降。Software Center 側の通知設定と組み合わせて決まる</td><td>—</td><td>クライアント</td><td class="src">S-25</td></tr>
+<tr><td class="id">CST-048</td><td>All deployments ウィンドウでの更新インストール</td><td><strong>No</strong></td><td>Yes にすると両方のウィンドウで更新をインストールする。タスクシーケンス用ウィンドウにも適用される</td><td>—</td><td>クライアント</td><td class="src">S-25</td></tr>
+<tr><td class="id">CST-049</td><td>機能更新のスレッド優先度</td><td><strong>Not Configured</strong></td><td>Not Configured／Normal／Low。インプレースアップグレード TS には影響しない</td><td>—</td><td>クライアント</td><td class="src">S-25</td></tr>
+<tr><td class="id">CST-050</td><td>Dynamic Update</td><td><strong>Not Configured</strong></td><td>Yes／No。UUP ベースの機能更新では <code>/DynamicUpdate NoDrivers</code> のみ適用</td><td>—</td><td>クライアント</td><td class="src">S-25</td></tr>
+<tr><td class="id">CST-051</td><td>サービシングで導入された機能を既定でオフ</td><td><strong>Not Configured</strong></td><td>Yes／No。Windows 11 22621.1344 以降が対象</td><td>—</td><td>クライアント</td><td class="src">S-25</td></tr>
+<tr><td class="id">CST-052</td><td>状態メッセージ報告サイクル</td><td><strong>15</strong></td><td>変更可</td><td>分</td><td>クライアント</td><td class="src">S-25</td></tr>
+<tr><td class="id">CST-053</td><td>ユーザーデバイスアフィニティ：使用量しきい値（分）</td><td><strong>2,880</strong></td><td>変更可</td><td>分</td><td>クライアント</td><td class="src">S-25</td></tr>
+<tr><td class="id">CST-054</td><td>ユーザーデバイスアフィニティ：対象期間（日）</td><td><strong>30</strong></td><td>変更可</td><td>日</td><td>クライアント</td><td class="src">S-25</td></tr>
+<tr><td class="id">CST-055</td><td>使用状況からのアフィニティ自動構成</td><td><strong>No</strong></td><td>Yes／No</td><td>—</td><td>クライアント</td><td class="src">S-25</td></tr>
+<tr><td class="id">CST-056</td><td>従量制インターネット接続でのクライアント通信</td><td><strong>Block</strong></td><td>Allow／Limit／Block。<strong>Software Center からのユーザー操作は常に許可される</strong></td><td>—</td><td>クライアント</td><td class="src">S-25</td></tr>
+<tr><td class="id">CST-057</td><td>コンプライアンス設定のスクリプト実行タイムアウト</td><td><strong>60</strong></td><td>60〜600（2207 以降）</td><td>秒</td><td>クライアント</td><td class="src">S-25</td></tr>
+<tr><td class="id">CST-058</td><td>リモートコントロール</td><td><strong>無効</strong></td><td>アクセスレベルは No Access／View Only／Full Control</td><td>—</td><td>クライアント</td><td class="src">S-25</td></tr>
+<tr><td class="id">CST-059</td><td>リモートアシスタンスのアクセスレベル</td><td><strong>None</strong></td><td>None／Remote Viewing／Full Control。<strong>クライアント側ユーザーの許可は常に必要</strong></td><td>—</td><td>クライアント</td><td class="src">S-25</td></tr>
+<tr><td class="id">CST-060</td><td>リモートコントロールのセッション音</td><td><strong>セッションの開始と終了時</strong></td><td>No sound／Beginning and end／Repeatedly</td><td>—</td><td>クライアント</td><td class="src">S-25</td></tr>
+<tr><td class="id">CST-061</td><td>ソフトウェア展開の再評価スケジュール</td><td><strong>7 日</strong></td><td>既定より短くすることは非推奨（クライアント負荷が大きい）</td><td>日</td><td>クライアント</td><td class="src">S-25</td></tr>
+<tr><td class="id">CST-062</td><td>Endpoint Protection クライアントのメンテナンスウィンドウ</td><td>—</td><td>インストールには<strong>30 分以上</strong>のウィンドウが必要</td><td>分</td><td>クライアント</td><td class="src">S-25</td></tr>
+
+<tr class="grp"><td colspan="7">COL｜コレクション・メンテナンスウィンドウ（22 件）</td></tr>
+<tr><td class="id">COL-001</td><td>増分更新を有効にするコレクション数</td><td>—</td><td><strong>200 以下を推奨</strong></td><td>件</td><td>階層</td><td class="src">S-23</td></tr>
+<tr><td class="id">COL-002</td><td>増分評価の間隔</td><td>—</td><td>サイトコンポーネント「コレクションメンバーシップの評価」で設定</td><td>分</td><td>サイト</td><td class="src">S-57</td></tr>
+<tr><td class="id">COL-003</td><td>コレクション評価を行うサイト</td><td>—</td><td><strong>プライマリサイトのみ</strong>（CAS は評価せず、セカンダリはレプリケートされたデータを使う）</td><td>—</td><td>階層</td><td class="src">S-23</td></tr>
+<tr><td class="id">COL-004</td><td>組み込みコレクション</td><td>—</td><td>All User Groups／All Users／All Users and User Groups／All Desktop and Server Clients／All Mobile Devices／All Systems／All Unknown Computers／Co-management Eligible Devices</td><td>—</td><td>階層</td><td class="src">S-22</td></tr>
+<tr><td class="id">COL-005</td><td>組み込みコレクションの変更</td><td>—</td><td><strong>変更できない</strong></td><td>—</td><td>階層</td><td class="src">S-22</td></tr>
+<tr><td class="id">COL-006</td><td>Co-management Eligible Devices の追加版</td><td>—</td><td>2111</td><td>—</td><td>階層</td><td class="src">S-22</td></tr>
+<tr><td class="id">COL-007</td><td>メンテナンスウィンドウの最小長</td><td>—</td><td>5</td><td>分</td><td>コレクション</td><td class="src">S-24</td></tr>
+<tr><td class="id">COL-008</td><td>メンテナンスウィンドウの最大長</td><td>—</td><td>24（コンソールはこれを超える単一ウィンドウを許可しない）</td><td>時間</td><td>コレクション</td><td class="src">S-24</td></tr>
+<tr><td class="id">COL-009</td><td>メンテナンスウィンドウの既定の長さ</td><td><strong>3 時間（01:00〜04:00）</strong></td><td>変更可</td><td>時間</td><td>コレクション</td><td class="src">S-24</td></tr>
+<tr><td class="id">COL-010</td><td>メンテナンスウィンドウの既定の繰り返し</td><td>週 1 回（作成時の曜日）</td><td>変更可</td><td>—</td><td>コレクション</td><td class="src">S-24</td></tr>
+<tr><td class="id">COL-011</td><td>メンテナンスウィンドウの UTC</td><td><strong>無効</strong></td><td>有効にすると全デバイスで同時刻に開始する</td><td>—</td><td>コレクション</td><td class="src">S-24</td></tr>
+<tr><td class="id">COL-012</td><td>メンテナンスウィンドウの適用対象</td><td><strong>すべての展開</strong></td><td>ソフトウェア更新／タスクシーケンスに限定可能</td><td>—</td><td>コレクション</td><td class="src">S-24</td></tr>
+<tr><td class="id">COL-013</td><td>重複するウィンドウの扱い</td><td>—</td><td><strong>結合して 1 つのウィンドウ</strong>として扱う</td><td>—</td><td>クライアント</td><td class="src">S-24</td></tr>
+<tr><td class="id">COL-014</td><td>ウィンドウ内で実行できる条件</td><td>—</td><td>展開の最大許容実行時間がウィンドウ長を超えないこと</td><td>—</td><td>クライアント</td><td class="src">S-24</td></tr>
+<tr><td class="id">COL-015</td><td>更新インストール可否の判定における加算</td><td>—</td><td>最大実行時間＋<strong>5 分</strong>（再起動を見込む）</td><td>分</td><td>クライアント</td><td class="src">S-23</td></tr>
+<tr><td class="id">COL-016</td><td>All Systems へのメンテナンスウィンドウ</td><td>—</td><td><strong>作成できない</strong></td><td>—</td><td>コレクション</td><td class="src">S-24</td></tr>
+<tr><td class="id">COL-017</td><td>複数ウィンドウがある場合の更新インストール</td><td>—</td><td>既定では「ソフトウェア更新」ウィンドウのみ使用（クライアント設定で変更可）</td><td>—</td><td>クライアント</td><td class="src">S-24</td></tr>
+<tr><td class="id">COL-018</td><td>月次ウィンドウのオフセット</td><td>—</td><td>2207 以降。月末週のオフセット不具合は<strong>2503 で解消</strong></td><td>—</td><td>コレクション</td><td class="src">S-24</td></tr>
+<tr><td class="id">COL-019</td><td>UTC ウィンドウと DST</td><td>—</td><td>有効日時点のバイアスを使うため、DST 切替後に<strong>1 時間ずれる</strong></td><td>時間</td><td>クライアント</td><td class="src">S-24</td></tr>
+<tr><td class="id">COL-020</td><td>ウィンドウ外でのコンテンツダウンロード</td><td>—</td><td>「ダウンロードしてローカルで実行」の展開は<strong>ウィンドウ外でもダウンロード可能</strong></td><td>—</td><td>クライアント</td><td class="src">S-24</td></tr>
+<tr><td class="id">COL-021</td><td>ウィンドウ外の再起動</td><td>既定で不許可</td><td>展開設定で上書き可能</td><td>—</td><td>クライアント</td><td class="src">S-24</td></tr>
+<tr><td class="id">COL-022</td><td>コレクションの最大作成数</td><td>—</td><td><span class="tag dt">未確認</span></td><td>—</td><td>階層</td><td class="src">—</td></tr>
+
+<tr class="grp"><td colspan="7">CNT｜コンテンツ管理・配布ポイント（40 件）</td></tr>
+<tr><td class="id">CNT-001</td><td>コンテンツソースの優先順位</td><td>—</td><td>同一コンピューターの DP → 同一サブネットのピア → 同一サブネットの DP → 同一境界グループのピア → 現在の境界グループの DP → 近隣境界グループの DP → 既定サイト境界グループの DP → Windows Update → インターネット向け DP → コンテンツ対応 CMG</td><td>—</td><td>クライアント</td><td class="src">S-31</td></tr>
+<tr><td class="id">CNT-002</td><td>BDR の増分バージョン保持数</td><td>—</td><td><strong>5</strong>（6 回目の変更で全体を再配布）</td><td>世代</td><td>コンテンツ</td><td class="src">S-31</td></tr>
+<tr><td class="id">CNT-003</td><td>BDR の既定状態</td><td>—</td><td>アプリケーションは常に有効、パッケージは<strong>既定無効</strong>（パッケージごとに有効化）</td><td>—</td><td>コンテンツ</td><td class="src">S-31</td></tr>
+<tr><td class="id">CNT-004</td><td>BDR をサポートしない構成</td><td>—</td><td>プル配布ポイント、コンテンツ対応 CMG</td><td>—</td><td>コンテンツ</td><td class="src">S-31</td></tr>
+<tr><td class="id">CNT-005</td><td>差分レプリケーション（ファイル単位）</td><td>—</td><td>既定で有効、<span class="tag dt">変更不可</span></td><td>—</td><td>コンテンツ</td><td class="src">S-31</td></tr>
+<tr><td class="id">CNT-006</td><td>BranchCache のサブネット越え</td><td>—</td><td><strong>不可</strong>（ピアキャッシュと配信最適化は可能）</td><td>—</td><td>クライアント</td><td class="src">S-31</td></tr>
+<tr><td class="id">CNT-007</td><td>ピアキャッシュの対応コンテンツ</td><td>—</td><td>すべての ConfigMgr コンテンツ</td><td>—</td><td>クライアント</td><td class="src">S-31</td></tr>
+<tr><td class="id">CNT-008</td><td>配信最適化の対応コンテンツ</td><td>—</td><td>Windows 更新、ドライバー、ストアアプリ</td><td>—</td><td>クライアント</td><td class="src">S-31</td></tr>
+<tr><td class="id">CNT-009</td><td>ドライブ空き容量予約</td><td>—</td><td>配布ポイントのインストール時のみ設定可能（MB 単位）</td><td>MB</td><td>配布ポイント</td><td class="src">S-32</td></tr>
+<tr><td class="id">CNT-010</td><td>コンテンツの場所の既定</td><td><strong>Automatic</strong></td><td>最も空き容量の大きいドライブがプライマリ、次がセカンダリ</td><td>—</td><td>配布ポイント</td><td class="src">S-32</td></tr>
+<tr><td class="id">CNT-011</td><td>コンテンツライブラリ／パッケージ共有のドライブ数</td><td>—</td><td>各最大 2 台（超過分は別ドライブへ自動継続）</td><td>台</td><td>配布ポイント</td><td class="src">S-32</td></tr>
+<tr><td class="id">CNT-012</td><td>特定ドライブの使用抑止</td><td>—</td><td>ルートに空ファイル <code>NO_SMS_ON_DRIVE.SMS</code> を配置</td><td>—</td><td>配布ポイント</td><td class="src">S-32</td></tr>
+<tr><td class="id">CNT-013</td><td>コンテンツ検証の優先度</td><td><strong>Lowest</strong></td><td>上げると CPU／ディスク使用率が増えるが早く完了する</td><td>—</td><td>配布ポイント</td><td class="src">S-32</td></tr>
+<tr><td class="id">CNT-014</td><td>コンテンツ検証スケジュールの表示</td><td>—</td><td>指定はローカル時刻だが<strong>コンソールは UTC で表示する</strong></td><td>—</td><td>配布ポイント</td><td class="src">S-32</td></tr>
+<tr><td class="id">CNT-015</td><td>データ転送スケジュールの既定</td><td><strong>すべての優先度に開放</strong></td><td>「中・高のみ」「高のみ」「閉鎖」。<strong>送信元サイトのタイムゾーン基準</strong></td><td>—</td><td>配布ポイント</td><td class="src">S-32</td></tr>
+<tr><td class="id">CNT-016</td><td>レート制限の既定</td><td><strong>無制限</strong></td><td>パルスモード／時間帯ごとの最大転送率（<strong>帯域ではなく送信時間の割合</strong>を制御）</td><td>—</td><td>配布ポイント</td><td class="src">S-32</td></tr>
+<tr><td class="id">CNT-017</td><td>スケジュール／レート制限の適用条件</td><td>—</td><td><strong>サイトサーバーからリモートの配布ポイントのみ</strong>、かつ既存 DP の編集時のみ設定可能</td><td>—</td><td>配布ポイント</td><td class="src">S-32</td></tr>
+<tr><td class="id">CNT-018</td><td>PXE：WDS なし PXE レスポンダー</td><td>—</td><td>IPv6 対応。DHCP サービスと同一サーバーに配置可能</td><td>—</td><td>配布ポイント</td><td class="src">S-32</td></tr>
+<tr><td class="id">CNT-019</td><td>PXE サーバー応答遅延</td><td><strong>即時応答</strong></td><td>秒単位で指定可能（複数 PXE サーバー環境向け）</td><td>秒</td><td>配布ポイント</td><td class="src">S-32</td></tr>
+<tr><td class="id">CNT-020</td><td>PXE のユーザーデバイスアフィニティ</td><td><strong>許可しない</strong></td><td>自動承認あり／管理者承認待ち／許可しない。<code>SMSTSAssignUsersMode</code> と一致させる</td><td>—</td><td>配布ポイント</td><td class="src">S-32</td></tr>
+<tr><td class="id">CNT-021</td><td>マルチキャストのアドレス範囲</td><td>DHCP から取得</td><td>239.0.0.0〜239.255.255.255 を指定可能</td><td>—</td><td>配布ポイント</td><td class="src">S-32</td></tr>
+<tr><td class="id">CNT-022</td><td>マルチキャストのセッション開始遅延</td><td>—</td><td>分単位で指定（最初の要求に応答するまでの待ち時間）</td><td>分</td><td>配布ポイント</td><td class="src">S-32</td></tr>
+<tr><td class="id">CNT-023</td><td>マルチキャストの最小セッションサイズ</td><td>—</td><td>クライアント数で指定</td><td>台</td><td>配布ポイント</td><td class="src">S-32</td></tr>
+<tr><td class="id">CNT-024</td><td>PXE とマルチキャストの排他制約</td><td>—</td><td>マルチキャストは WDS 必須。<strong>「WDS なし PXE レスポンダー」とマルチキャストは併用できない</strong></td><td>—</td><td>配布ポイント</td><td class="src">S-32</td></tr>
+<tr><td class="id">CNT-025</td><td>Windows LEDBAT の要件</td><td>—</td><td>Windows Server 1709 以降、または Server 2016＋KB4132216／KB4284833、Server 2019</td><td>—</td><td>配布ポイント</td><td class="src">S-32</td></tr>
+<tr><td class="id">CNT-026</td><td>SUP での LEDBAT</td><td>—</td><td>2203 以降、DP と SUP で個別に構成可能</td><td>—</td><td>SUP</td><td class="src">S-31</td></tr>
+<tr><td class="id">CNT-027</td><td>メンテナンスモード中の挙動</td><td>—</td><td>コンテンツ配布停止、MP が場所を返さない、プロパティは読み取り専用、<strong>スケジュールタスクは継続</strong>、サイト更新の対象にはなる</td><td>—</td><td>配布ポイント</td><td class="src">S-32</td></tr>
+<tr><td class="id">CNT-028</td><td>メンテナンスモードに必要な権限</td><td>—</td><td><code>Site</code> クラスへの <strong>Modify</strong>（Infrastructure Administrator／Full Administrator）</td><td>—</td><td>RBAC</td><td class="src">S-32</td></tr>
+<tr><td class="id">CNT-029</td><td>メンテナンスモード中の禁止操作</td><td>—</td><td>ロールの削除、配布ポイントの再割り当て</td><td>—</td><td>配布ポイント</td><td class="src">S-32</td></tr>
+<tr><td class="id">CNT-030</td><td>配布ポイント再割り当ての条件</td><td>—</td><td>対象サーバーが<strong>配布ポイントロールのみ</strong>をホストしていること。CMG は不可</td><td>—</td><td>配布ポイント</td><td class="src">S-32</td></tr>
+<tr><td class="id">CNT-031</td><td>再割り当て後の証明書</td><td>—</td><td>更新が必要。未更新ではコンテンツ検証メッセージと PXE サポートが失敗する</td><td>—</td><td>配布ポイント</td><td class="src">S-32</td></tr>
+<tr><td class="id">CNT-032</td><td>再割り当て後の境界グループ</td><td>—</td><td>元サイトの既定境界グループから外れる。<strong>新サイトの既定境界グループへ手動追加</strong>が必要</td><td>—</td><td>配布ポイント</td><td class="src">S-32</td></tr>
+<tr><td class="id">CNT-033</td><td>オンデマンドコンテンツ配布</td><td>—</td><td>配布ポイント側とパッケージ／アプリ側の<strong>双方</strong>で有効化が必要</td><td>—</td><td>コンテンツ</td><td class="src">S-31</td></tr>
+<tr><td class="id">CNT-034</td><td>同時配布設定：最大パッケージ数</td><td><strong>3</strong></td><td><strong>CMG（クラウド配布ポイント）へ配布する場合は引き上げない</strong></td><td>件</td><td>サイト</td><td class="src">S-57</td></tr>
+<tr><td class="id">CNT-035</td><td>MCC のディスク容量</td><td><strong>100</strong></td><td>GB または割合で指定</td><td>GB</td><td>配布ポイント</td><td class="src">S-33</td></tr>
+<tr><td class="id">CNT-036</td><td>MCC の同居制約</td><td>—</td><td><strong>他のサイトロール（管理ポイント等）と同居する DP では非サポート</strong></td><td>—</td><td>配布ポイント</td><td class="src">S-33</td></tr>
+<tr><td class="id">CNT-037</td><td>MCC の前提</td><td>—</td><td>サポート対象 Windows Server、.NET 4.8 以上、既定 Web サイトのポート 80、<strong>IIS ARR を事前インストールしない</strong></td><td>—</td><td>配布ポイント</td><td class="src">S-33</td></tr>
+<tr><td class="id">CNT-038</td><td>MCC の対象コンテンツ</td><td>—</td><td>クラウド管理コンテンツのみ。<strong>ConfigMgr 発のコンテンツは対象外</strong></td><td>—</td><td>配布ポイント</td><td class="src">S-33</td></tr>
+<tr><td class="id">CNT-039</td><td>MCC の境界グループ要件</td><td>—</td><td>クライアントと MCC 有効 DP が<strong>同一境界グループ</strong>にあること（近隣・既定サイト境界グループは不可）</td><td>—</td><td>配布ポイント</td><td class="src">S-33</td></tr>
+<tr><td class="id">CNT-040</td><td>MCC のライセンス要件</td><td>—</td><td>Windows Enterprise E3／E5、Windows Education A3／A5、Windows VDA E3／E5 のいずれか（デバイスごと）</td><td>—</td><td>クライアント</td><td class="src">S-33</td></tr>
+
+<tr class="grp"><td colspan="7">APP｜アプリ・スクリプト・CMPivot（30 件）</td></tr>
+<tr><td class="id">APP-001</td><td>アプリ展開の目的</td><td>—</td><td>Available／Required。Uninstall を選ぶと自動的に Required になる</td><td>—</td><td>展開</td><td class="src">S-40</td></tr>
+<tr><td class="id">APP-002</td><td>展開アクションの変更</td><td>—</td><td><strong>作成後に変更できない</strong></td><td>—</td><td>展開</td><td class="src">S-40</td></tr>
+<tr><td class="id">APP-003</td><td>Install と Uninstall 展開の競合</td><td>—</td><td><strong>Install が優先される</strong></td><td>—</td><td>展開</td><td class="src">S-40</td></tr>
+<tr><td class="id">APP-004</td><td>コレクション離脱時のアンインストール</td><td>—</td><td>2107 以降。デバイス対象かつ Required の展開のみ</td><td>—</td><td>展開</td><td class="src">S-40</td></tr>
+<tr><td class="id">APP-005</td><td>主要デバイスへの事前展開</td><td>—</td><td>Required のみ。ユーザーの操作が必要なインストールには使用しない</td><td>—</td><td>展開</td><td class="src">S-40</td></tr>
+<tr><td class="id">APP-006</td><td>置換バージョンの自動アップグレード</td><td>—</td><td><strong>管理者承認の有無にかかわらず動作する</strong></td><td>—</td><td>展開</td><td class="src">S-40</td></tr>
+<tr><td class="id">APP-007</td><td>承認設定の適用条件</td><td>—</td><td>Required 展開およびデバイスコレクションへの展開では<strong>選択できない</strong></td><td>—</td><td>展開</td><td class="src">S-40</td></tr>
+<tr><td class="id">APP-008</td><td>適用猶予期間（アプリ展開）</td><td>—</td><td>クライアント設定で 1〜120 時間</td><td>時間</td><td>展開</td><td class="src">S-40</td></tr>
+<tr><td class="id">APP-009</td><td>シミュレート展開の対象</td><td>—</td><td>必須アプリケーションのみ。<strong>パッケージとソフトウェア更新は不可</strong></td><td>—</td><td>展開</td><td class="src">S-40</td></tr>
+<tr><td class="id">APP-010</td><td>オンプレミス MDM デバイスの展開機能</td><td>—</td><td>シミュレート展開・ユーザーエクスペリエンス・スケジュール設定を<span class="tag na">非サポート</span></td><td>—</td><td>展開</td><td class="src">S-40</td></tr>
+<tr><td class="id">APP-011</td><td>アプリ展開の最大許容実行時間の既定</td><td>—</td><td><span class="tag dt">未確認</span></td><td>分</td><td>展開</td><td class="src">—</td></tr>
+<tr><td class="id">APP-012</td><td>Run Scripts の対応言語</td><td>—</td><td><strong>PowerShell のみ</strong></td><td>—</td><td>スクリプト</td><td class="src">S-41</td></tr>
+<tr><td class="id">APP-013</td><td>Run Scripts のクライアント要件</td><td>—</td><td>PowerShell 3.0 以降、ConfigMgr クライアント 1706 以降</td><td>—</td><td>クライアント</td><td class="src">S-41</td></tr>
+<tr><td class="id">APP-014</td><td>スクリプトパラメーターの最大数</td><td>—</td><td>10</td><td>個</td><td>スクリプト</td><td class="src">S-41</td></tr>
+<tr><td class="id">APP-015</td><td>スクリプトパラメーターの型</td><td>—</td><td>整数、文字列、リスト</td><td>—</td><td>スクリプト</td><td class="src">S-41</td></tr>
+<tr><td class="id">APP-016</td><td>パラメーター値の制約</td><td>—</td><td><strong>単一引用符を含められない</strong></td><td>—</td><td>スクリプト</td><td class="src">S-41</td></tr>
+<tr><td class="id">APP-017</td><td>スクリプトの承認モデル</td><td>—</td><td>作成者と承認者を分離。既定では自作スクリプトを自分で承認できない</td><td>—</td><td>スクリプト</td><td class="src">S-41</td></tr>
+<tr><td class="id">APP-018</td><td>スクリプト実行に必要な権限</td><td>—</td><td>作成：SMS Scripts の Create／承認：Approve／実行：Collection の Run Script</td><td>—</td><td>RBAC</td><td class="src">S-41</td></tr>
+<tr><td class="id">APP-019</td><td>スクリプトの実行コンテキスト</td><td>—</td><td>対象クライアントの system（computer）アカウント</td><td>—</td><td>クライアント</td><td class="src">S-41</td></tr>
+<tr><td class="id">APP-020</td><td>スクリプト実行のタイムアウト</td><td>—</td><td><strong>1 時間</strong>。時間内に実行されなかった場合は再実行が必要</td><td>時間</td><td>スクリプト</td><td class="src">S-41</td></tr>
+<tr><td class="id">APP-021</td><td>スクリプト出力の上限</td><td>—</td><td><strong>4 KB で切り捨て</strong>（JSON 形式）</td><td>KB</td><td>スクリプト</td><td class="src">S-41</td></tr>
+<tr><td class="id">APP-022</td><td>スケジュール済みスクリプトの処理数</td><td>—</td><td><strong>5 分あたり最大 25 件</strong>（2309 以降のスケジュール機能）</td><td>件/5 分</td><td>サイト</td><td class="src">S-41</td></tr>
+<tr><td class="id">APP-023</td><td>スクリプトのフォルダー管理</td><td>—</td><td>2403 以降</td><td>—</td><td>スクリプト</td><td class="src">S-41</td></tr>
+<tr><td class="id">APP-024</td><td>マルウェア対策の除外推奨パス</td><td>—</td><td><code>%windir%\CCM\ScriptStore</code></td><td>—</td><td>クライアント</td><td class="src">S-41／S-42</td></tr>
+<tr><td class="id">APP-025</td><td>CMPivot のクライアント要件</td><td>—</td><td>PowerShell 4 以上（Administrators／Connection／IPConfig／SMBConfig は 5.0）</td><td>—</td><td>クライアント</td><td class="src">S-42</td></tr>
+<tr><td class="id">APP-026</td><td>CMPivot の権限</td><td>—</td><td>Collection の Run CMPivot、Inventory Reports の Read（2107 以降は SMS Scripts の Read と既定スコープが不要）</td><td>—</td><td>RBAC</td><td class="src">S-42</td></tr>
+<tr><td class="id">APP-027</td><td>CMPivot の結果表示上限</td><td>—</td><td><strong>20,000 行</strong></td><td>行</td><td>コンソール</td><td class="src">S-42</td></tr>
+<tr><td class="id">APP-028</td><td>CMPivot のクエリタイムアウト</td><td>—</td><td><strong>1 時間</strong></td><td>時間</td><td>コンソール</td><td class="src">S-42</td></tr>
+<tr><td class="id">APP-029</td><td>CMPivot の状態メッセージサイズ</td><td>—</td><td>InstallSoftware／Process などで 1 クライアントあたり 1 KB 未満（ハードウェアインベントリ系は数 MB になりうる）</td><td>KB</td><td>クライアント</td><td class="src">S-42</td></tr>
+<tr><td class="id">APP-030</td><td>CMPivot の同時実行数</td><td>—</td><td>1 台のコンソール端末で<strong>同時 1 インスタンス</strong>のみ</td><td>—</td><td>コンソール</td><td class="src">S-42</td></tr>
+
+<tr class="grp"><td colspan="7">SUM｜ソフトウェア更新管理（42 件）</td></tr>
+<tr><td class="id">SUM-001</td><td>1 展開あたりのソフトウェア更新数</td><td>—</td><td><strong>1,000</strong></td><td>件</td><td>展開</td><td class="src">S-09／S-35</td></tr>
+<tr><td class="id">SUM-002</td><td>構成基準に含める更新数</td><td>—</td><td>1,000 まで</td><td>件</td><td>構成基準</td><td class="src">S-09</td></tr>
+<tr><td class="id">SUM-003</td><td>ADR のセキュリティスコープ数</td><td>—</td><td>580 未満</td><td>件</td><td>ADR</td><td class="src">S-09</td></tr>
+<tr><td class="id">SUM-004</td><td>ADR 評価の実行可能回数</td><td>—</td><td><strong>1 日 3 回まで</strong>。同期スケジュールを超える頻度にしない</td><td>回/日</td><td>ADR</td><td class="src">S-35</td></tr>
+<tr><td class="id">SUM-005</td><td>ADR の組み込みテンプレート</td><td>—</td><td>Patch Tuesday／Office 365 Client Updates／SCEP and Windows Defender Antivirus Updates</td><td>—</td><td>ADR</td><td class="src">S-35</td></tr>
+<tr><td class="id">SUM-006</td><td>ADR の説明フィールド</td><td>空欄</td><td>256 文字</td><td>文字</td><td>ADR</td><td class="src">S-35</td></tr>
+<tr><td class="id">SUM-007</td><td>展開パッケージ名</td><td>—</td><td>50 文字</td><td>文字</td><td>展開パッケージ</td><td class="src">S-35</td></tr>
+<tr><td class="id">SUM-008</td><td>展開パッケージの説明</td><td>—</td><td>127 文字</td><td>文字</td><td>展開パッケージ</td><td class="src">S-35</td></tr>
+<tr><td class="id">SUM-009</td><td>ADR の展開種別（2107 以降）</td><td>Required</td><td>Required／Available</td><td>—</td><td>ADR</td><td class="src">S-35</td></tr>
+<tr><td class="id">SUM-010</td><td>Available 展開の事前ダウンロード</td><td>—</td><td>2203 以降で選択可能</td><td>—</td><td>ADR</td><td class="src">S-35</td></tr>
+<tr><td class="id">SUM-011</td><td>インストール期限のランダム化</td><td>—</td><td>表示上の期限＋<strong>最大 2 時間</strong>。「期限のランダム化を無効にする」では上書きできない</td><td>時間</td><td>展開</td><td class="src">S-35</td></tr>
+<tr><td class="id">SUM-012</td><td>利用可能時刻・期限の計算基準（2203 以降）</td><td>—</td><td><strong>ADR 評価の開始時刻</strong>基準（従来は完了時刻基準）</td><td>—</td><td>ADR</td><td class="src">S-35</td></tr>
+<tr><td class="id">SUM-013</td><td>「展開パッケージなし」の変更可否</td><td>—</td><td><strong>適用後は変更できない</strong></td><td>—</td><td>ADR</td><td class="src">S-35</td></tr>
+<tr><td class="id">SUM-014</td><td>定義更新展開の詳細レベル</td><td>—</td><td><strong>Error only</strong> を推奨（ただし再起動保留の追跡に必要な状態メッセージは送られない）</td><td>—</td><td>展開</td><td class="src">S-35</td></tr>
+<tr><td class="id">SUM-015</td><td>ADR の日付フィルター（2111 以降）</td><td>—</td><td>30 日／60 日／90 日／6 か月／1 年より古い</td><td>—</td><td>ADR</td><td class="src">S-35</td></tr>
+<tr><td class="id">SUM-016</td><td>SUP 切り替え：スキャン失敗後の待機</td><td>—</td><td><strong>30 分</strong></td><td>分</td><td>クライアント</td><td class="src">S-34</td></tr>
+<tr><td class="id">SUM-017</td><td>SUP 切り替え：再試行回数</td><td>—</td><td><strong>最低 4 回</strong>（30 分間隔）</td><td>回</td><td>クライアント</td><td class="src">S-34</td></tr>
+<tr><td class="id">SUM-018</td><td>SUP 切り替え：4 回失敗後の追加待機</td><td>—</td><td><strong>2 分</strong></td><td>分</td><td>クライアント</td><td class="src">S-34</td></tr>
+<tr><td class="id">SUM-019</td><td>SUP 一覧の選択方法</td><td>—</td><td>クライアントは一覧からランダムに選択し、<strong>同一フォレストの SUP を優先</strong>する</td><td>—</td><td>クライアント</td><td class="src">S-34</td></tr>
+<tr><td class="id">SUM-020</td><td>イントラネット切断時の SUP 切り替え</td><td>—</td><td><strong>切り替えは発生しない</strong></td><td>—</td><td>クライアント</td><td class="src">S-34</td></tr>
+<tr><td class="id">SUM-021</td><td>スキャン途中の電源断</td><td>—</td><td>失敗回数にカウントされない</td><td>—</td><td>クライアント</td><td class="src">S-34</td></tr>
+<tr><td class="id">SUM-022</td><td>セカンダリサイトの SUP 数</td><td>—</td><td>1（任意設置）</td><td>台</td><td>セカンダリ</td><td class="src">S-34</td></tr>
+<tr><td class="id">SUM-023</td><td>プライマリサイトの既定 SUP</td><td>—</td><td>最初にインストールした SUP が他の SUP の同期ソースになる</td><td>—</td><td>サイト</td><td class="src">S-34</td></tr>
+<tr><td class="id">SUM-024</td><td>同期ソース SUP の障害対応</td><td>—</td><td><strong>手動でロールを削除</strong>し、新しい SUP を同期ソースに選ぶ</td><td>—</td><td>サイト</td><td class="src">S-34</td></tr>
+<tr><td class="id">SUM-025</td><td>複数 SUP の WSUS データベース</td><td>—</td><td>同一フォレスト内では<strong>同じ SUSDB の共有を推奨</strong></td><td>—</td><td>SUP</td><td class="src">S-34</td></tr>
+<tr><td class="id">SUM-026</td><td>同期スケジュールの設定場所</td><td>—</td><td><strong>階層最上位サイトの SUP のみ</strong></td><td>—</td><td>階層</td><td class="src">S-34</td></tr>
+<tr><td class="id">SUM-027</td><td>WSUS レポートイベントの作成</td><td><strong>作成しない</strong></td><td>ConfigMgr は使用しない。外部レポートで必要な場合のみ変更</td><td>—</td><td>SUP</td><td class="src">S-34</td></tr>
+<tr><td class="id">SUM-028</td><td>同期される更新分類</td><td>—</td><td>Critical Updates／Definition Updates／Feature Packs／Security Updates／Service Packs／Tools／Update Rollups／Updates／Upgrades の 9 種</td><td>—</td><td>階層</td><td class="src">S-34</td></tr>
+<tr><td class="id">SUM-029</td><td>分類・製品の初回設定</td><td>—</td><td><strong>初回同期前にすべてクリアし、同期後に選択して再同期する</strong></td><td>—</td><td>階層</td><td class="src">S-34</td></tr>
+<tr><td class="id">SUM-030</td><td>置換規則の既定</td><td><strong>3 か月</strong></td><td>即時期限切れも選択可能だが非推奨。機能更新と非機能更新で個別設定できる</td><td>か月</td><td>SUP</td><td class="src">S-34</td></tr>
+<tr><td class="id">SUM-031</td><td>概要詳細（メタデータ）言語の変更</td><td>—</td><td>変更後は<strong>新規・更新された更新のみ</strong>再取得される</td><td>—</td><td>SUP</td><td class="src">S-34</td></tr>
+<tr><td class="id">SUM-032</td><td>最大実行時間（その他の更新、2203 以降）</td><td><strong>60</strong></td><td>カスタマイズ可能（2103〜2111 は 60 分固定、2010 は 10 分）</td><td>分</td><td>SUP</td><td class="src">S-34</td></tr>
+<tr><td class="id">SUM-033</td><td>最大実行時間の変更の適用範囲</td><td>—</td><td><strong>変更後に同期された新しい更新のみ</strong>。既存更新は個別に変更する</td><td>—</td><td>SUP</td><td class="src">S-34</td></tr>
+<tr><td class="id">SUM-034</td><td>機能更新の定義</td><td>—</td><td>Upgrades／Update Rollups／Service Packs の 3 分類</td><td>—</td><td>SUP</td><td class="src">S-34</td></tr>
+<tr><td class="id">SUM-035</td><td>オーケストレーショングループのメンバー上限</td><td>—</td><td><strong>1,000</strong></td><td>台</td><td>オーケストレーション</td><td class="src">S-36</td></tr>
+<tr><td class="id">SUM-036</td><td>オーケストレーショングループの重複所属</td><td>—</td><td><strong>不可</strong>（1 デバイスは 1 グループのみ）</td><td>—</td><td>オーケストレーション</td><td class="src">S-36</td></tr>
+<tr><td class="id">SUM-037</td><td>オーケストレーショングループの必要権限</td><td>—</td><td>Full Administrator（RBA 未対応）。スクリプト承認は Full／Operations Administrator（2111 以降）</td><td>—</td><td>RBAC</td><td class="src">S-36</td></tr>
+<tr><td class="id">SUM-038</td><td>オーケストレーションのスクリプト</td><td>—</td><td><strong>パラメーター付きスクリプトは非サポート</strong></td><td>—</td><td>オーケストレーション</td><td class="src">S-36</td></tr>
+<tr><td class="id">SUM-039</td><td>オーケストレーションを迂回する条件</td><td>—</td><td>Software Center からのユーザー起動、Definition 分類の更新（2103 以降）</td><td>—</td><td>オーケストレーション</td><td class="src">S-36</td></tr>
+<tr><td class="id">SUM-040</td><td>UUP の追加ディスク要件</td><td>—</td><td>Windows のバージョンとアーキテクチャの組み合わせごとに <strong>10 GB</strong></td><td>GB</td><td>SUP</td><td class="src">S-34</td></tr>
+<tr><td class="id">SUM-041</td><td>SSU の先行インストール</td><td>—</td><td>2002 以降（Windows Server は 2006 以降）。<strong>ユーザー起動のインストールでは先行しない場合がある</strong></td><td>—</td><td>クライアント</td><td class="src">S-34</td></tr>
+<tr><td class="id">SUM-042</td><td>SCUP 統合のサポート</td><td>—</td><td><span class="tag na">サポート終了</span>（2024-01-31）</td><td>日付</td><td>SUP</td><td class="src">S-17</td></tr>
+
+<tr class="grp"><td colspan="7">OSD｜OS 展開（26 件）</td></tr>
+<tr><td class="id">OSD-001</td><td>Windows ADK が必要なサイトシステム</td><td>—</td><td>階層最上位サイト、各プライマリサイト、すべての SMS プロバイダー</td><td>—</td><td>サイトシステム</td><td class="src">S-38</td></tr>
+<tr><td class="id">OSD-002</td><td>ADK のインストールタイミング</td><td>—</td><td><strong>サイトのインストール前に手動で導入する</strong></td><td>—</td><td>サイトシステム</td><td class="src">S-38</td></tr>
+<tr><td class="id">OSD-003</td><td>必要な ADK 機能</td><td>—</td><td>USMT、Windows 展開ツール、Windows PE。<strong>USMT は SMS プロバイダーには不要</strong></td><td>—</td><td>サイトシステム</td><td class="src">S-38</td></tr>
+<tr><td class="id">OSD-004</td><td>Windows PE のインストーラー</td><td>—</td><td>ADK 本体とは<strong>別インストーラー</strong></td><td>—</td><td>サイトシステム</td><td class="src">S-07</td></tr>
+<tr><td class="id">OSD-005</td><td>2403 以降で ARM64 OS を展開する場合の ADK</td><td>—</td><td>10.1.26100.X 以降が必須</td><td>—</td><td>OSD</td><td class="src">S-07</td></tr>
+<tr><td class="id">OSD-006</td><td>ADK 10.1.25398.1 のブートイメージ</td><td>—</td><td><span class="tag na">非サポート</span>（VBScript 不動作、BitLocker 事前プロビジョニング不可、UFS ストレージ非対応）</td><td>—</td><td>OSD</td><td class="src">S-07</td></tr>
+<tr><td class="id">OSD-007</td><td>BlackLotus 対策済みブートイメージ</td><td>—</td><td>ADK 10.1.26100.X 以降は適用済み。それ以前は手動適用が必要</td><td>—</td><td>OSD</td><td class="src">S-07</td></tr>
+<tr><td class="id">OSD-008</td><td>32 ビット WinPE の最終提供版</td><td>—</td><td>WinPE アドオン for Windows 10 2004（10.1.19041）</td><td>—</td><td>OSD</td><td class="src">S-07</td></tr>
+<tr><td class="id">OSD-009</td><td>旧版 WinPE ブートイメージのカスタマイズ</td><td>—</td><td>使用はできるが<strong>コンソールからカスタマイズできない</strong></td><td>—</td><td>OSD</td><td class="src">S-07</td></tr>
+<tr><td class="id">OSD-010</td><td>PXE に必要な UDP ポート（WDS 同居時）</td><td>—</td><td>67（DHCP）、69（TFTP）、4011（PXE）。DHCP 承認時は 68 も</td><td>UDP</td><td>配布ポイント</td><td class="src">S-38</td></tr>
+<tr><td class="id">OSD-011</td><td>WDS のポート変更手順</td><td>—</td><td><code>WDSPXE</code> キーの <code>UseDHCPPorts</code> を 0、<code>WDSUTIL /Set-Server /UseDHCPPorts:No /DHCPOption60:Yes</code></td><td>—</td><td>配布ポイント</td><td class="src">S-38</td></tr>
+<tr><td class="id">OSD-012</td><td>WDS サーバーのドメイン要件</td><td>—</td><td>AD ドメインのメンバーまたはドメインコントローラー</td><td>—</td><td>配布ポイント</td><td class="src">S-38</td></tr>
+<tr><td class="id">OSD-013</td><td>サポートされるディスク構成</td><td>—</td><td>ベーシックディスク、ダイナミックディスク上のシンプルボリューム</td><td>—</td><td>クライアント</td><td class="src">S-38</td></tr>
+<tr><td class="id">OSD-014</td><td>サポートされないディスク構成</td><td>—</td><td>スパン、ストライプ（RAID 0）、ミラー（RAID 1）、パリティ（RAID 5）</td><td>—</td><td>クライアント</td><td class="src">S-38</td></tr>
+<tr><td class="id">OSD-015</td><td>ベーシック→ダイナミックへのイメージ適用</td><td>—</td><td><strong>不可</strong></td><td>—</td><td>OSD</td><td class="src">S-38</td></tr>
+<tr><td class="id">OSD-016</td><td>TS 展開の対象指定</td><td>—</td><td>ConfigMgr クライアントのみ／クライアント＋メディア＋PXE／メディアと PXE のみ／メディアと PXE のみ（非表示）</td><td>—</td><td>展開</td><td class="src">S-39</td></tr>
+<tr><td class="id">OSD-017</td><td>無人展開の構成</td><td>—</td><td>「メディアと PXE のみ（非表示）」＋「無人 OS 展開を許可」＋メディアの <code>SMSTSPreferredAdvertID</code></td><td>—</td><td>展開</td><td class="src">S-39</td></tr>
+<tr><td class="id">OSD-018</td><td>TS 再実行動作の既定</td><td><strong>常に再実行</strong></td><td>再実行しない／常に／前回失敗時／前回成功時。必須展開を割り当てるまで効果はない</td><td>—</td><td>展開</td><td class="src">S-39</td></tr>
+<tr><td class="id">OSD-019</td><td>WinPE からのスケジュール評価</td><td>—</td><td><strong>評価しない</strong>（開始・期限・有効期限）。メンテナンスウィンドウ等で制御する</td><td>—</td><td>OSD</td><td class="src">S-39</td></tr>
+<tr><td class="id">OSD-020</td><td>「配布ポイントから直接アクセス」の制約</td><td>—</td><td>全パッケージがパッケージ共有を使用している場合のみ選択可。<strong>ハッシュ検証が行われない</strong></td><td>—</td><td>展開</td><td class="src">S-39</td></tr>
+<tr><td class="id">OSD-021</td><td>「すべてローカルにダウンロード」の制約</td><td>—</td><td>メディア／PXE 向け展開では選択できない</td><td>—</td><td>展開</td><td class="src">S-39</td></tr>
+<tr><td class="id">OSD-022</td><td>高リスク展開で選択できるコレクション</td><td>—</td><td>カスタムコレクションと組み込みの Unknown Computers のみ。<strong>All Systems は不可</strong></td><td>—</td><td>展開</td><td class="src">S-39</td></tr>
+<tr><td class="id">OSD-023</td><td>高リスク展開の検証タイミング</td><td>—</td><td>展開作成時点のメンバーシップ。<strong>作成後の変動は再評価されない</strong></td><td>—</td><td>展開</td><td class="src">S-39</td></tr>
+<tr><td class="id">OSD-024</td><td>ブートローダーの自動更新（2509）</td><td>—</td><td>「Windows UEFI CA 2023 で署名されたブートローダーを使用」。<strong>WDS なし PXE 対応 DP でのみ動作</strong></td><td>—</td><td>OSD</td><td class="src">S-19</td></tr>
+<tr><td class="id">OSD-025</td><td>NAA が必要な OSD 操作</td><td>—</td><td>マルチキャスト、「DP から直接アクセス」、Apply OS Image の直接アクセス、SMB フォールバック、Request State Store、「別のプログラムを先に実行」</td><td>—</td><td>OSD</td><td class="src">S-50</td></tr>
+<tr><td class="id">OSD-026</td><td>タスクシーケンスの最大ステップ数</td><td>—</td><td><span class="tag dt">未確認</span></td><td>—</td><td>OSD</td><td class="src">—</td></tr>
+
+<tr class="grp"><td colspan="7">CLD｜クラウド接続（CMG・共同管理・テナントアタッチ）（32 件）</td></tr>
+<tr><td class="id">CLD-001</td><td>CMG の VM インスタンス上限</td><td>—</td><td>16</td><td>台</td><td>CMG</td><td class="src">S-09</td></tr>
+<tr><td class="id">CLD-002</td><td>CMG の同時接続数（Lab B2s）</td><td>—</td><td>10（<strong>本番利用は想定されていない</strong>）</td><td>台</td><td>CMG</td><td class="src">S-09</td></tr>
+<tr><td class="id">CLD-003</td><td>CMG の同時接続数（Standard A2_v2）</td><td>—</td><td>6,000</td><td>台/VM</td><td>CMG</td><td class="src">S-09</td></tr>
+<tr><td class="id">CLD-004</td><td>CMG の同時接続数（Large A4_v2）</td><td>—</td><td>10,000</td><td>台/VM</td><td>CMG</td><td class="src">S-09</td></tr>
+<tr><td class="id">CLD-005</td><td>CMG 接続ポイント 1 台が支える VM 数</td><td>—</td><td>4（16 VM の CMG には 4 台）</td><td>台</td><td>CMG 接続ポイント</td><td class="src">S-09</td></tr>
+<tr><td class="id">CLD-006</td><td>階層での CMG 作成場所</td><td>—</td><td><strong>CAS での作成が推奨</strong></td><td>—</td><td>階層</td><td class="src">S-09</td></tr>
+<tr><td class="id">CLD-007</td><td>CMG 名の長さ</td><td>—</td><td>3〜24 文字の英数字。先頭は英字、末尾は英字か数字、連続ハイフン不可</td><td>文字</td><td>CMG</td><td class="src">S-45</td></tr>
+<tr><td class="id">CLD-008</td><td>CMG のデプロイ方式</td><td>—</td><td>仮想マシンスケールセットのみ（<strong>クラシックは 2203 で作成削除、2403 で機能終了</strong>）</td><td>—</td><td>CMG</td><td class="src">S-45／S-17</td></tr>
+<tr><td class="id">CLD-009</td><td>CMG 作成に必要な Azure 権限</td><td>—</td><td>サブスクリプションの <strong>Owner</strong> かつ Microsoft Entra <strong>Global Administrator</strong></td><td>—</td><td>Azure</td><td class="src">S-45</td></tr>
+<tr><td class="id">CLD-010</td><td>CMG 作成に必要な ConfigMgr 権限</td><td>—</td><td>Full Administrator または Infrastructure Administrator</td><td>—</td><td>RBAC</td><td class="src">S-45</td></tr>
+<tr><td class="id">CLD-011</td><td>CMG のクライアント認証方式</td><td>—</td><td>Microsoft Entra ID／PKI 証明書／ConfigMgr 発行トークン</td><td>—</td><td>CMG</td><td class="src">S-45</td></tr>
+<tr><td class="id">CLD-012</td><td>CMG のクライアント IP 要件</td><td>—</td><td><strong>IPv4</strong></td><td>—</td><td>クライアント</td><td class="src">S-45</td></tr>
+<tr><td class="id">CLD-013</td><td>CMG で必要なクライアント設定</td><td>—</td><td>「クラウド管理ゲートウェイの使用を許可」「クラウド配布ポイントへのアクセスを許可」</td><td>—</td><td>クライアント</td><td class="src">S-45</td></tr>
+<tr><td class="id">CLD-014</td><td>CMG 利用時の Software Center 遅延</td><td>—</td><td>最大 3 秒</td><td>秒</td><td>クライアント</td><td class="src">S-45</td></tr>
+<tr><td class="id">CLD-015</td><td>CMG 経由のアプリ要求の承認</td><td>—</td><td><strong>不可</strong></td><td>—</td><td>CMG</td><td class="src">S-45</td></tr>
+<tr><td class="id">CLD-016</td><td>CMG のストレージアカウント</td><td>自動作成</td><td><strong>仮想ネットワーク制限などのカスタマイズは非サポート</strong></td><td>—</td><td>CMG</td><td class="src">S-45</td></tr>
+<tr><td class="id">CLD-017</td><td>クラウド配布ポイント（CDP）</td><td>—</td><td><span class="tag na">非推奨</span>。2107 以降は新規作成不可</td><td>—</td><td>CMG</td><td class="src">S-45</td></tr>
+<tr><td class="id">CLD-018</td><td>CMG の暗号スイート（2603 以降）</td><td>—</td><td>TLS 1.3（AES_256_GCM／AES_128_GCM）と TLS 1.2 ECDHE のみ（弱い DHE を無効化）</td><td>—</td><td>CMG</td><td class="src">S-18</td></tr>
+<tr><td class="id">CLD-019</td><td>CMG の EnableCertPaddingCheck（2603）</td><td>既定で設定</td><td>CVE-2013-3900 の緩和</td><td>—</td><td>CMG</td><td class="src">S-18</td></tr>
+<tr><td class="id">CLD-020</td><td>共同管理のライセンス要件</td><td>—</td><td>Microsoft Entra ID P1／P2、管理者用に最低 1 つの Intune ライセンス</td><td>—</td><td>ライセンス</td><td class="src">S-46</td></tr>
+<tr><td class="id">CLD-021</td><td>共同管理のデバイス要件</td><td>—</td><td>Entra ハイブリッド参加または Entra 参加。<strong>登録済み（workplace joined）のみは非サポート</strong></td><td>—</td><td>クライアント</td><td class="src">S-46</td></tr>
+<tr><td class="id">CLD-022</td><td>共同管理のワークロード</td><td>—</td><td>コンプライアンスポリシー／Windows Update ポリシー／リソースアクセスポリシー／Endpoint Protection／デバイス構成／Office クイック実行アプリ／クライアントアプリの 7 種</td><td>—</td><td>共同管理</td><td class="src">S-46</td></tr>
+<tr><td class="id">CLD-023</td><td>ワークロードの状態</td><td>Configuration Manager</td><td>Configuration Manager／パイロット Intune／Intune</td><td>—</td><td>共同管理</td><td class="src">S-46</td></tr>
+<tr><td class="id">CLD-024</td><td>共同管理の有効化に必要な権限</td><td>—</td><td>Entra ユーザーかつ <strong>All スコープを持つ ConfigMgr Full Administrator</strong></td><td>—</td><td>RBAC</td><td class="src">S-46</td></tr>
+<tr><td class="id">CLD-025</td><td>1 つの Intune テナントへの接続数</td><td>—</td><td>複数の ConfigMgr 環境を接続できる</td><td>—</td><td>共同管理</td><td class="src">S-46</td></tr>
+<tr><td class="id">CLD-026</td><td>テナントアタッチの既定アップロード範囲</td><td><strong>すべての ConfigMgr 管理デバイス</strong></td><td>単一のデバイスコレクションに限定可能（<strong>子コレクションも含まれる</strong>）</td><td>—</td><td>テナントアタッチ</td><td class="src">S-47</td></tr>
+<tr><td class="id">CLD-027</td><td>テナントアタッチの RBAC 適用</td><td><strong>有効（既定）</strong></td><td>ConfigMgr RBAC と Intune RBAC の双方を適用。Intune のみにする場合はオフ</td><td>—</td><td>テナントアタッチ</td><td class="src">S-47</td></tr>
+<tr><td class="id">CLD-028</td><td>テナントアタッチのオンボード権限</td><td>—</td><td>Global Administrator でのサインインが必要</td><td>—</td><td>Azure</td><td class="src">S-47</td></tr>
+<tr><td class="id">CLD-029</td><td>テナントアタッチの対応クラウド</td><td>—</td><td>AzurePublicCloud、AzureUSGovernmentCloud（2107 以降）。<strong>Azure China 21Vianet は非サポート</strong></td><td>—</td><td>テナントアタッチ</td><td class="src">S-47</td></tr>
+<tr><td class="id">CLD-030</td><td>テナントアタッチデバイスのスコープタグ</td><td>既定スコープタグ</td><td><strong>スコープタグを割り当てることはできない</strong>。既定タグを外すと管理センターに表示されない</td><td>—</td><td>テナントアタッチ</td><td class="src">S-47</td></tr>
+<tr><td class="id">CLD-031</td><td>Intune 管理センターから実行できる操作</td><td>—</td><td>マシンポリシーの同期、ユーザーポリシーの同期、アプリ評価サイクル</td><td>—</td><td>テナントアタッチ</td><td class="src">S-47</td></tr>
+<tr><td class="id">CLD-032</td><td>管理センターからのオフボード所要時間</td><td>—</td><td>最大 2 時間（2103 以降でオンライン・正常なサイトなら数分）</td><td>時間</td><td>テナントアタッチ</td><td class="src">S-47</td></tr>
+
+<tr class="grp"><td colspan="7">SEC｜セキュリティ・RBAC・アカウント（28 件）</td></tr>
+<tr><td class="id">SEC-001</td><td>サイトの通信セキュリティ設定</td><td>—</td><td>「HTTPS のみ」または「HTTPS または HTTP」＋「ConfigMgr 生成証明書を使用」（E-HTTP）</td><td>—</td><td>サイト</td><td class="src">S-48</td></tr>
+<tr><td class="id">SEC-002</td><td>E-HTTP で生成される証明書</td><td>—</td><td>ルート <strong>SMS Issuing</strong> と <strong>SMS Role SSL Certificate</strong>（IIS 既定サイトのポート 443 にバインド）</td><td>—</td><td>サイトシステム</td><td class="src">S-48</td></tr>
+<tr><td class="id">SEC-003</td><td>E-HTTP 証明書の反映待ち時間</td><td>—</td><td>最大 30 分</td><td>分</td><td>管理ポイント</td><td class="src">S-48</td></tr>
+<tr><td class="id">SEC-004</td><td>CAS での E-HTTP 有効化</td><td>—</td><td><strong>CAS の SMS プロバイダーにのみ適用</strong>され、階層全体の設定にはならない</td><td>—</td><td>CAS</td><td class="src">S-48</td></tr>
+<tr><td class="id">SEC-005</td><td>E-HTTP でも HTTP のままの通信</td><td>—</td><td>クライアント間ピアツーピア、状態移行ポイント、リモートツール、レポートサービスポイント</td><td>—</td><td>サイト</td><td class="src">S-48</td></tr>
+<tr><td class="id">SEC-006</td><td>HTTP 専用サイト</td><td>—</td><td>2103 で非推奨、<span class="tag na">サポート終了</span>（2024-04-01 以降の最初のリリース）</td><td>—</td><td>サイト</td><td class="src">S-48／S-17</td></tr>
+<tr><td class="id">SEC-007</td><td>PKI と E-HTTP の併存</td><td>—</td><td>サイトシステムは<strong>PKI 証明書を優先</strong>する。混在構成が可能</td><td>—</td><td>サイトシステム</td><td class="src">S-48</td></tr>
+<tr><td class="id">SEC-008</td><td>組み込みセキュリティロール数</td><td>—</td><td>15 種（Full administrator ほか）。<strong>組み込みロールは変更できない</strong>（コピーしてカスタム化）</td><td>—</td><td>RBAC</td><td class="src">S-49</td></tr>
+<tr><td class="id">SEC-009</td><td>組み込みセキュリティスコープ</td><td>—</td><td><strong>All</strong>（オブジェクト割り当て不可）と <strong>Default</strong>（インストール時に全オブジェクトが所属）</td><td>—</td><td>RBAC</td><td class="src">S-49</td></tr>
+<tr><td class="id">SEC-010</td><td>セキュリティスコープの階層構造</td><td>—</td><td><strong>入れ子にできない</strong></td><td>—</td><td>RBAC</td><td class="src">S-49</td></tr>
+<tr><td class="id">SEC-011</td><td>スコープを適用できないオブジェクト</td><td>—</td><td>AD フォレスト、管理ユーザー、アラート、<strong>境界</strong>、既定のクライアント設定、展開テンプレート、デバイスドライバー、セキュリティロール／スコープ、サイトシステムロール、<strong>ソフトウェア更新</strong>、状態メッセージ、ユーザーデバイスアフィニティなど</td><td>—</td><td>RBAC</td><td class="src">S-49</td></tr>
+<tr><td class="id">SEC-012</td><td>RBAC 設定のレプリケーション</td><td>—</td><td>グローバルデータとして階層全体へレプリケートされる</td><td>—</td><td>階層</td><td class="src">S-49</td></tr>
+<tr><td class="id">SEC-013</td><td>ロール設計の推奨</td><td>—</td><td>権限を合成したカスタムロールを作らず、<strong>複数の組み込みロールを割り当てる</strong></td><td>—</td><td>RBAC</td><td class="src">S-49</td></tr>
+<tr><td class="id">SEC-014</td><td>ネットワークアクセスアカウントの数</td><td>—</td><td><strong>サイトあたり最大 10</strong></td><td>個</td><td>サイト</td><td class="src">S-50</td></tr>
+<tr><td class="id">SEC-015</td><td>NAA に必要な権限</td><td>—</td><td>配布ポイントでの「ネットワーク経由でこのコンピューターへアクセス」権限。<strong>ドメイン名を必ず含める</strong></td><td>—</td><td>サイト</td><td class="src">S-50</td></tr>
+<tr><td class="id">SEC-016</td><td>NAA に与えてはならない権限</td><td>—</td><td>対話型サインイン、ドメイン参加</td><td>—</td><td>サイト</td><td class="src">S-50</td></tr>
+<tr><td class="id">SEC-017</td><td>NAA の使用範囲</td><td>—</td><td><strong>プログラム実行・更新インストール・TS 実行のセキュリティコンテキストにはならない</strong>（ネットワークリソースへのアクセス専用）</td><td>—</td><td>クライアント</td><td class="src">S-50</td></tr>
+<tr><td class="id">SEC-018</td><td>NAA のパスワード運用</td><td>—</td><td>アカウントロックアウトを避けるため<strong>新しいアカウントを作成して置き換える</strong></td><td>—</td><td>サイト</td><td class="src">S-50</td></tr>
+<tr><td class="id">SEC-019</td><td>NAA へのアクセス制限（2603）</td><td>—</td><td>サポートされる OSD メディアのタスクシーケンスシナリオに限定</td><td>—</td><td>OSD</td><td class="src">S-18</td></tr>
+<tr><td class="id">SEC-020</td><td>パッケージアクセスアカウントの既定</td><td>—</td><td>Users と Administrators にのみアクセス許可</td><td>—</td><td>配布ポイント</td><td class="src">S-50</td></tr>
+<tr><td class="id">SEC-021</td><td>SMS プロバイダーの認証レベル</td><td><strong>Windows 認証</strong></td><td>Windows 認証／証明書認証／Windows Hello for Business 認証</td><td>—</td><td>サイト</td><td class="src">S-51</td></tr>
+<tr><td class="id">SEC-022</td><td>Windows Hello for Business 認証の要件</td><td>—</td><td>トークンに MFA クレームが必要。<strong>Windows Hello ではなく Windows Hello for Business</strong></td><td>—</td><td>サイト</td><td class="src">S-51</td></tr>
+<tr><td class="id">SEC-023</td><td>WHfB 認証時の既知の問題</td><td>—</td><td>Entra 参加の Windows 11（ビルド 22000.282 未満）からコンソールが接続できない（adminui.log に ErrorCode 2185761792）</td><td>—</td><td>コンソール</td><td class="src">S-04</td></tr>
+<tr><td class="id">SEC-024</td><td>AdminService の NTLM 認証（2509 以降）</td><td>—</td><td><strong>拒否される</strong></td><td>—</td><td>SMS プロバイダー</td><td class="src">S-19</td></tr>
+<tr><td class="id">SEC-025</td><td>SMS プロバイダーへのアクセス制御</td><td>—</td><td><code>SMS Admins</code> グループ</td><td>—</td><td>サイト</td><td class="src">S-51</td></tr>
+<tr><td class="id">SEC-026</td><td>サイトシステムへの通信方向</td><td>双方向</td><td>「サイトサーバーが接続を開始する必要がある」を有効にすると一方向になる</td><td>—</td><td>サイトシステム</td><td class="src">S-11</td></tr>
+<tr><td class="id">SEC-027</td><td>配布ポイントの証明書</td><td>—</td><td>自己署名または PKI（PKCS #12）。<strong>管理ポイントが HTTPS の場合は自己署名を使わない</strong></td><td>—</td><td>配布ポイント</td><td class="src">S-32</td></tr>
+<tr><td class="id">SEC-028</td><td>バックアップデータの暗号化</td><td>—</td><td><strong>暗号化されない</strong>。ローカルドライブ＋NTFS 権限での保護が推奨</td><td>—</td><td>サイト</td><td class="src">S-53</td></tr>
+
+<tr class="grp"><td colspan="7">OPS｜運用・保守・可用性（34 件）</td></tr>
+<tr><td class="id">OPS-001</td><td>Backup Site Server の既定状態（CAS）</td><td><strong>有効</strong></td><td>—</td><td>—</td><td>CAS</td><td class="src">S-54</td></tr>
+<tr><td class="id">OPS-002</td><td>Backup Site Server の既定状態（プライマリ）</td><td><strong>無効</strong></td><td>明示的に有効化する必要がある</td><td>—</td><td>プライマリ</td><td class="src">S-54</td></tr>
+<tr><td class="id">OPS-003</td><td>Backup Site Server（セカンダリ）</td><td>—</td><td><strong>利用不可</strong></td><td>—</td><td>セカンダリ</td><td class="src">S-54</td></tr>
+<tr><td class="id">OPS-004</td><td>バックアップの推奨実行頻度</td><td>—</td><td><strong>最低 5 日に 1 回</strong>（SQL 変更追跡の保持期間が 5 日のため）。階層では週 2 回以上を推奨</td><td>日</td><td>サイト</td><td class="src">S-53</td></tr>
+<tr><td class="id">OPS-005</td><td>バックアップスナップショットの世代</td><td>—</td><td><strong>1 世代のみ</strong>（実行のたびに上書き）。複数保持には AfterBackup.bat を使う</td><td>世代</td><td>サイト</td><td class="src">S-53</td></tr>
+<tr><td class="id">OPS-006</td><td>バックアップ成功時の状態メッセージ ID</td><td>—</td><td>5035</td><td>—</td><td>サイト</td><td class="src">S-53</td></tr>
+<tr><td class="id">OPS-007</td><td>AfterBackup.bat 実行成功時の状態メッセージ ID</td><td>—</td><td>5040</td><td>—</td><td>サイト</td><td class="src">S-53</td></tr>
+<tr><td class="id">OPS-008</td><td>バックアップ対象</td><td>—</td><td>サイトデータベース、特定のレジストリキー、特定のフォルダーとファイル、<strong>CD.Latest</strong></td><td>—</td><td>サイト</td><td class="src">S-53</td></tr>
+<tr><td class="id">OPS-009</td><td>バックアップ対象外</td><td>—</td><td><strong>コンテンツライブラリ、パッケージソース、カスタムレポート、状態移行データ</strong></td><td>—</td><td>サイト</td><td class="src">S-53</td></tr>
+<tr><td class="id">OPS-010</td><td>パッケージソースの復元先</td><td>—</td><td><strong>障害前と同じ場所</strong>へ復元する必要がある</td><td>—</td><td>サイト</td><td class="src">S-53</td></tr>
+<tr><td class="id">OPS-011</td><td>バックアップスケジュールの時刻基準</td><td>—</td><td>サイトサーバー上でコンソールを実行＝ローカル時刻、他端末から＝<strong>UTC</strong></td><td>—</td><td>サイト</td><td class="src">S-53</td></tr>
+<tr><td class="id">OPS-012</td><td>DPM バックアップの制約</td><td>—</td><td>名前付きインスタンスの SQL Always On FCI は<span class="tag na">非サポート</span>（既定インスタンスは可）</td><td>—</td><td>DB サーバー</td><td class="src">S-53</td></tr>
+<tr><td class="id">OPS-013</td><td>SMS Writer の Writer ID</td><td>—</td><td><code>03ba67dd-dc6d-4729-a038-251f7018463b</code>。Local System で実行</td><td>—</td><td>サイト</td><td class="src">S-53</td></tr>
+<tr><td class="id">OPS-014</td><td>Clear Undiscovered Clients の既定値</td><td><strong>21 日</strong></td><td>ハートビート探索（既定 7 日）より<strong>大きく</strong>する</td><td>日</td><td>プライマリ</td><td class="src">S-54</td></tr>
+<tr><td class="id">OPS-015</td><td>Delete Aged Log Data の保持期間</td><td><strong>30 日</strong></td><td>CAS・プライマリは毎日実行。セカンダリで SQL Express を使う場合は 7 日で毎日</td><td>日</td><td>サイト</td><td class="src">S-54</td></tr>
+<tr><td class="id">OPS-016</td><td>Delete Aged Collected Diagnostic Files</td><td><strong>14 日</strong></td><td>2010 で追加。他の収集ファイルには影響しない</td><td>日</td><td>プライマリ</td><td class="src">S-54</td></tr>
+<tr><td class="id">OPS-017</td><td>Delete Aged Task Execution Status Messages</td><td><strong>30 日／土曜日</strong></td><td><code>dbo.TaskExecutionStatus</code> をクリーンアップ</td><td>日</td><td>プライマリ</td><td class="src">S-54</td></tr>
+<tr><td class="id">OPS-018</td><td>Delete Aged Passcode Records</td><td><strong>1 日</strong></td><td>暗号化されているが PIN を含む</td><td>日</td><td>CAS／プライマリ</td><td class="src">S-54</td></tr>
+<tr><td class="id">OPS-019</td><td>Delete Obsolete Forest Discovery Sites and Subnets</td><td><strong>30 日</strong></td><td>作成済みの境界には影響しない</td><td>日</td><td>CAS／プライマリ</td><td class="src">S-54</td></tr>
+<tr><td class="id">OPS-020</td><td>Rebuild Indexes の既定状態</td><td><strong>無効</strong></td><td>断片化 10% 超で再構築、10〜30% は再編成、30% 超は再構築</td><td>%</td><td>サイト</td><td class="src">S-54</td></tr>
+<tr><td class="id">OPS-021</td><td>Delete Inactive／Obsolete Client Discovery Data</td><td><strong>無効</strong></td><td>有効化する場合はハートビート探索より長い間隔にする</td><td>—</td><td>プライマリ</td><td class="src">S-54</td></tr>
+<tr><td class="id">OPS-022</td><td>クライアントのオフライン判定</td><td>—</td><td>管理ポイントが<strong>5 分</strong>メッセージを受け取らない場合</td><td>分</td><td>クライアント</td><td class="src">S-29</td></tr>
+<tr><td class="id">OPS-023</td><td>クライアントの非アクティブ判定</td><td>—</td><td><strong>7 日</strong>間、ポリシー要求・ハートビート・ハードウェアインベントリのいずれもない場合</td><td>日</td><td>クライアント</td><td class="src">S-29</td></tr>
+<tr><td class="id">OPS-024</td><td>Obsolete レコードの削除</td><td>—</td><td><strong>90 日</strong>ハートビートがない場合に削除される</td><td>日</td><td>サイト</td><td class="src">S-29</td></tr>
+<tr><td class="id">OPS-025</td><td>CcmEval の実行タイミング</td><td>—</td><td>Windows のメンテナンスウィンドウ中に自動実行</td><td>—</td><td>クライアント</td><td class="src">S-29</td></tr>
+<tr><td class="id">OPS-026</td><td>CcmEval のディスク空き容量チェック</td><td>—</td><td>C ドライブの空きが <strong>1% 超</strong>であること</td><td>%</td><td>クライアント</td><td class="src">S-30</td></tr>
+<tr><td class="id">OPS-027</td><td>CcmEval タスク実行のチェック基準</td><td>—</td><td>過去 <strong>3 日</strong>以内に 1 回以上実行されていること</td><td>日</td><td>クライアント</td><td class="src">S-30</td></tr>
+<tr><td class="id">OPS-028</td><td>CcmEval が確認するサービス</td><td>—</td><td>CcmExec、Winmgmt、マルウェア対策、wuauserv、lppsvc、BITS、CmRcService、ウェイクアッププロキシ</td><td>—</td><td>クライアント</td><td class="src">S-30</td></tr>
+<tr><td class="id">OPS-029</td><td>最も多い正常性チェック失敗</td><td>—</td><td>CcmEval タスクの未実行（4,950）、前提条件（554）、Windows Update サービスのスタートアップ種別（399）</td><td>—</td><td>クライアント</td><td class="src">S-30</td></tr>
+<tr><td class="id">OPS-030</td><td>パッシブモードのサイトサーバー</td><td>—</td><td>CAS・プライマリで利用可。<strong>リモートコンテンツライブラリが必須</strong></td><td>—</td><td>サイトサーバー</td><td class="src">S-52</td></tr>
+<tr><td class="id">OPS-031</td><td>セカンダリサイトの高可用性</td><td>—</td><td>SQL Always On 不可、バックアップ／復元不可。<strong>親プライマリからの再インストールで復旧</strong></td><td>—</td><td>セカンダリ</td><td class="src">S-52</td></tr>
+<tr><td class="id">OPS-032</td><td>NLB による SUP のフェールオーバー</td><td>—</td><td>1702 で非推奨。SUP 切り替えを使う</td><td>—</td><td>SUP</td><td class="src">S-52</td></tr>
+<tr><td class="id">OPS-033</td><td>コンソール接続時の SMS プロバイダー選択</td><td>—</td><td><strong>ランダムに割り当てられ、指定できない</strong></td><td>—</td><td>コンソール</td><td class="src">S-51／S-52</td></tr>
+<tr><td class="id">OPS-034</td><td>クライアントのログ保存先</td><td>—</td><td>クライアント <code>%WinDir%\CCM\Logs</code>、管理ポイント <code>C:\SMS_CCM\Logs</code>、サイトサーバー <code>&lt;インストールフォルダー&gt;\Logs</code></td><td>—</td><td>全体</td><td class="src">S-55</td></tr>
+
+</tbody>
+</table>
+</div>
+
+<footer>
+<p>Microsoft Configuration Manager パラメータシート（MCM-PARAM-2026-01 v1.0）／作成日 2026-09-19。<br>
+すべての値は Microsoft Learn 公式ドキュメント（参照日 2026-09-19）に基づく。数値は変更されうるため、別冊 出典一覧表の URL で最新の記載を確認すること。</p>
+</footer>
+
+<script>
+(function(){
+  var q = document.getElementById('q'),
+      grp = document.getElementById('grp'),
+      cnt = document.getElementById('count'),
+      rows = Array.prototype.slice.call(document.querySelectorAll('#ps tbody tr'));
+
+  function apply(){
+    var t = q.value.trim().toLowerCase(),
+        g = grp.value,
+        shown = 0;
+    rows.forEach(function(r){
+      if(r.classList.contains('grp')){
+        r.style.display = (t === '' && g === '') ? '' : 'none';
+        return;
+      }
+      var id = r.cells[0].textContent;
+      var okG = (g === '') || id.indexOf(g) === 0;
+      var okT = (t === '') || r.textContent.toLowerCase().indexOf(t) !== -1;
+      var ok = okG && okT;
+      r.style.display = ok ? '' : 'none';
+      if(ok) shown++;
+    });
+    cnt.textContent = shown + ' 件表示';
+  }
+  q.addEventListener('input', apply);
+  grp.addEventListener('change', apply);
+  apply();
+})();
+</script>
+
+</div>
+</body>
+</html>

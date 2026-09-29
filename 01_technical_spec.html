@@ -1,0 +1,1650 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第I編 技術仕様書 — Microsoft Configuration Manager</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="doc">
+
+<nav class="nav">
+  <a href="index.html">表紙・構成</a>
+  <a href="01_technical_spec.html" class="current">第I編 技術仕様書</a>
+  <a href="02_parameter_sheet.html">第II編 パラメータシート</a>
+  <a href="03_source_list.html">別冊 出典一覧表</a>
+</nav>
+
+<div class="docmeta">
+  <p class="kicker">DOCUMENT I / TECHNICAL SPECIFICATION</p>
+  <h1>Microsoft Configuration Manager<br>（current branch）技術仕様書</h1>
+  <table>
+    <tr><th>文書番号</th><td>MCM-SPEC-2026-01（v1.0）</td></tr>
+    <tr><th>作成日</th><td>2026-09-19</td></tr>
+    <tr><th>対象製品</th><td>Microsoft Configuration Manager current branch（サポート対象版 2503／2509／2603）。長期サービシングブランチ（LTSB）とテクニカルプレビューブランチは比較対象として扱う</td></tr>
+    <tr><th>基準情報</th><td>Microsoft Learn 公式ドキュメント 57 件（参照日 2026-09-19）。各記述の根拠は別冊 出典一覧表の出典 ID で追跡できる</td></tr>
+    <tr><th>構成</th><td>全 25 章。計画・設計に必要な構造と制約を叙述形式で整理し、設計値そのものは第II編パラメータシートに分離した</td></tr>
+  </table>
+</div>
+
+<div class="toc">
+<h2>目次</h2>
+<ol>
+  <li><a href="#c1">本書の目的・適用範囲・読み方</a></li>
+  <li><a href="#c2">製品の位置づけ、ブランチ、ライセンス</a></li>
+  <li><a href="#c3">バージョンとサービシング</a></li>
+  <li><a href="#c4">階層とサイトの構成</a></li>
+  <li><a href="#c5">サイトシステムロール</a></li>
+  <li><a href="#c6">サポート構成（OS・SQL Server・ADK・コンソール）</a></li>
+  <li><a href="#c7">前提コンポーネントとインストール要件</a></li>
+  <li><a href="#c8">規模とスケールの上限</a></li>
+  <li><a href="#c9">推奨ハードウェアとディスク設計</a></li>
+  <li><a href="#c10">ポートと通信経路</a></li>
+  <li><a href="#c11">インターネットエンドポイントとプロキシ</a></li>
+  <li><a href="#c12">境界と境界グループ</a></li>
+  <li><a href="#c13">探索（ディスカバリ）</a></li>
+  <li><a href="#c14">クライアントの展開</a></li>
+  <li><a href="#c15">クライアント設定</a></li>
+  <li><a href="#c16">コレクションとメンテナンスウィンドウ</a></li>
+  <li><a href="#c17">コンテンツ管理と配布ポイント</a></li>
+  <li><a href="#c18">アプリケーション管理・スクリプト・CMPivot</a></li>
+  <li><a href="#c19">ソフトウェア更新管理</a></li>
+  <li><a href="#c20">OS 展開（OSD）</a></li>
+  <li><a href="#c21">コンプライアンス設定・BitLocker・マルウェア対策</a></li>
+  <li><a href="#c22">クラウド接続（CMG・共同管理・テナントアタッチ）</a></li>
+  <li><a href="#c23">セキュリティとアクセス制御</a></li>
+  <li><a href="#c24">運用・保守・可用性</a></li>
+  <li><a href="#c25">廃止／非推奨機能、時間軸、未確認事項</a></li>
+</ol>
+</div>
+
+<h2 id="c1">第1章　本書の目的・適用範囲・読み方</h2>
+
+<h3>1.1 目的</h3>
+<p>本書は、Microsoft Configuration Manager（以下 ConfigMgr）current branch を企業内で新規構築、または既存環境の再設計・移行判断を行う際に必要な<strong>製品仕様</strong>を、公式ドキュメントの記載のみを根拠として体系化したものである。手順書ではなく仕様書であり、「何をどこまで構成できるのか」「どの値が上限か」「何がサポートされないか」を確定させることを目的とする。</p>
+
+<h3>1.2 適用範囲</h3>
+<p>対象は ConfigMgr current branch のサポート対象バージョン（2503／2509／2603）である。オンプレミスのサイト基盤、サイトシステムロール、クライアント管理機能、コンテンツ管理、ソフトウェア更新管理、OS 展開、クラウド接続（CMG・共同管理・テナントアタッチ）、セキュリティ、運用保守を扱う。</p>
+<p>次の領域は本書の対象外とする。</p>
+<ul>
+  <li>Microsoft Intune 単独機能の仕様（共同管理・テナントアタッチの接続面のみ扱う）</li>
+  <li>SQL Server・Windows Server 製品自体の仕様（ConfigMgr がサポートする範囲のみ扱う）</li>
+  <li>価格・見積り（ライセンス提供形態のみ第2章で扱う）</li>
+  <li>System Center 2012 Configuration Manager からの移行手順（current branch 2303 でアップグレード自体がサポート対象外となったため、事実として記載するのみ）</li>
+</ul>
+
+<h3>1.3 用語</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:190px">用語</th><th>本書での意味</th></tr></thead>
+<tbody>
+<tr><td>サイト（site）</td><td>3 文字のサイトコードで識別される管理単位。中央管理サイト（CAS）／プライマリサイト／セカンダリサイトの 3 種類がある</td></tr>
+<tr><td>階層（hierarchy）</td><td>CAS を頂点として複数のプライマリサイトを束ねた構成。すべてのサイトは同一ブランチである必要がある</td></tr>
+<tr><td>サイトシステムロール</td><td>管理ポイント（MP）、配布ポイント（DP）、ソフトウェア更新ポイント（SUP）など、サイトが提供する機能単位</td></tr>
+<tr><td>current branch</td><td>本番利用可能で新機能が継続提供されるブランチ。Software Assurance（SA）または相当のサブスクリプション権が必要</td></tr>
+<tr><td>ベースラインメディア</td><td>新規サイトのインストールに使用するメディア。既存環境の更新には使用せず、コンソール内更新を使う</td></tr>
+<tr><td>E-HTTP（Enhanced HTTP）</td><td>サイトが自己署名証明書をサイトシステムへ発行し、PKI なしで一部通信を保護する構成</td></tr>
+<tr><td>CMG</td><td>Cloud Management Gateway。Azure 上に配置し、インターネット上のクライアントからの要求をオンプレミスへ中継する</td></tr>
+<tr><td>DDR</td><td>Discovery Data Record。探索で生成されるリソースのデータレコード</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>1.4 本書の読み方</h3>
+<ol>
+  <li>各章は「構造 → 制約 → 設計上の注意」の順で記述する。数値そのものは第II編のパラメータ ID（例 <code>SCL-012</code>）で参照する。</li>
+  <li>公式ドキュメントに明示がない事項は、本文または第25章で<span class="tag dt">未確認</span>として明示し、推測値を書かない。</li>
+  <li>バージョン依存の仕様は「（2603 以降）」のように導入バージョンを併記する。</li>
+</ol>
+
+<h2 id="c2">第2章　製品の位置づけ、ブランチ、ライセンス</h2>
+
+<h3>2.1 製品の位置づけ</h3>
+<p>ConfigMgr はオンプレミスのサーバー、クライアント、ネットワーク構成、および SQL Server・Azure・Microsoft Intune といった他製品に依存して動作する<strong>オンプレミス製品</strong>である。公式ドキュメントは「他製品の記載は、その製品自体のサポートライフサイクルを延長するものではない」と明記しており、Extended Security Updates（ESU）対象製品を含め、ライフサイクルを終えた製品との組み合わせはサポートされない。</p>
+<p>ドキュメントの配置先は Microsoft Learn の <code>/intune/configmgr/</code> 配下であり、Intune ファミリーの一部として扱われている。記載のない製品・バージョンは、Configuration Manager ブログで告知されない限りサポート対象外である。</p>
+
+<h3>2.2 3 つのブランチ</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:170px">ブランチ</th><th style="width:90px">本番利用</th><th>要点</th></tr></thead>
+<tbody>
+<tr><td>current branch</td><td><span class="tag ok">可</span></td><td>年数回の更新。各版のサポートは GA から 18 か月。コンソール内更新で最新版へ更新する。新規構築はベースラインメディアを使用。評価版は 180 日</td></tr>
+<tr><td>長期サービシングブランチ（LTSB）</td><td><span class="tag ok">可</span></td><td>バージョン 1606 ベース。2016 年 10 月 1 日以降に SA が失効した顧客向け。新機能は提供されず、重要なセキュリティ修正のみ。GA（2016 年 10 月）から 10 年間</td></tr>
+<tr><td>テクニカルプレビューブランチ</td><td><span class="tag na">不可</span></td><td>ラボ専用。単一プライマリサイト・クライアント 10 台まで。current branch／LTSB へのアップグレードや移行は不可。評価版としてのインストールも不可</td></tr>
+</tbody>
+</table>
+</div>
+<p>階層内のすべてのサイトは同一ブランチでなければならない。異なるブランチを混在させた階層はサポートされない。</p>
+
+<h4>2.2.1 LTSB で利用できない機能</h4>
+<p>LTSB では次の機能がサポートされない。クラウド接続を前提とする設計では LTSB は選択肢にならない。</p>
+<ul>
+  <li>共同管理・テナントアタッチなどのクラウド接続機能</li>
+  <li>オンプレミス MDM</li>
+  <li>Windows サービシングダッシュボード、サービスプラン、Windows リリースチャネル</li>
+  <li>将来の Windows 10 LTSB／Windows Server のリリース</li>
+  <li>Asset Intelligence</li>
+  <li>すべてのプレリリース機能</li>
+</ul>
+<p>LTSB から current branch への変換は、有効な SA があればサポート終了の前後を問わず可能である。一方、current branch から LTSB への変換や、評価版から LTSB へのアップグレードはできない。</p>
+
+<h3>2.3 ライセンス提供形態</h3>
+<p>current branch を使用する権利は、Configuration Manager ライセンスに対する有効な Software Assurance（SA）、または相当のサブスクリプション権によってのみ得られる。ConfigMgr 単体を SA なしで購入することはできない。</p>
+<p>ConfigMgr が含まれるプランは次のとおり。<strong>Microsoft 365 Business Premium には含まれない</strong>点に注意する。</p>
+<ul>
+  <li>Intune ユーザーサブスクリプションライセンス（USL）</li>
+  <li>EMS E3／EMS E5</li>
+  <li>Microsoft 365 E3／E5</li>
+  <li>Microsoft 365 F3（旧 F1）</li>
+</ul>
+
+<h4>2.3.1 共同管理ライセンスの扱い</h4>
+<p>SA を保有する ConfigMgr 顧客は、個別の Intune ライセンスを割り当てずに Intune の PC 管理権（共同管理ライセンス）を得られる。ただし次の制約がある。</p>
+<ul>
+  <li>既存の ConfigMgr 管理デバイスを Intune に登録する場合に限られる。<strong>Windows Autopilot でのプロビジョニングや利用者によるセルフサービス登録には完全な Intune ライセンスが必要</strong></li>
+  <li>自動登録には Microsoft Entra ID P1／P2 のライセンスが別途必要（2019 年 12 月 1 日以降、個別 Intune ライセンスの割り当ては不要）</li>
+  <li>iOS／Android／macOS を Intune で管理するには別途 Intune サブスクリプションが必要</li>
+  <li>管理者が Intune 管理センターにアクセスするため、最低 1 つの Intune ライセンスが必要</li>
+  <li>Microsoft 365 の Basic Mobility and Security を併用しているユーザーには共同管理ライセンスを適用できない</li>
+  <li>モバイルアプリ管理（MAM）は共同管理ライセンスの対象外</li>
+</ul>
+
+<h4>2.3.2 同梱 SQL Server の使用権</h4>
+<p>ConfigMgr には SQL Server テクノロジが同梱され、ConfigMgr のコンポーネントを支える用途に限って使用できる。対象は次の 5 用途で、この用途に限り SQL Server の CAL は不要である。同一インスタンスで他製品のデータベースを稼働させる場合は、そのインスタンスに別途ライセンスが必要になる。</p>
+<ul>
+  <li>サイトデータベースロール</li>
+  <li>ソフトウェア更新ポイント用の WSUS</li>
+  <li>レポートポイント用の SQL Server Reporting Services（SSRS）</li>
+  <li>データウェアハウスサービスポイントロール</li>
+  <li>管理ポイント用のデータベースレプリカ</li>
+</ul>
+
+<div class="note">
+<p><strong>設計上の注意</strong>：SA が失効した時点で current branch の使用権は消滅する。失効日が 2016 年 10 月 1 日より後であれば LTSB へ切り替えられるが、current branch から LTSB への移行・変換はサポートされず、<strong>アンインストールして LTSB を新規導入する</strong>必要がある。ライセンス更新の計画は基盤設計と同じ重みで扱う。</p>
+</div>
+
+<h2 id="c3">第3章　バージョンとサービシング</h2>
+
+<h3>3.1 サポートポリシー</h3>
+<p>Microsoft は current branch の更新を年数回リリースし、各更新バージョンは<strong>一般提供（GA）開始から 18 か月</strong>サポートされる。サポート期間中は技術サポートが提供されるが、サービシングフェーズは 2 段階に分かれる。</p>
+<ul>
+  <li><strong>Security and Critical Updates フェーズ</strong>：最新の current branch を稼働している場合。セキュリティ更新とクリティカル更新の両方を受け取る</li>
+  <li><strong>Security Updates (Only) フェーズ</strong>：新しい版がリリースされた後の旧版。残りのライフサイクル期間はセキュリティ更新のみ</li>
+</ul>
+<p>すなわち、<strong>コード不具合に対する修正（クリティカル更新）を受け取れるのは最新版を導入している環境だけ</strong>である。18 か月のライフサイクルが終了すると、エンジニアリング面・有人技術サポートの双方が終了する（サポート対象版へのアップグレード支援は受けられ、アップグレード後は通常の支援に戻る）。</p>
+
+<h3>3.2 サポート対象バージョンと履歴</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:170px">バージョン</th><th style="width:120px">提供開始日</th><th style="width:130px">サポート終了日</th><th style="width:96px">ベースライン</th><th>備考</th></tr></thead>
+<tbody>
+<tr><td><strong>2603</strong>（5.00.9146.1000）</td><td>2026-05-05</td><td>2027-11-05</td><td>No</td><td>2409 以降のサイトに適用可能。最新版</td></tr>
+<tr><td><strong>2509</strong>（5.00.9141）</td><td>2025-11-12</td><td>2027-05-12</td><td>Yes</td><td>2403 以降のサイトに適用可能。現行のベースラインメディア</td></tr>
+<tr><td><strong>2503</strong>（5.00.9135）</td><td>2025-03-31</td><td>2026-09-30</td><td>No</td><td>本書作成時点（2026-09-19）でサポート終了まで 11 日</td></tr>
+<tr><td>2409（5.00.9132）</td><td>2024-12-04</td><td>2026-06-04</td><td>No</td><td><span class="tag na">サポート終了済</span></td></tr>
+<tr><td>2403（5.00.9128）</td><td>2024-04-22</td><td>2025-10-22</td><td>Yes</td><td><span class="tag na">サポート終了済</span></td></tr>
+<tr><td>2309（5.00.9122）</td><td>2023-10-09</td><td>2025-04-09</td><td>No</td><td><span class="tag na">サポート終了済</span>。SQL ODBC ドライバーを前提条件化した版</td></tr>
+</tbody>
+</table>
+</div>
+<p>「提供開始日」は早期更新リング（early update ring）でのリリース日であり、ベースラインメディアは全体提供の後に VLSC で入手できる。VLSC での検索語は <code>Microsoft Configmgr (current branch)</code>、<code>System Center Datacenter</code>、<code>System Center Standard</code> のいずれかである。</p>
+
+<div class="warn">
+<p><strong>時間軸として管理すべき事項</strong>：2503 は <strong>2026 年 9 月 30 日</strong>にサポートが終了する。2026 年 10 月以降もサポート対象であり続けるには、2509 または 2603 への更新が必要である。2603 は 2409 以降からしか適用できないため、2403 以前に留まっている環境は 2509 を経由する必要がある。</p>
+</div>
+
+<h3>3.3 更新の適用方式</h3>
+<p>更新は次の 2 系統で提供される。</p>
+<ol>
+  <li><strong>コンソール内更新（Updates and Servicing）</strong>：サービス接続ポイントが Microsoft クラウドと同期し、環境に適用可能な更新を自動的に検出する。オンラインモードでは毎日同期し、システムコンテキストで <code>go.microsoft.com</code> と <code>download.microsoft.com</code> にアクセスする。オフラインモードではサービス接続ツールで手動同期する。更新は階層最上位サイト（CAS があれば CAS）に適用し、子プライマリサイトへは自動的に展開される（サービスウィンドウでタイミングを制御可能）。サイトサーバーの更新後、影響を受けるサイトシステムロールと SMS プロバイダーは自動更新され、コンソール利用者には更新が促される。<strong>セカンダリサイトは自動更新されず、コンソールから手動で開始する</strong>。</li>
+  <li><strong>帯域外ホットフィックス</strong>：コンソール内で配信されない修正。ファイル名が <code>&lt;製品&gt;-&lt;バージョン&gt;-&lt;KB&gt;-ConfigMgr.Update.exe</code> の場合は更新登録ツールで取り込み、<code>&lt;製品&gt;-&lt;バージョン&gt;-&lt;KB&gt;-&lt;プラットフォーム&gt;-&lt;言語&gt;.exe</code> の場合はホットフィックスインストーラーを使う。</li>
+</ol>
+<p>コンソール内ホットフィックスには置換（supersedence）関係があり、新しいホットフィックスが公開されると、それに置換された古いホットフィックスはコンソールに表示されなくなる。</p>
+<p>更新にクライアントが含まれる場合、運用前環境（pre-production）でテストするか、直ちに全クライアントへ適用するかを選択できる。</p>
+
+<h3>3.4 CD.Latest フォルダー</h3>
+<p>更新を適用すると、そのバージョンのインストールファイルがサイトサーバーの <strong>CD.Latest</strong> フォルダーに保存される。CD.Latest はサイト復旧、および階層がベースライン版でなくなった後に他サイトを追加する際に使用する。<strong>新しい階層の最初のサイトを CD.Latest から構築することはできない</strong>。</p>
+
+<h3>3.5 バージョンの確認方法</h3>
+<p>コンソール左上の「Configuration Manager のバージョン情報」でサイトバージョンとコンソールバージョンを確認する。コンソールのマイナーバージョンがリリース版数に対応する（例：バージョン 2303 のサイトバージョンは 5.0.9122.1000、コンソールバージョンは 5.<strong>9122</strong>.1082.1700）。ブランチの確認は「サイトのプロパティ → 階層設定」で行い、「current branch へ変換」が有効であれば LTSB を示す。</p>
+
+<h2 id="c4">第4章　階層とサイトの構成</h2>
+
+<h3>4.1 サイトの種類と役割</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:200px">サイト種別</th><th>役割と制約</th></tr></thead>
+<tbody>
+<tr><td>中央管理サイト（CAS）</td><td>階層の頂点。子プライマリサイトを最大 25 個まで持つ。クライアントを直接割り当てない。CAS ではコレクションのメンバーシップ評価を行わず、各プライマリサイトへ評価要求を送る</td></tr>
+<tr><td>プライマリサイト</td><td>クライアントを割り当てる単位。セカンダリサイトを最大 250 個まで持つ。単独運用（スタンドアロンプライマリ）も可能</td></tr>
+<tr><td>セカンダリサイト</td><td>子サイトを持てない。既定で管理ポイントと配布ポイントがインストールされる。SQL Server Express が利用可能（データベースサイズ上限 10 GB）。SQL Always On は利用不可、バックアップ／復元もサポートされず、復旧は親プライマリサイトからの再インストールで行う</td></tr>
+</tbody>
+</table>
+</div>
+<p>500 台未満の拠点については、セカンダリサイトではなく<strong>配布ポイントの設置を検討する</strong>ことが公式に推奨されている。セカンダリサイトの設置数は、継続的に接続された信頼性のある WAN を前提とした値である。</p>
+
+<h3>4.2 サイト間のデータ転送</h3>
+<p>サイト間のデータ転送には 2 つの方式がある。</p>
+<ul>
+  <li><strong>ファイルベースレプリケーション</strong>：アプリケーションやパッケージなど、子サイトの配布ポイントへ配布するファイルベースのデータ、および未処理の探索データレコード（DDR）を転送する</li>
+  <li><strong>データベースレプリケーション</strong>：SQL Server を使用し、サイトデータベースの変更を階層内の他サイトのデータベースへマージする</li>
+</ul>
+<p>サイト間データベースレプリケーションは、一方のサイトの SQL Server が親または子サイトの SQL Server と直接通信する必要がある。使用するポートは SQL Server サービス（既定 TCP 1433）、SQL Server Service Broker（既定 TCP 4022）、SQL Server Browser（UDP 1434）である。名前付きインスタンスで既定以外のポートを使う場合は SQL Browser サービスが必要で、<strong>動的ポートはサポートされない</strong>（静的ポートを手動設定する）。</p>
+
+<h3>4.3 階層設計の判断材料</h3>
+<p>役割ベースの管理（RBA）により、<strong>サイトは管理境界として使用しない</strong>設計が公式に推奨されている。管理者を分離する目的でスタンドアロンプライマリサイトを CAS 付き階層へ拡張する必要はない。階層を採用する主な理由は、規模（第8章のクライアント数上限）と、サイト障害時の復旧手段（他サイトの共有データベース情報から復旧する選択肢）である。</p>
+<p>一方、CAS を持つ階層では次のコストが発生する。</p>
+<ul>
+  <li>CAS のデータベースに Standard エディションを使うと、<strong>階層全体で 50,000 台が上限</strong>になる（第8章）</li>
+  <li>コレクション評価要求は CAS から各プライマリサイトへ送られ、全サイトの評価結果が戻って統合されるまで結果が表示されない。大規模ツリーの手動評価は CAS から実行しないことが推奨される</li>
+  <li>管理ポイントをサイトサーバーやサイトデータベースサーバーから低速リンク越しに配置すると、状態メッセージ・ステータスメッセージに遅延が生じる。リモート拠点の管理ポイントが必要な場合はセカンダリサイトの採用が推奨される</li>
+</ul>
+
+<h2 id="c5">第5章　サイトシステムロール</h2>
+
+<h3>5.1 ロール一覧</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:240px">ロール</th><th style="width:110px">状態</th><th>概要</th></tr></thead>
+<tbody>
+<tr><td>管理ポイント（MP）</td><td><span class="tag ok">現役</span></td><td>クライアントとサイト間のポリシー・情報の受け渡し。プライマリサイトあたり 15 個、セカンダリサイトは 1 個（サイトサーバー上）</td></tr>
+<tr><td>配布ポイント（DP）</td><td><span class="tag ok">現役</span></td><td>コンテンツの配置先。標準 DP とプル DP がある。クライアント OS 上にも導入可能</td></tr>
+<tr><td>ソフトウェア更新ポイント（SUP）</td><td><span class="tag ok">現役</span></td><td>WSUS と連携して更新メタデータを同期・提供する</td></tr>
+<tr><td>SMS プロバイダー</td><td><span class="tag ok">現役</span></td><td>コンソール・SDK・PowerShell からのデータベースアクセス経路。管理サービス（REST API）を提供</td></tr>
+<tr><td>サービス接続ポイント</td><td><span class="tag ok">現役</span></td><td>クラウドサービスとの接続窓口。更新の検出、CMG 配置、テナントアタッチ等を担う。階層に 1 つ</td></tr>
+<tr><td>CMG 接続ポイント</td><td><span class="tag ok">現役</span></td><td>オンプレミスから CMG への接続を確立。プライマリサイトに複数配置可能</td></tr>
+<tr><td>レポートサービスポイント</td><td><span class="tag ok">現役</span></td><td>SSRS を用いたレポート実行基盤。冗長化のため複数配置可能</td></tr>
+<tr><td>フォールバックステータスポイント</td><td><span class="tag ok">現役</span></td><td>MP と通信できないクライアントの状態メッセージ受け口。1 台で 100,000 クライアントまで</td></tr>
+<tr><td>状態移行ポイント（SMP）</td><td><span class="tag ok">現役</span></td><td>OSD でのユーザー状態データの保管先。<strong>境界グループのフォールバック関係を使用しない</strong></td></tr>
+<tr><td>データウェアハウスサービスポイント</td><td><span class="tag ok">現役</span></td><td>長期保存用の別データベース。SQL Server 2012 以降（Standard／Enterprise／Datacenter）。サイトデータベースと同一バージョンである必要はない</td></tr>
+<tr><td>Endpoint Protection ポイント</td><td><span class="tag ok">現役</span></td><td>マルウェア対策ポリシーの管理。階層に 1 つ。ミッションクリティカルとは位置づけられていない</td></tr>
+<tr><td>証明書登録ポイント（CRP）</td><td><span class="tag na">非サポート</span></td><td>バージョン 2203 以降サポートされない（会社リソースアクセスの非推奨化に伴う）</td></tr>
+<tr><td>登録ポイント／登録プロキシポイント</td><td><span class="tag dt">非推奨</span></td><td>オンプレミス MDM と macOS クライアントの非推奨化に伴い非推奨。サポート終了予定 2024-03-31</td></tr>
+<tr><td>Asset Intelligence 同期ポイント</td><td><span class="tag dt">非推奨</span></td><td>2021 年 11 月に非推奨化。<strong>2603 でサイトロール選択 UI から削除された</strong></td></tr>
+<tr><td>アプリケーションカタログ（Web サイトポイント／Web サービスポイント）</td><td><span class="tag na">削除済</span></td><td>バージョン 1910 でサポート終了</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>5.2 ロール配置の一般原則</h3>
+<ul>
+  <li>すべてのサイトシステムサーバーは <strong>64 ビット OS</strong> が必要。例外は一部 32 ビット OS 上に導入できる配布ポイントのみ</li>
+  <li>Server Core インストールはサポートされない。例外は配布ポイントのみ</li>
+  <li>サイトシステム導入後に、<strong>ドメイン名の変更・ドメイン参加状態の変更・コンピューター名の変更はサポートされない</strong>。必要な場合はロールを削除してから変更し、再インストールする。サイトサーバーに影響する場合はサイトをアンインストールして再構築する</li>
+  <li>Windows Server クラスターのインスタンス上にサイトシステムロールを置くことはサポートされない。例外はサイトデータベースサーバー</li>
+  <li>ConfigMgr の各サービスについて、スタートアップの種類や「ログオン」アカウントの変更はサポートされない</li>
+  <li>サイトシステムロールはサイトサーバーと分離することが、セキュリティと運用回復性の観点からベストプラクティスとされている</li>
+  <li>サイトデータベースサーバーは<strong>読み取り専用ドメインコントローラー（RODC）上ではサポートされない</strong>。セカンダリサイトサーバーは<strong>いかなるドメインコントローラー上でもサポートされない</strong></li>
+</ul>
+<p>なお、サイトサーバーとサイトシステム間の通信は既定で双方向である。サイトシステムのプロパティで「このサイトシステムへの接続をサイトサーバーが開始する必要がある」を選択すると、通信はサイトサーバー起点のみになり、サイトシステムインストールアカウントで認証される。</p>
+
+<h3>5.3 SMS プロバイダーと管理サービス</h3>
+<p>SMS プロバイダーは、サイトデータベースへの読み書きアクセスを仲介する WMI プロバイダーである。CAS と各プライマリサイトに最低 1 つ必要で、<strong>セカンダリサイトはサポートしない</strong>。配置先はサイトサーバー、サイトデータベースサーバー、またはその他のサーバーから選べる。1 台のコンピューターにインストールできる SMS プロバイダーは 1 つだけで、複数サイトのプロバイダーを同居させることはできない。</p>
+<p>前提として、サイトサーバー・サイトデータベースと同一ドメインに属し、Windows ADK コンポーネント用に<strong>最低 650 MB の空きディスク領域</strong>が必要である。管理サービス（REST API）を利用する場合は .NET 4.6.2 以上（2107 以降）、4.8 推奨。管理サービスは HTTPS ポート 443 に証明書をバインドするため IIS に依存する（2010 以降、Web Server(IIS) ロール自体は必須ではない）。</p>
+<p>コンソールが接続する SMS プロバイダーのインスタンスは<strong>ランダムに割り当てられ、指定できない</strong>。複数プロバイダーを配置した環境で 1 つがオフラインの場合、接続が失敗することがある（サイトサーバー高可用性構成を含む）。</p>
+<p>SMS プロバイダーへのアクセスは <code>SMS Admins</code> セキュリティグループで制御される。主要な名前空間は <code>Root\SMS\site_&lt;サイトコード&gt;</code>、<code>Root\SMS\SMS_ProviderLocation</code>、クライアント側の <code>Root\CCM</code> などである。</p>
+
+<h3>5.4 管理サービスの認証レベル</h3>
+<p>サイトごとに、管理者が ConfigMgr にアクセスする際の最小認証レベルを指定できる。コンソール、SDK、PowerShell など SMS プロバイダーにアクセスするすべてのコンポーネントに適用される。</p>
+<ul>
+  <li><strong>Windows 認証</strong>：Active Directory ドメイン資格情報（既定）</li>
+  <li><strong>証明書認証</strong>：信頼された PKI CA が発行した有効な証明書での Windows サインインを要求</li>
+  <li><strong>Windows Hello for Business 認証</strong>：デバイスに紐づく二要素認証。トークンに MFA クレームが含まれることを要求する。Windows Hello ではなく Windows Hello for Business である点に注意</li>
+</ul>
+<p>なお 2509 以降、<strong>管理サービス（AdminService）は NTLM 認証を拒否する</strong>（<code>AdminService.log</code> に「Rejecting NTLM authentication.」が記録される）。また、Windows Hello for Business 認証を要求する構成では、Microsoft Entra 参加の Windows 11 デバイス（OS ビルド 22000.282 未満）からコンソールが接続できない既知の問題がある。</p>
+
+<h2 id="c6">第6章　サポート構成（OS・SQL Server・ADK・コンソール）</h2>
+
+<h3>6.1 サイトシステムサーバーの OS</h3>
+<p>サイトサーバー（CAS／プライマリ／セカンダリ）として使用できるのは Windows Server 2016／2019／2022／2025 である。Windows Server 2025 では Datacenter: Azure Edition、Standard、Datacenter の各エディションがサポートされる。</p>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:190px">OS</th><th style="width:130px">サイトサーバー</th><th>サイトシステムロール</th></tr></thead>
+<tbody>
+<tr><td>Windows Server 2025</td><td>CAS／プライマリ／セカンダリ</td><td>主要ロールを網羅。ただし<strong>Asset Intelligence 同期ポイント・登録ポイント・登録プロキシポイントは一覧に含まれない</strong>（非推奨ロールのため）</td></tr>
+<tr><td>Windows Server 2022</td><td>CAS／プライマリ／セカンダリ</td><td>Asset Intelligence 同期ポイント、登録ポイント、登録プロキシポイントを含む全ロール</td></tr>
+<tr><td>Windows Server 2019</td><td>CAS／プライマリ／セカンダリ</td><td>同上（Standard／Datacenter）</td></tr>
+<tr><td>Windows Server 2016</td><td>CAS／プライマリ／セカンダリ</td><td>同上（Standard／Datacenter）</td></tr>
+<tr><td>Windows Storage Server 2016</td><td>—</td><td>配布ポイントのみ</td></tr>
+<tr><td>Windows Server 2012／2012 R2</td><td><span class="tag na">非サポート</span></td><td>2023-10-10 に ESU フェーズへ移行し、サイトサーバー・ロールのいずれもサポートされない</td></tr>
+</tbody>
+</table>
+</div>
+<p>配布ポイントのみ、Windows 11／Windows 10 のクライアント OS 上、および Windows Server の Server Core インストール（2016／2019／2022／2025、半期チャネル版 1709／1803／1809）でサポートされる。ただしこれらの OS 上の配布ポイントは<strong>既定の Windows 展開サービス（WDS）による PXE とマルチキャストをサポートしない</strong>。PXE を有効にする場合は「WDS を使用しない PXE レスポンダーを有効にする」オプションを使用する。</p>
+
+<h4>6.1.1 サポート終了 OS のブロック</h4>
+<ul>
+  <li>2309 以降：サイトのアップグレード時に、サポート終了日を過ぎた OS のサイトシステムがあると<strong>通知</strong>される</li>
+  <li>2403 以降：同条件でサイトのアップグレードが<strong>ブロック</strong>される</li>
+</ul>
+
+<h3>6.2 クライアント OS</h3>
+<p>クライアントとしてサポートされる OS は次のとおり。</p>
+<ul>
+  <li><strong>Windows 11</strong>（2107 以降）。エディションは Enterprise／Pro／Education／Pro Education／Pro for Workstation</li>
+  <li><strong>Windows 10</strong></li>
+  <li><strong>Windows Server 2025</strong>（2409 以降）：IoT／Standard／Datacenter／Datacenter: Azure Edition</li>
+  <li><strong>Windows Server 2022</strong>（2107 以降）：IoT／Standard／Datacenter／Datacenter: Azure Edition（<em>Windows Server IoT 2022 for Storage</em> は非サポート）</li>
+  <li><strong>Windows Server 2019／2016</strong>、Windows Storage Server 2016</li>
+  <li><strong>Windows 11／10 IoT Enterprise</strong>（LTSC を含む）。書き込みフィルター有効時は電源管理を除く全機能がサポートされる</li>
+</ul>
+<p>Server Core 版をクライアントとして管理する場合、クライアントプッシュを使うにはファイルサーバー役割サービスの追加が必要で、<strong>Software Center は Server Core 上でサポートされない</strong>。</p>
+
+<h4>6.2.1 Windows 11 バージョンの対応表</h4>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:190px">Windows 11</th><th style="width:130px">ConfigMgr 2503</th><th style="width:130px">2509</th><th style="width:130px">2603</th></tr></thead>
+<tbody>
+<tr><td><strong>25H2</strong>（10.0.26200）</td><td>非サポート</td><td>サポート</td><td>サポート</td></tr>
+<tr><td><strong>24H2</strong>（10.0.26100）</td><td>サポート</td><td>サポート</td><td>サポート</td></tr>
+<tr><td><strong>23H2</strong>（10.0.22631）</td><td>サポート</td><td>サポート</td><td>サポート</td></tr>
+</tbody>
+</table>
+</div>
+<p>Windows 11 は <strong>Operating System</strong> プロパティを <code>Microsoft Windows NT Workstation 10.0</code> と報告し、Windows 10 と区別できない。判別には <strong>Operating System Build</strong>（10.0.22000 以降）を使用する。OS イメージ／アップグレードパッケージのイメージ名も Windows 10 と表示される。</p>
+<p>ARM64 については、2107＋更新ロールアップでクライアントがサポートされ、2403 以降は <strong>All Windows 11 (ARM64)</strong> の OS 展開もサポートされる。</p>
+
+<h4>6.2.2 ESU 対象 OS の扱い</h4>
+<p>ESU 対象 OS は ConfigMgr のサポート対象プラットフォームではない。サポートされるシナリオは次の 3 つに限定される。</p>
+<ol>
+  <li>ESU セキュリティ更新プログラムの展開</li>
+  <li>ESU 対象 Windows 10 デバイスの、機能更新プログラムによる Windows 11 へのアップグレード</li>
+  <li>任意の Windows 10 デバイスの、ConfigMgr OSD による Windows 11 へのアップグレード</li>
+</ol>
+<p>ESU 機能のために ConfigMgr 側の修正が必要になった場合、その修正は<strong>最新の current branch にのみ提供され、旧版にはバックポートされない</strong>。Windows 7／Windows Server 2008・2008 R2 は ESU の有無にかかわらずサポートされない。</p>
+
+<h4>6.2.3 macOS・オンプレミス MDM・Exchange コネクタ</h4>
+<p>macOS クライアントは 2022 年 1 月に非推奨化され、<strong>2022 年 12 月 31 日でサポートが終了した</strong>。新規展開用のインストールパッケージも提供されない。移行先は Microsoft Intune である。オンプレミス MDM も 2021 年 11 月に非推奨化されている。Exchange Server コネクタは Exchange Online／2016／2013／2010 SP1・SP2 に対応するが、関連ロールは非推奨扱いである。</p>
+
+<h3>6.3 コンソールの OS</h3>
+<p>コンソールは Windows Server 2025（2409 以降）／2022（2107 以降）／2019／2016 の Standard・Datacenter、および Windows 11（x64、Pro／Enterprise）、Windows 10（x86／x64、Pro／Enterprise）にインストールできる。</p>
+
+<h3>6.4 SQL Server</h3>
+<p>各サイトはサイトデータベースをホストするためにサポート対象の SQL Server を必要とする。<strong>64 ビット版が必須</strong>で、必要な機能は <strong>Database Engine Services</strong> のみである。サイトごとに専用インスタンス（既定または名前付き）を使用する。</p>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:210px">SQL Server</th><th style="width:210px">最低限必要な更新</th><th style="width:170px">対象サイト</th><th>備考</th></tr></thead>
+<tbody>
+<tr><td><strong>SQL Server 2025</strong></td><td>RTM</td><td>CAS／プライマリ／セカンダリ</td><td><strong>2603 でサポート追加</strong></td></tr>
+<tr><td><strong>SQL Server 2022</strong></td><td>RTM</td><td>CAS／プライマリ／セカンダリ</td><td>2303 でサポート追加。互換性レベル 160 は 2603 でサポート追加</td></tr>
+<tr><td><strong>SQL Server 2019</strong></td><td>CU5 以降</td><td>CAS／プライマリ／セカンダリ</td><td>CU5 はスカラー UDF インライン化の問題解消のため必須</td></tr>
+<tr><td><strong>SQL Server 2017</strong></td><td>CU2 以降</td><td>CAS／プライマリ／セカンダリ</td><td>—</td></tr>
+<tr><td><strong>SQL Server 2016</strong></td><td>ライフサイクル上の最小 SP</td><td>CAS／プライマリ／セカンダリ</td><td>—</td></tr>
+<tr><td>SQL Server 2014</td><td>—</td><td><span class="tag na">非推奨</span></td><td>2409 で非推奨化。SQL 2014 のサポートは 2024 年 7 月に終了</td></tr>
+</tbody>
+</table>
+</div>
+<p>Express エディションは<strong>セカンダリサイト専用</strong>で、2025 Express（2603 でサポート追加）、2022 Express（2509 に同梱）、2019 Express（CU5 以降）、2017 Express（CU2 以降）、2016 Express がサポートされる。</p>
+
+<h4>6.4.1 サポートされる構成と制限</h4>
+<ul>
+  <li>CAS／プライマリサイトのサイトデータベースは<strong>フルインストールの SQL Server</strong>が必要。既定／名前付きインスタンス、複数インスタンス構成、Always On フェールオーバークラスターインスタンス、Always On 可用性グループがサポートされる</li>
+  <li>セカンダリサイトのデータベースは<strong>既定インスタンス</strong>のみで、<strong>サイトサーバー上に配置</strong>する必要がある</li>
+  <li>サポートされない構成：NLB クラスター構成でのフェールオーバークラスターインスタンス、Cluster Shared Volume（CSV）上のフェールオーバークラスターインスタンス、データベースミラーリング、ピアツーピアレプリケーション</li>
+  <li>SQL Server トランザクションレプリケーションは、<strong>管理ポイントのデータベースレプリカ</strong>用途に限りサポートされる</li>
+  <li>階層内の各サイトで異なる SQL Server バージョンを使用できるが、ConfigMgr と SQL の双方でサポートされ、かつ SQL Server 側でレプリケーションが可能な組み合わせである必要がある</li>
+</ul>
+
+<h4>6.4.2 データベース互換性レベル</h4>
+<p>サイトデータベースの互換性レベルは、ConfigMgr がサポートする最も低い SQL Server バージョンを下回ってはならない。推奨レベルは SQL Server 2025 が 170、2022 が 150（160 は 2603 以降サポート）、2019 が 150、2017 が 140、2016 が 130 である。</p>
+
+<div class="warn">
+<p><strong>重要</strong>：<strong>CAS のデータベースに SQL Server Standard エディションを使うと、階層全体でサポートされるデスクトップ／デバイス数が 50,000 台に制限される</strong>。50,000 台を超える場合は Enterprise エディションが必要である。この制限は CAS にのみ適用され、スタンドアロンプライマリサイトや子プライマリサイトのエディションはクライアント数の上限に影響しない。</p>
+</div>
+
+<h3>6.5 Windows ADK</h3>
+<p>OS 展開を行う場合、Windows ADK は外部依存として必須である。ADK と <strong>Windows PE アドオンは別インストーラー</strong>であり、両方の入手が必要になる。</p>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:330px">Windows ADK バージョン</th><th style="width:120px">2503</th><th style="width:120px">2509</th><th style="width:120px">2603</th></tr></thead>
+<tbody>
+<tr><td>ADK 10.1.28000.1（2025 年 11 月更新）</td><td>非サポート</td><td>非サポート</td><td>非サポート</td></tr>
+<tr><td><strong>ADK 10.1.26100.2454（2024 年 12 月更新）</strong></td><td>サポート</td><td>サポート</td><td>サポート</td></tr>
+<tr><td>ADK 10.1.26100.1（2024 年 5 月）</td><td>サポート</td><td>サポート</td><td>サポート</td></tr>
+<tr><td>ADK 10.1.25398.1（2023 年 9 月更新）</td><td>非サポート</td><td>非サポート</td><td>非サポート</td></tr>
+<tr><td>ADK for Windows 11 22H2（10.1.22621.1）</td><td>サポート</td><td>サポート</td><td>サポート</td></tr>
+<tr><td>ADK for Windows 11 21H1（10.1.22000）</td><td>サポート</td><td>サポート</td><td>サポート</td></tr>
+<tr><td>ADK for Windows Server 2022（10.1.20348）</td><td>サポート</td><td>サポート</td><td>サポート</td></tr>
+<tr><td>ADK for Windows 10 2004（10.1.19041）</td><td>非サポート（EOS）</td><td>非サポート</td><td>非サポート</td></tr>
+</tbody>
+</table>
+</div>
+<p>注意すべき点は次のとおり。</p>
+<ul>
+  <li><strong>ADK 10.1.25398.1 の WinPE ブートイメージは ConfigMgr で使用できない</strong>。VBScript が動作しない、BitLocker の事前プロビジョニングが動作しない、UFS ストレージ搭載機（Surface Go 4 など）が動作しない、という既知の問題があるため</li>
+  <li><strong>ADK 10.1.26100.X 以降のブートイメージには BlackLotus UEFI ブートキット脆弱性（CVE-2023-24932）のセキュリティ更新が適用済み</strong>である。それ以前の ADK を使う場合は手動での適用が必要</li>
+  <li>Windows ARM64 の OS を ConfigMgr 2403 以降で展開するには <strong>ADK 10.1.26100.X 以降が必須</strong></li>
+  <li>32 ビット WinPE の最終提供版は <strong>WinPE アドオン for Windows 10 2004（10.1.19041）</strong>。以降の版は 32 ビット WinPE をサポートしない</li>
+  <li>Windows Server のビルドは対応する Windows クライアント版と同じ ADK 要件になる</li>
+</ul>
+
+<h2 id="c7">第7章　前提コンポーネントとインストール要件</h2>
+
+<h3>7.1 .NET Framework</h3>
+<p>2303 以降、サイトサーバーと一部サイトシステムは <strong>.NET Framework 4.8</strong> を必要とする。ConfigMgr 2403 のアップグレードにも 4.8 が必要である。セットアップは 4.8 を自動インストールしないため、事前に導入して再起動しておく。</p>
+<ul>
+  <li>4.6.2 未満のサイトシステムがあると前提条件チェックで<strong>警告</strong>が出る（セットアップが 4.6.2 を導入するためエラーではない）</li>
+  <li>4.6.2 以上 4.8 未満でも警告が出る。<strong>4.8 がなくてもアップグレードはブロックされないが、サービス接続ポイントと管理ポイントは正しく動作しない</strong></li>
+  <li>.NET 更新後は Windows の再起動が必要になることが多い。サイトシステムは状態メッセージ <strong>4979</strong> を送信するが、ConfigMgr は自動再起動を抑止する</li>
+  <li>.NET のアップグレード時、Asset Intelligence 同期ポイント・管理ポイント・サービス接続ポイント・データウェアハウスサービスポイントは<strong>インプレース更新</strong>される。SMS プロバイダー（管理サービス）・証明書登録ポイント・登録ポイント・登録プロキシポイント・レポートサービスポイント・ソフトウェア更新ポイントは<strong>いったんアンインストールされ、再インストール</strong>される（再起動待ちの間はロールが利用できない）</li>
+  <li>一部サイトシステムでは <strong>.NET Framework 3.5</strong> の Windows 機能を別途有効化する必要がある</li>
+</ul>
+<p>推奨される再起動の管理手順は、(1) .NET 4.8 をインストール、(2) 再起動、(3) 更新をスキャンして最新の累積更新を適用、(4) 再起動、(5) サイトを更新、の順である。</p>
+
+<h3>7.2 SQL ODBC ドライバー</h3>
+<p>2309 以降、<strong>SQL Server 用 ODBC ドライバーのインストールが前提条件</strong>となった（新規サイト作成時・既存サイト更新時の両方）。2503 以降は<strong>バージョン 18.4.1.1 以上でなければアップグレードがブロックされる</strong>。</p>
+<div class="warn">
+<p><strong>ODBC ドライバーの落とし穴</strong>：Microsoft ODBC Driver for SQL Server の<strong>バージョン 18.6.1.1 および 18.7.1.1 は ConfigMgr 環境にインストールしてはならない</strong>。既知の問題によりサイト構成がブロックされる可能性がある。ConfigMgr が検証済みなのは 2503 以降に同梱される 18.4.1.1 であり、新しいドライバーで問題が出た場合は検証済みバージョンへの戻しを求められることがある。</p>
+</div>
+
+<h3>7.3 Visual C++ 再頒布可能パッケージと SQL Server Native Client</h3>
+<ul>
+  <li>2503 以降、サイトサーバーには <strong>Microsoft Visual C++ 2015-2022 再頒布可能パッケージ（14.40.33816.0）</strong>がインストールされる（2107 以前は 2015-2019 版 14.28.29914.0）。CAS とプライマリサイトは x86／x64 の両方が必要で、セカンダリサイトは x64 のみ</li>
+  <li>2509 の既知の問題として、セカンダリサイトでは SQL 2012／2014 系から SQL 2016 以降への更新と、<strong>VC++ 再頒布可能パッケージの最新化</strong>が必要とされている</li>
+  <li><strong>2603 で SQL Server Native Client（sqlncli.msi）への依存が全ロールから除去された</strong>。2603 適用後は sqlncli をアンインストールしても安全で、再頒布可能ファイルからも削除された。2603 未満では引き続き必要であり、ConfigMgr は自動更新しないため最新化は利用者側の責任となる</li>
+  <li>2603 では SQL Server Management Objects（SMO）と System CLR Types も SQL Server 2025 版（SMO 17）へ更新され、<code>SQLSysClrTypes.msi</code> と <code>SharedManagementObjects.msi</code> は再頒布可能ファイルから除外された</li>
+</ul>
+
+<h3>7.4 サイトサーバーの Windows 役割と機能</h3>
+<ul>
+  <li>CAS／プライマリサイトサーバー：.NET Framework 3.5、リモート差分圧縮（RDC）。ソフトウェア更新ポイントをサイトサーバー以外に置く場合は、サイトサーバーに <strong>WSUS 管理コンソール</strong>をインストールする</li>
+  <li>セカンダリサイトサーバー：.NET Framework 3.5、リモート差分圧縮</li>
+  <li>サイトデータベースサーバー：インストール時に<strong>リモートレジストリサービス</strong>を有効にする</li>
+  <li>CAS／プライマリサイトサーバーと SMS プロバイダーには、対応する Windows ADK を<strong>サイトのインストール前に手動でインストール</strong>する</li>
+</ul>
+
+<h3>7.5 主要ロールの IIS 構成</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:200px">ロール</th><th>必要な構成</th></tr></thead>
+<tbody>
+<tr><td>管理ポイント（MP）</td><td>BITS Server Extensions（または BITS）、IIS：ISAPI 拡張、Windows 認証、IIS 6 メタベース互換、IIS 6 WMI 互換。許可すべき HTTP 動詞：<code>GET</code>／<code>POST</code>／<code>CCM_POST</code>／<code>HEAD</code>／<code>PROPFIND</code></td></tr>
+<tr><td>配布ポイント（DP）</td><td>リモート差分圧縮、IIS：ISAPI 拡張、Windows 認証、IIS 6 メタベース／WMI 互換。許可すべき HTTP 動詞：<code>GET</code>／<code>HEAD</code>／<code>PROPFIND</code>。BITS IIS サーバー拡張機能は不要（クライアントからのアップロードがないため）</td></tr>
+<tr><td>ソフトウェア更新ポイント（SUP）</td><td>.NET Framework 3.5、既定の IIS 構成、WSUS サーバー役割</td></tr>
+<tr><td>フォールバックステータスポイント</td><td>BITS Server Extensions（または BITS）、IIS 6 メタベース互換</td></tr>
+<tr><td>状態移行ポイント（SMP）</td><td>.NET Framework 3.5（HTTP アクティブ化）、ASP.NET 4.5、IIS：既定のドキュメント、ASP.NET 3.5／4.5、.NET 拡張、IIS 6 メタベース互換</td></tr>
+<tr><td>Endpoint Protection ポイント</td><td>.NET Framework 3.5、Windows Defender 機能（Windows Server 2016 以降）</td></tr>
+<tr><td>登録ポイント／登録プロキシポイント</td><td>いずれも<strong>利用可能メモリの 5% 以上が空いている</strong>必要がある（同要件のロールを同居させても 5% のまま増えない）</td></tr>
+</tbody>
+</table>
+</div>
+<p>なお、IIS は既定で要求フィルタリングにより一部の拡張子・フォルダーをブロックする。配布ポイントではこれが原因でクライアントがパッケージをダウンロードできなくなる場合がある。また、配布ポイントの Windows ファイアウォールには <strong>WMI (DCOM-In)</strong> と <strong>WMI (WMI-In)</strong> の受信規則が必要で、これがないとクライアントの <code>DataTransferService.log</code> にエラー <code>0x801901F4</code> が記録される。</p>
+
+<h2 id="c8">第8章　規模とスケールの上限</h2>
+
+<p>本章の数値は、<strong>推奨ハードウェアの使用</strong>と<strong>すべての機能が既定設定であること</strong>を前提とする。既定より積極的な設定（例：ハードウェア／ソフトウェアインベントリを 7 日より高頻度で実行する）を使うと、記載のサポート水準を満たさない場合がある。</p>
+
+<h3>8.1 サイトとクライアント数</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:240px">構成</th><th>上限</th></tr></thead>
+<tbody>
+<tr><td>CAS 配下の子プライマリサイト</td><td>25</td></tr>
+<tr><td>プライマリサイト配下のセカンダリサイト</td><td>250</td></tr>
+<tr><td><strong>CAS を持つ階層の総デバイス数</strong></td><td>Windows デスクトップ 700,000 ＋ macOS 25,000 ＋ オンプレミス MDM 100,000（合計 825,000）</td></tr>
+<tr><td>子プライマリサイト</td><td>150,000（種別を問わない。ただし階層全体の上限を超えないこと）</td></tr>
+<tr><td><strong>スタンドアロンプライマリサイト</strong></td><td>合計 175,000（内訳上限：Windows クライアント 150,000、macOS 25,000、オンプレミス MDM 50,000）</td></tr>
+<tr><td>セカンダリサイト</td><td>Windows クライアント 15,000</td></tr>
+<tr><td>CAS が SQL Standard の場合の階層上限</td><td><strong>50,000</strong></td></tr>
+<tr><td>Windows Embedded（FBWF／UWF 有効）</td><td>プライマリサイトあたり 10,000。EWF 有効かつ例外未構成の場合は 3,000</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>8.2 サイトシステムロールの上限</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:250px">ロール</th><th>上限・容量</th></tr></thead>
+<tbody>
+<tr><td>管理ポイント</td><td>プライマリサイトあたり 15。1 台あたり 25,000 クライアント（内訳：Windows 25,000、かつオンプレミス MDM 10,000 <em>または</em> macOS 10,000 のいずれか一方）。セカンダリサイトはサイトサーバー上に 1 台</td></tr>
+<tr><td>配布ポイント</td><td>各プライマリ／セカンダリサイトに 250。加えてプル DP を 2,000（合計 2,250）。1 台あたりクライアント 4,000、パッケージ・アプリケーション合計 10,000</td></tr>
+<tr><td>プライマリサイトの DP 合計</td><td>5,000（配下のセカンダリサイトの DP を含む）</td></tr>
+<tr><td>ソフトウェア更新ポイント</td><td>他ロールと同居する場合 25,000 クライアント。リモートサーバーで WSUS 要件を満たし、IIS の <code>WsusPool</code> キュー長を 2000、プライベートメモリ上限を 4 倍または 0（無制限）に設定した場合は <strong>150,000 クライアント</strong></td></tr>
+<tr><td>フォールバックステータスポイント</td><td>100,000 クライアント</td></tr>
+<tr><td>CMG</td><td>1 つの CMG は最大 16 VM インスタンス。同時接続数は VM サイズにより Lab(B2s) 10、Standard(A2_v2) 6,000、Large(A4_v2) 10,000</td></tr>
+<tr><td>CMG 接続ポイント</td><td>1 台で最大 4 VM インスタンスの CMG を支える。16 VM の CMG には 4 台の CMG 接続ポイントを割り当てる</td></tr>
+<tr><td>管理サービス（AdminService）</td><td>毎秒 5,000 要求、クライアント IP アドレスあたり 200 要求</td></tr>
+</tbody>
+</table>
+</div>
+<p>配布ポイントが実際に支えられるクライアント数は、ネットワーク速度とサーバーのハードウェア構成に依存する。プル DP は、クライアントと異なり<strong>全 DP が同時に同じコンテンツを要求する</strong>ため、ソース DP の処理負荷が高くなり配布遅延が生じうる。</p>
+
+<h3>8.3 ソフトウェア更新オブジェクトの上限</h3>
+<ul>
+  <li><strong>1 つの更新展開に含められるソフトウェア更新は 1,000 件まで</strong>。自動展開規則（ADR）の条件が 1,000 件を超える結果を返すと ADR は失敗する</li>
+  <li>構成基準（configuration baseline）に含めるソフトウェア更新も 1,000 件までに制限する</li>
+  <li><strong>ADR のセキュリティスコープは 580 未満</strong>にする。580 を超えると ADR の実行が失敗し、<code>ruleengine.log</code> にエラーが記録される</li>
+</ul>
+
+<h2 id="c9">第9章　推奨ハードウェアとディスク設計</h2>
+
+<h3>9.1 性能を決める要素</h3>
+<p>全体性能を制限する要素は、優先度順に (1) ディスク I/O 性能、(2) 利用可能メモリ、(3) CPU である。最良の性能を得るには、すべてのデータドライブを <strong>RAID 10</strong>、ネットワークを <strong>1 Gbps イーサネット</strong>で構成する。</p>
+
+<h3>9.2 サイトサーバーの推奨構成</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:330px">構成</th><th style="width:110px">CPU（コア）</th><th style="width:120px">メモリ（GB）</th><th>SQL へのメモリ割当</th></tr></thead>
+<tbody>
+<tr><td>スタンドアロンプライマリ（DB 同居）</td><td>16</td><td>96</td><td>80%</td></tr>
+<tr><td>スタンドアロンプライマリ（DB リモート）</td><td>8</td><td>16</td><td>—</td></tr>
+<tr><td>スタンドアロンプライマリのリモート DB サーバー</td><td>16</td><td>72</td><td>90%</td></tr>
+<tr><td>CAS（DB 同居）</td><td>20</td><td>128</td><td>80%</td></tr>
+<tr><td>CAS（DB リモート）</td><td>8</td><td>16</td><td>—</td></tr>
+<tr><td>CAS のリモート DB サーバー</td><td>16</td><td>96</td><td>90%</td></tr>
+<tr><td>子プライマリ（DB 同居）</td><td>16</td><td>96</td><td>80%</td></tr>
+<tr><td>子プライマリのリモート DB サーバー</td><td>16</td><td>72</td><td>90%</td></tr>
+<tr><td>セカンダリサイトサーバー</td><td>8</td><td>16</td><td>—</td></tr>
+</tbody>
+</table>
+</div>
+<p>サイトサーバーと SQL Server を同居させた構成は、記載どおりの最大スケールをサポートする。ただし SQL Server Always On フェールオーバークラスターインスタンスなどの高可用性オプションが制限される。大規模環境では I/O 要件が高くなるため、リモート SQL Server の採用が推奨される。</p>
+
+<h3>9.3 リモートサイトシステムサーバー</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:250px">ロール</th><th style="width:110px">CPU（コア）</th><th style="width:120px">メモリ（GB）</th><th>ディスク</th></tr></thead>
+<tbody>
+<tr><td>管理ポイント</td><td>4</td><td>8</td><td>50 GB</td></tr>
+<tr><td>配布ポイント</td><td>2</td><td>8</td><td>OS とコンテンツに必要な容量</td></tr>
+<tr><td>ソフトウェア更新ポイント</td><td>8</td><td>16</td><td>OS と更新に必要な容量</td></tr>
+<tr><td>その他すべてのロール</td><td>4</td><td>8</td><td>50 GB</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>9.4 ディスク容量の目安</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:250px">用途</th><th style="width:150px">最小</th><th style="width:110px">25,000 台</th><th style="width:110px">50,000 台</th><th style="width:110px">100,000 台</th><th style="width:110px">150,000 台</th><th>700,000 台（CAS）</th></tr></thead>
+<tbody>
+<tr><td>ConfigMgr アプリケーションとログ</td><td>25 GB</td><td>50 GB</td><td>100 GB</td><td>200 GB</td><td>300 GB</td><td>200 GB</td></tr>
+<tr><td>サイトデータベース .mdf</td><td>25,000 台ごとに 75 GB</td><td>75 GB</td><td>150 GB</td><td>300 GB</td><td>500 GB</td><td>2 TB</td></tr>
+<tr><td>サイトデータベース .ldf</td><td>25,000 台ごとに 25 GB</td><td>25 GB</td><td>50 GB</td><td>100 GB</td><td>150 GB</td><td>100 GB</td></tr>
+</tbody>
+</table>
+</div>
+<p>設計時の指針は次のとおり。</p>
+<ul>
+  <li>クライアント 1 台あたりデータベース領域を <strong>5〜10 MB</strong> 見込む（大規模環境ほど 1 台あたりは小さく、小規模サイトほど大きくなる）</li>
+  <li>プライマリサイトの tempdb は、サイトデータベース .mdf の <strong>25〜30%</strong> を目安にする。<strong>50,000 台以上のサイトでは tempdb の .mdf を 4 つ以上</strong>に分割する</li>
+  <li>CAS の tempdb はプライマリサイトよりはるかに小さいのが一般的</li>
+  <li>セカンダリサイトで SQL Server Express を使う場合、データベースサイズは <strong>10 GB</strong> に制限される</li>
+  <li>上記はコンテンツライブラリの容量を含まない。配布ポイントの容量は展開するコンテンツ量に依存する</li>
+</ul>
+
+<h3>9.5 クライアントとコンソール</h3>
+<ul>
+  <li>クライアント：500 MB の空き容量（<strong>クライアントキャッシュ既定 5,120 MB</strong> を含め 5 GB 推奨）。<code>SMSCACHESIZE</code> で最小 1 MB まで縮小可能</li>
+  <li>OS 展開：最低 384 MB の RAM。Software Center：500 MHz 以上の CPU。リモートコントロール：Pentium 4 HT 3 GHz 相当かつ 1 GB RAM 以上が最適</li>
+  <li>コンソール：Intel i3 相当以上、2 GB RAM、2 GB ディスク。画面解像度は DPI 設定に応じて 1024×768（96/100%）〜2500×1600（196/200%）</li>
+  <li>ラボ環境（100 台まで）：サイト兼 DB サーバー 2〜4 コア／8〜12 GB／100 GB、サイトシステム 1〜4 コア／2〜4 GB／50 GB、クライアント 1〜2 コア／1〜3 GB／30 GB</li>
+</ul>
+
+<h2 id="c10">第10章　ポートと通信経路</h2>
+
+<h3>10.1 構成可能なポートと固定ポート</h3>
+<p>ConfigMgr でポートを構成できるのは次の通信である。クライアント⇔IIS 系サイトシステムの既定は HTTP 80／HTTPS 443 で、セットアップ時またはサイトのプロパティで変更できる。</p>
+<ul>
+  <li>登録プロキシポイント → 登録ポイント</li>
+  <li>クライアント → IIS を実行するサイトシステム</li>
+  <li>クライアント → インターネット（プロキシ設定として）</li>
+  <li>ソフトウェア更新ポイント → インターネット（プロキシ設定として）、および → WSUS サーバー</li>
+  <li>サイトサーバー → サイトデータベースサーバー、→ WSUS データベースサーバー</li>
+  <li>レポートサービスポイント（ポートは SSRS 側で設定する）</li>
+</ul>
+<p>一方、<strong>サイト間、サイトサーバー→サイトシステム、コンソール→SMS プロバイダー、コンソール→インターネット、Azure などのクラウドサービスへの接続はポートを構成できない</strong>。</p>
+
+<h3>10.2 主要な通信経路とポート</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:330px">経路</th><th style="width:160px">UDP</th><th>TCP</th></tr></thead>
+<tbody>
+<tr><td>クライアント → 管理ポイント</td><td>—</td><td>クライアント通知 <strong>10123</strong>（既定。失敗時は HTTP/HTTPS にフォールバック）、HTTP 80、HTTPS 443（いずれも代替ポート可）</td></tr>
+<tr><td>クライアント → 配布ポイント（標準・プル）</td><td>—</td><td>HTTP 80、HTTPS 443、Express 更新 <strong>8005</strong>（いずれも代替ポート可）</td></tr>
+<tr><td>クライアント → 配布ポイント（マルチキャスト）</td><td>マルチキャストプロトコル <strong>63000-64000</strong></td><td>SMB 445</td></tr>
+<tr><td>クライアント → 配布ポイント（PXE）</td><td>DHCP 67・68、TFTP <strong>69</strong>、BINL <strong>4011</strong>、WDS なし PXE レスポンダーの DHCPv6 <strong>547</strong></td><td>—</td></tr>
+<tr><td>クライアント → ソフトウェア更新ポイント</td><td>—</td><td>HTTP 80 または <strong>8530</strong>、HTTPS 443 または <strong>8531</strong></td></tr>
+<tr><td>クライアント → 状態移行ポイント</td><td>—</td><td>HTTP 80、HTTPS 443、SMB 445</td></tr>
+<tr><td>クライアント → CMG／クラウド配布ポイント</td><td>—</td><td>HTTPS 443</td></tr>
+<tr><td>クライアント → クライアント</td><td>Wake On LAN <strong>9</strong>、ウェイクアッププロキシ <strong>25536</strong>、WinPE ピアキャッシュブロードキャスト <strong>8004</strong></td><td>WinPE ピアキャッシュダウンロード <strong>8003</strong></td></tr>
+<tr><td>クライアント → グローバルカタログ DC</td><td>—</td><td>グローバルカタログ LDAP 3268</td></tr>
+<tr><td>CMG 接続ポイント → CMG（VM スケールセット）</td><td>—</td><td>HTTPS 443（VM 1 台）、<strong>10124-10139</strong>（VM 2 台以上）</td></tr>
+<tr><td>サイトサーバー ⇔ サイトシステム</td><td>RPC エンドポイントマッパー 135</td><td>SMB 445、RPC エンドポイントマッパー 135、RPC 動的ポート</td></tr>
+<tr><td>サイトサーバー → SQL Server</td><td>—</td><td>SQL over TCP 1433（代替可）。インストール時は SMB 445・RPC 135・RPC 動的も必要</td></tr>
+<tr><td>SQL Server → SQL Server（サイト間レプリケーション）</td><td>SQL Server Browser <strong>1434</strong></td><td>SQL Server サービス 1433、<strong>SQL Server Service Broker 4022</strong></td></tr>
+<tr><td>コンソール → クライアント</td><td>—</td><td>リモートコントロール <strong>2701</strong>、リモートアシスタンス（RDP／RTC）3389</td></tr>
+<tr><td>コンソール → SMS プロバイダー</td><td>RPC エンドポイントマッパー 135</td><td>RPC 135・動的ポート、管理サービスは HTTPS <strong>443</strong></td></tr>
+<tr><td>管理ポイント／サイトサーバー → ドメインコントローラー</td><td>LDAP 389、LDAPS 636</td><td>LDAP 389、LDAPS 636、グローバルカタログ 3268、RPC 135・動的</td></tr>
+<tr><td>Exchange Server コネクタ</td><td>—</td><td>Exchange Online：WinRM over HTTPS <strong>5986</strong>、オンプレミス：WinRM over HTTP <strong>5985</strong></td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>10.3 WSUS ポートの規則</h3>
+<p>Windows Server 2012 以降、WSUS は既定で HTTP 8530／HTTPS 8531 を使用する。ポートを変更する場合の規則は次のとおりである。</p>
+<ul>
+  <li>HTTP ポートが 80 の場合、HTTPS ポートは 443 でなければならない</li>
+  <li>HTTP ポートがそれ以外の場合、HTTPS ポートは 1 以上の任意の値でよい（例 8530／8531）</li>
+  <li><strong>SUP を HTTPS で構成する場合も HTTP ポートを開放する必要がある</strong>。特定の更新の EULA など、暗号化されないデータが HTTP ポートを使用するため</li>
+  <li>階層全体で同じポート番号を使う必要はない</li>
+</ul>
+
+<h3>10.4 PXE／TFTP の注意</h3>
+<p>TFTP デーモンは UDP 69 で待ち受けるが、応答は動的に割り当てられた高位ポートから返る。Microsoft が定義する動的ポート範囲は 49152〜65535 だが、<strong>PXE ブート時にデバイスの NIC が選ぶポートは RFC 1350 の範囲（0〜65535）であり、Microsoft の範囲に束縛されない</strong>。実際に使用される番号はハードウェアベンダーに確認する必要がある。</p>
+<p>配布ポイントで PXE を有効にすると、ConfigMgr は Windows ファイアウォールの<strong>受信規則のみ</strong>を構成する。送信規則は構成しないため、ホストベースファイアウォールを使う場合は手動対応が必要である。</p>
+
+<h3>10.5 動的ポートと RPC</h3>
+<p>RPC の動的ポート（エフェメラルポート）は OS のバージョンで範囲が決まる。範囲を制限する必要がある場合は Microsoft RPC 構成ツール（rpccfg.exe）を使用し、IPsec と併用して保護することが公式に案内されている。探索と公開では LDAP 389、LDAPS 636、グローバルカタログ 3268、RPC 135、および TCP 1024-5000／49152-65535 が使用される。</p>
+
+<h2 id="c11">第11章　インターネットエンドポイントとプロキシ</h2>
+
+<h3>11.1 共通</h3>
+<p>ConfigMgr は製品全体を通じて次の URL 転送サービスを使用する。明示的に列挙されていなくても常に許可する必要がある。</p>
+<ul>
+  <li><code>https://aka.ms</code></li>
+  <li><code>https://go.microsoft.com</code></li>
+</ul>
+
+<h3>11.2 サービス接続ポイント</h3>
+<p>サービス接続ポイントをホストするサーバーと、そのサーバーとインターネットの間にあるファイアウォールで、<strong>送信 HTTPS（TCP 443）</strong>を許可する。認証あり／なしいずれの Web プロキシもサポートされる。接続に失敗するとクリティカルな状態メッセージ ID <strong>11488</strong> が生成され、<code>SMS_SERVICE_CONNECTOR</code> コンポーネントの状態がクリティカルになる。</p>
+<p>更新とサービシングで必要な主なエンドポイントは次のとおり。</p>
+<ul>
+  <li><code>*.akamaiedge.net</code>／<code>*.akamaitechnologies.com</code>／<code>*.manage.microsoft.com</code></li>
+  <li><code>go.microsoft.com</code>／<code>download.microsoft.com</code>／<code>download.windowsupdate.com</code>／<code>download.visualstudio.microsoft.com</code>／<code>definitionupdates.microsoft.com</code></li>
+  <li><code>configmgrbits.azureedge.net</code> および <code>configmgrbits.cdn.manage.microsoft.com</code>（2025 年 3 月以降、前者から後者へ移行。<code>*.manage.microsoft.com</code> を許可済みなら対応不要）。この Azure エンドポイントは<strong>特定の暗号スイートを伴う TLS 1.2 のみをサポート</strong>する</li>
+  <li><code>cmbitsstore.blob.core.windows.net</code>、各種 Watson 用 blob エンドポイント、<code>umwatsonc.events.data.microsoft.com</code></li>
+</ul>
+
+<h3>11.3 管理ポイントのインターネットアクセス要件（2603 の新要件）</h3>
+<div class="warn">
+<p><strong>2603 で追加された新要件</strong>：管理ポイントが Microsoft Entra トークンの検証に <strong>Microsoft Identity Service Essentials（MISE）</strong> を使用するようになり、<strong>管理ポイントサーバーにインターネットアクセスが必要</strong>になった。従来は管理ポイントがインターネットアクセスなしでも機能した。</p>
+<p>対象となるのは、(1) サイトが Microsoft Entra 参加のユーザー・デバイスをサポートする構成で、(2) クライアントが（多くは CMG 経由で）Microsoft Entra トークンで認証する環境である。オンプレミス Active Directory 認証のみの環境は影響を受けない。</p>
+<p>許可するエンドポイントは <code>https://login.microsoftonline.com</code> と <code>https://sts.windows.net</code>（米国政府クラウドは <code>https://login.microsoftonline.us</code> と <code>https://sts.windows.net</code>）。<strong>プロキシはシステム（Local System）コンテキストで構成する必要があり、サイトシステムのプロパティで設定したプロキシや WinHTTP のみのプロキシは 2603 のこの検証経路では使用されない</strong>。失敗時は管理ポイントの <code>CCM_STS_ManagedBase.log</code> に <code>MiseAuthenticationTicketProviderException</code> が記録される。</p>
+</div>
+
+<h3>11.4 CMG 関連のエンドポイント</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:230px">種別</th><th>Azure パブリッククラウド</th><th>Azure 米国政府クラウド</th></tr></thead>
+<tbody>
+<tr><td>サービス名／デプロイ名</td><td><code>&lt;prefix&gt;.&lt;region&gt;.cloudapp.azure.com</code></td><td><code>&lt;prefix&gt;.usgovcloudapp.net</code></td></tr>
+<tr><td>ストレージ（BLOB）</td><td><code>&lt;prefix&gt;.blob.core.windows.net</code></td><td><code>&lt;prefix&gt;.blob.core.usgovcloudapi.net</code></td></tr>
+<tr><td>ストレージ（テーブル）</td><td><code>&lt;prefix&gt;.table.core.windows.net</code></td><td><code>&lt;prefix&gt;.table.core.usgovcloudapi.net</code></td></tr>
+<tr><td>Key Vault</td><td><code>&lt;prefix&gt;.vault.azure.net</code></td><td><code>&lt;prefix&gt;.vault.usgovcloudapi.net</code></td></tr>
+<tr><td>Microsoft Entra（クライアント）</td><td><code>login.microsoftonline.com</code></td><td><code>login.microsoftonline.us</code></td></tr>
+<tr><td>Azure サービス（サービス接続ポイント）</td><td><code>management.azure.com</code></td><td><code>management.usgovcloudapi.net</code></td></tr>
+</tbody>
+</table>
+</div>
+<p>CMG 接続ポイントは CMG のサービスエンドポイントにのみ接続すればよく、その他の Azure エンドポイントへのアクセスは不要である。コンソールを実行する端末は <code>login.microsoftonline.com</code>／<code>aadcdn.msauth.net</code>／<code>aadcdn.msftauth.net</code> へのアクセスが必要になる。</p>
+
+<h3>11.5 ソフトウェア更新</h3>
+<p>アクティブなソフトウェア更新ポイントは、WSUS と自動更新が Microsoft Update クラウドサービスと通信できるよう次のエンドポイントへのアクセスを必要とする。</p>
+<ul>
+  <li><code>http(s)://*.windowsupdate.microsoft.com</code>、<code>http(s)://*.update.microsoft.com</code></li>
+  <li><code>http://*.windowsupdate.com</code>、<code>http://download.windowsupdate.com</code>、<code>http://*.download.windowsupdate.com</code></li>
+  <li><code>http://download.microsoft.com</code>、<code>http://ntservicepack.microsoft.com</code></li>
+</ul>
+<p>Microsoft Update への接続は常に HTTP 80／HTTPS 443 である。子サイトの SUP と親サイトの SUP の間にファイアウォールがある場合は、双方の FQDN を相互に許可する。</p>
+
+<h3>11.6 テナントアタッチ・Endpoint analytics・配信最適化</h3>
+<ul>
+  <li>テナントアタッチ：<code>https://aka.ms/configmgrgateway</code>、<code>https://*.manage.microsoft.com</code>（米国政府クラウドは <code>https://*.manage.microsoft.us</code>、2107 以降）、<code>https://dc.services.visualstudio.com</code>。サービス接続ポイントは通知サービスへ<strong>長時間の送信接続</strong>を保持するため、プロキシのタイムアウトは<strong>3 分</strong>以上を推奨。CRL／OCSP を制限している場合は DigiCert・D-TRUST・Microsoft の各 CRL／OCSP URL も許可する</li>
+  <li>Endpoint analytics（ConfigMgr 管理デバイス）：サイトシステムロール側で <code>https://graph.windows.net</code> と <code>https://*.manage.microsoft.com</code>。<strong>デバイス自体が Microsoft パブリッククラウドへ直接アクセスする必要はない</strong></li>
+  <li>配信最適化：クライアントは <code>*.do.dsp.mp.microsoft.com</code> と通信する。Microsoft Connected Cache を有効にした配布ポイントも同じエンドポイントを必要とする</li>
+  <li>Microsoft 365 Apps：<code>officecdn.microsoft.com</code>、<code>config.office.com</code>、<code>https://clients.config.office.net</code> など</li>
+</ul>
+
+<h2 id="c12">第12章　境界と境界グループ</h2>
+
+<h3>12.1 境界グループの役割</h3>
+<p>境界グループは、関連するネットワーク位置（境界）を論理的にまとめる仕組みであり、クライアントは次の用途で使用する。</p>
+<ul>
+  <li>自動サイト割り当て</li>
+  <li>サービスを提供するサイトシステムの検索：配布ポイント（コンテンツ位置）、ソフトウェア更新ポイント、状態移行ポイント、管理ポイント、優先管理ポイント、CMG（ポリシーとコンテンツ）</li>
+</ul>
+<p>サイトごとに <strong>Default-Site-Boundary-Group&lt;サイトコード&gt;</strong> という既定の境界グループが自動作成される。</p>
+
+<h3>12.2 フォールバック</h3>
+<p>境界グループ間には一方向のリンク（リレーションシップ）を構成でき、リンク先を<strong>近隣（neighbor）境界グループ</strong>と呼ぶ。現在の境界グループで利用可能なサイトシステムが見つからない場合、設定した時間（分）が経過した後に近隣境界グループの検索を開始する。これがフォールバックである。</p>
+<ul>
+  <li>フォールバック時間はサイトシステムロールの種類ごとに個別に設定する</li>
+  <li><strong>既定値は 120 分</strong></li>
+  <li>作成した各境界グループから、階層内の各既定サイト境界グループへ<strong>暗黙のリンク</strong>が自動生成される。この暗黙のリンクの既定フォールバック時間も 120 分</li>
+  <li>クライアントは<strong>直接の近隣にあたる境界グループにしかフォールバックしない</strong></li>
+  <li>クライアントが複数の境界グループに属する場合、現在の境界グループはそれらの和集合として扱われ、いずれの近隣へもフォールバックできる</li>
+  <li><strong>状態移行ポイントはフォールバック関係を使用しない</strong>。状態移行ポイントと配布ポイントを同一サーバーに同居させ、かつ配布ポイントでフォールバックを使いたい場合は、状態移行ポイントを別サーバーに分離する</li>
+</ul>
+<p>既定サイト境界グループへのフォールバックは「既定の動作」タブで一括変更でき、個別の明示リンクを構成した場合はそちらが優先される。</p>
+
+<h3>12.3 サイト割り当て</h3>
+<ul>
+  <li>自動サイト割り当てを使う新規クライアントは、自身のネットワーク位置を含む境界グループの割り当てサイトに参加する</li>
+  <li>いったん割り当てられたクライアントは、ネットワーク位置が変わっても<strong>サイト割り当てを変更しない</strong></li>
+  <li>1 つの境界が、異なる割り当てサイトを持つ複数の境界グループに属する場合、クライアントは<strong>ランダムにいずれかのサイトを選ぶ</strong></li>
+  <li>境界グループの割り当てサイトを変更しても、既に割り当て済みのクライアントは再評価しない</li>
+</ul>
+
+<h3>12.4 既定サイト境界グループとクラウドソース（2207 以降）</h3>
+<p>2207 以降、PowerShell の <code>Set-CMDefaultBoundaryGroup</code> により、既定サイト境界グループに対して CMG の管理ポイントを「含める」「優先する」設定が可能になった。<strong>コンソールからは構成できず</strong>、対象は管理ポイントロールのみである。<code>-PreferCloudBasedSources</code> は <code>-IncludeCloudBasedSources</code> が true の場合のみ有効にできる。</p>
+
+<h3>12.5 WinPE の境界認識（2509 の変更）</h3>
+<div class="warn">
+<p><strong>2509 の重要な変更</strong>：Windows PE ベースの OSD シナリオで<strong>境界グループの管理ポイント割り当てが必須</strong>になった。WinPE クライアントが属する境界グループに<strong>最低 1 つの管理ポイントが含まれていない</strong>と、WinPE はポリシーを取得できず OSD が失敗する。<code>smsts.log</code> には「Failed to query Management Point locator」「QueryMPLocator: no valid MP locations are received」が記録される。</p>
+</div>
+
+<h2 id="c13">第13章　探索（ディスカバリ）</h2>
+
+<h3>13.1 探索方式の一覧</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:250px">方式</th><th style="width:110px">既定で有効</th><th>概要とログ</th></tr></thead>
+<tbody>
+<tr><td>Active Directory フォレスト探索</td><td>無効</td><td>管理対象リソースではなく<strong>ネットワーク位置</strong>を探索し、AD サイト・サブネット・スーパーネットを境界に変換できる。<strong>階層最上位サイトでのみ実行可能</strong>（子プライマリ・セカンダリでは不可）。ログ：<code>ADForestDisc.log</code>、公開は <code>hman.log</code>／<code>sitecomp.log</code></td></tr>
+<tr><td>Active Directory グループ探索</td><td>無効</td><td>ローカル／グローバル／ユニバーサルセキュリティグループとそのメンバーを探索。既定ではセキュリティグループのみで、配布グループは追加設定が必要。グループの完全な DDR は作るが、メンバーであるコンピューター・ユーザーの DDR は限定的。ログ：<code>adsgdis.log</code></td></tr>
+<tr><td>Active Directory システム探索</td><td>無効</td><td>コンピューター名、OS とバージョン、AD コンテナー名、IP アドレス、AD サイト、最終サインオンのタイムスタンプなどを探索。DDR 作成にはコンピューター名の IP 解決が必要。ログ：<code>adsysdis.log</code></td></tr>
+<tr><td>Active Directory ユーザー探索</td><td>無効</td><td>ユーザー名、ドメインを含む一意のユーザー名、ドメイン、AD コンテナー名を探索。ログ：<code>adusrdis.log</code></td></tr>
+<tr><td>Microsoft Entra ユーザー探索</td><td>—</td><td><code>objectId</code>、<code>displayName</code>、<code>mail</code>、<code>userPrincipalName</code>、<code>onPremisesSecurityIdentifier</code> などを取得。完全同期と差分同期に対応。ログ：<code>SMS_AZUREAD_DISCOVERY_AGENT.log</code>（階層最上位サイト）</td></tr>
+<tr><td>Microsoft Entra ユーザーグループ探索</td><td>—</td><td><code>objectId</code>、<code>displayName</code>、<code>mailNickname</code>、<code>onPremisesSecurityIdentifier</code>、<code>tenantID</code> を取得</td></tr>
+<tr><td>ハートビート探索</td><td><strong>有効</strong></td><td>唯一既定で有効な方式。クライアント側で動作し、約 1 KB の DDR を管理ポイントへ送る。<strong>既定のスケジュールは 7 日ごと</strong>。クライアントのインストール状態を提供する唯一の方式。ログ：クライアントの <code>InventoryAgent.log</code></td></tr>
+<tr><td>ネットワーク探索</td><td>無効</td><td>DHCP サーバー、ルーターの ARP キャッシュ、SNMP デバイス、AD ドメインを照会して IP を持つデバイスを探索。プリンターやルーターなど管理対象外のデバイスも検出する。ログ：<code>Netdisc.log</code></td></tr>
+<tr><td>サーバー探索</td><td>構成不可</td><td><code>SMS_WINNT_SERVER_DISCOVERY_AGENT</code>。サイトシステムであるコンピューターのリソースレコードを作成する</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>13.2 差分探索（デルタ探索）</h3>
+<p>AD グループ／システム／ユーザー探索には差分探索オプションがある。前回のフル探索以降に変更された属性のみを検索し、<strong>既定で 5 分周期</strong>で実行される。フル探索より負荷が小さいため、差分探索を使う場合はフル探索の頻度を下げられる。</p>
+<p>差分探索が検出できる主な変更は、AD への新規コンピューター／ユーザー追加、基本情報の変更、グループへの追加・削除、システムグループオブジェクトの変更である。<strong>AD からの削除は検出できない</strong>。</p>
+
+<h3>13.3 古いレコードの除外</h3>
+<p>AD グループ探索と AD システム探索では、次の 2 つのフィルターで古いコンピューターレコードを除外できる。</p>
+<ul>
+  <li><strong>ドメインサインインによるフィルター</strong>：<code>lastLogonTimeStamp</code> 属性を使用。ドメインの機能レベルが Windows Server 2003 以降である必要がある</li>
+  <li><strong>コンピューターパスワードによるフィルター</strong>：<code>pwdLastSet</code> 属性を使用</li>
+</ul>
+<p>両方を構成した場合、<strong>いずれかの条件に該当するコンピューターが除外される</strong>（AND ではなく OR）。ドメインコントローラー間のレプリケーション間隔を考慮して期間を設定する。</p>
+
+<h3>13.4 探索設計の指針</h3>
+<ul>
+  <li>探索データは階層内の各サイトで共有されるため、<strong>重複した構成は避ける</strong>。小規模環境では各方式を階層内の 1 サイトでのみ実行することが推奨される</li>
+  <li>グループ探索は、スコープ内のすべてのグループの全メンバーを探索しようとするため、大きなグループを対象にすると帯域と AD リソースを大量に消費する</li>
+  <li>拡張 AD 属性に基づくコレクションを作る前に、AD システム探索または AD ユーザー探索を実行しておく</li>
+  <li>ハートビート探索の間隔は、サイト保守タスク「Delete Aged Discovery Data」の間隔より<strong>短く</strong>する。そうしないとアクティブなクライアントのレコードが削除される</li>
+  <li>ネットワーク探索は負荷が高く低速になりやすい。ワークグループコンピューターの検出など、他方式で見つからない場合にのみ使用する。探索レベルは「トポロジ」「トポロジとクライアント」「トポロジ、クライアント、クライアント OS」の 3 段階で、段階が上がるほど負荷が増す</li>
+</ul>
+
+<h2 id="c14">第14章　クライアントの展開</h2>
+
+<h3>14.1 インストール方式</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:230px">方式</th><th>利点</th><th>制約</th></tr></thead>
+<tbody>
+<tr><td>クライアントプッシュ</td><td>単一・コレクション・クエリ結果に対して実行可能。探索済みの全コンピューターへ自動インストールできる</td><td>大規模コレクションでは高いネットワーク負荷。<strong>探索済みのコンピューターにしか使えず、ワークグループには使用不可</strong>。管理者権限を持つアカウントが必要。Windows ファイアウォールの例外設定が必要。<strong>いったん開始したプッシュはキャンセルできず、失敗は最大 7 日間リトライされる</strong></td></tr>
+<tr><td>ソフトウェア更新ポイント経由</td><td>既存の更新基盤を利用。探索不要。クライアント削除時に再インストールされる。インストール用アカウント不要</td><td>更新基盤が前提。クライアントインストールと更新で<strong>同じサーバー</strong>を使う必要があり、そのサーバーはプライマリサイトに属する必要がある。新規インストールには GPO でアクティブ SUP とポートの指定が必要</td></tr>
+<tr><td>グループポリシー</td><td>探索不要。新規・アップグレードの双方に使える。インストール用アカウント不要</td><td>大量導入時は高いネットワーク負荷。AD スキーマ未拡張の場合は GPO でプロパティを配布する必要がある</td></tr>
+<tr><td>ログオンスクリプト</td><td>探索不要。CCMSetup のコマンドラインプロパティを使用可能</td><td>短時間に大量導入すると高負荷。ログオン頻度が低いと展開完了まで時間がかかる</td></tr>
+<tr><td>手動</td><td>探索不要。テストに有用</td><td>自動化されず時間がかかる</td></tr>
+<tr><td>Microsoft Intune MDM 経由</td><td>探索不要、インストール用アカウント不要。Microsoft Entra による最新の認証。<strong>インターネット上のデバイスへインストール・割り当てが可能</strong>。Windows Autopilot と組み合わせた共同管理の自動化が可能</td><td>ConfigMgr 外の技術が前提。<strong>インターネットに接続できる必要がある</strong>（インターネットベースのクライアントでなくても）。Intune はコマンドラインを 1,024 文字に制限する</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>14.2 CCMSetup の構造</h3>
+<p><code>CCMSetup.exe</code> は管理ポイントまたはソースからインストールに必要なファイル（client.msi、前提コンポーネント、更新・修正）をダウンロードして実行する。<strong>client.msi を直接実行することはできない</strong>。コマンドラインの形式は次のとおりで、<strong>CCMSetup のパラメーターを先に、client.msi のプロパティを後に</strong>指定する。</p>
+<p><code>CCMSetup.exe [&lt;ccmsetup パラメーター&gt;] [&lt;client.msi プロパティ&gt;]</code></p>
+<p>ファイルはサイトサーバーの <code>Client</code> フォルダー（例 <code>\\SiteServer\SMS_ABC\Client</code>）にある。AD スキーマを拡張している場合、多くのインストールプロパティが AD DS に公開され、クライアントが自動的に読み取る。</p>
+
+<h4>14.2.1 主要パラメーター</h4>
+<ul>
+  <li><code>/mp:</code>：インストールファイルのダウンロード元を探すための管理ポイント。<strong>クライアントの割り当て先を指定するものではない</strong>（割り当ては <code>SMSMP</code>／<code>SMSMPLIST</code>）。セミコロン区切りで複数指定可能。CMG の URL を指定する場合は <code>https://</code> を付ける。配布ポイントからダウンロードできない状態が 4 時間続くと、指定した管理ポイントからダウンロードする</li>
+  <li><code>/source:</code>：ローカルまたは UNC パス。SMB を使用するため読み取り権限が必要。複数指定可能</li>
+  <li><code>/downloadtimeout:</code>：ダウンロード失敗時の最大タイムアウト。<strong>既定 1440 分（1 日）</strong>。<code>/retry:</code> で再試行間隔を指定する</li>
+  <li><code>/BITSPriority:</code>：<code>FOREGROUND</code>／<code>HIGH</code>／<code>NORMAL</code>（既定）／<code>LOW</code></li>
+  <li><code>/noservice</code>：サービスとして実行せず、起動したユーザーのコンテキストで実行する（既定は Local System のサービスとして実行）</li>
+  <li><code>/forceinstall</code>、<code>/logon</code>（既存クライアントがあれば中止）、<code>/forcereboot</code>、<code>/uninstall</code>、<code>/UsePKICert</code>、<code>/NoCRLCheck</code>、<code>/skipprereq:</code>、<code>/ExcludeFeatures:ClientUI</code>（Software Center を導入しない）</li>
+  <li><code>/AllowMetered</code>：従量制課金ネットワークでのコンテンツダウンロード・登録・初期ポリシー取得を許可する</li>
+  <li><code>/AlwaysExcludeUpgrade:TRUE</code>：自動クライアントアップグレードの対象外にする</li>
+  <li><code>/regtoken:</code>：CMG 経由の一括登録トークン。<code>/mp</code>、<code>CCMHOSTNAME</code>、<code>SMSSITECODE</code>、<code>SMSMP</code> と併用する</li>
+</ul>
+<p>戻り値は 0（成功）、6（エラー）、7（再起動が必要）、8（セットアップ実行中）、9（前提条件評価の失敗）、10（セットアップマニフェストのハッシュ検証失敗）である。</p>
+
+<h4>14.2.2 主要な client.msi プロパティ</h4>
+<ul>
+  <li><code>SMSSITECODE</code>：3 文字のサイトコードまたは <code>AUTO</code>。<code>CCMHOSTNAME</code> を併用する場合は <code>AUTO</code> を使わない</li>
+  <li><code>SMSCACHESIZE</code>／<code>SMSCACHEDIR</code>／<code>SMSCACHEFLAGS</code>：キャッシュの容量・場所・配置方法。<strong>再インストール時に以前より小さいサイズへ変更できない</strong>（以前の値が最小値になる）</li>
+  <li><code>CCMEVALINTERVAL</code>：クライアント正常性評価（ccmeval.exe）の実行間隔。<strong>1〜1440 分、既定は 1440 分（1 日 1 回）</strong>。<code>CCMEVALHOUR</code> で実行時刻（0〜23、既定 0＝深夜）を指定する</li>
+  <li><code>CCMLOGLEVEL</code>（0 詳細／1 既定／2 警告とエラー／3 エラーのみ）、<code>CCMLOGMAXSIZE</code>（<strong>既定 250,000 バイト、最小 10,000 バイト</strong>）、<code>CCMLOGMAXHISTORY</code>（<strong>既定 1</strong>、0 で履歴なし）</li>
+  <li><code>CCMHTTPPORT</code>（既定 80）／<code>CCMHTTPSPORT</code>（既定 443）</li>
+  <li><code>CCMINSTALLDIR</code>：既定 <code>%WinDir%\CCM</code>。ただし <code>ccmcore.dll</code> は常に <code>%WinDir%\System32</code>（64 ビット OS では <code>SysWOW64</code> にも）へ配置される</li>
+  <li><code>AADTENANTID</code>／<code>AADCLIENTAPPID</code>／<code>AADRESOURCEURI</code>：Microsoft Entra 認証を使う場合の識別子</li>
+  <li><code>PROVISIONTS</code>：クライアントがサイトへ正常に登録された後にタスクシーケンスを起動する。<strong>ccmsetup.msi でのみ使用</strong>し、値はタスクシーケンス展開 ID。<strong>起動されるタスクシーケンスは既定のクライアント設定で動作する</strong>ため、CMG やクラウド配布ポイントの利用可否、PowerShell 実行ポリシーなどを既定設定側で整えておく必要がある</li>
+  <li><code>CCMCERTSEL</code>／<code>CCMCERTSTORE</code>／<code>CCMFIRSTCERT</code>／<code>CCMCERTISSUERS</code>：PKI 証明書の選択条件</li>
+  <li><code>SMSPUBLICROOTKEY</code>／<code>SMSROOTKEYPATH</code>／<code>RESETKEYINFORMATION</code>：信頼されたルートキーの事前配布・再設定</li>
+  <li><code>UPGRADETOLATEST</code>：管理ポイントへ場所要求を送り、最新のクライアントインストールソースを取得させる</li>
+  <li><code>DISABLESITEOPT</code>／<code>DISABLECACHEOPT</code>：コントロールパネルからのサイト変更・キャッシュ設定変更を禁止する</li>
+</ul>
+<p>クライアントプッシュで指定できる CCMSetup パラメーターは限定されており、<code>/AllowMetered</code>（2103 以降）、<code>/AlwaysExcludeUpgrade</code>、<code>/BITSPriority</code>、<code>/downloadtimeout</code>、<code>/ExcludeFeatures</code>、<code>/forcereboot</code>、<code>/logon</code>、<code>/skipprereq</code>、<code>/UsePKICert</code> のみである（client.msi プロパティはすべて使用可能）。</p>
+
+<h3>14.3 設定の優先順位</h3>
+<p>既存デバイスへ再インストールする場合、クライアントは次の優先順位で構成を決定する。</p>
+<ol>
+  <li>既存のローカルクライアントポリシー</li>
+  <li>Windows レジストリに保存された前回のコマンドライン</li>
+  <li>ccmsetup コマンドラインのパラメーター</li>
+</ol>
+<p><code>SMSCONFIGSOURCE</code> で参照順を明示的に変更できる（既定は <code>PU</code>＝インストールプロパティ→既存設定）。</p>
+
+<h2 id="c15">第15章　クライアント設定</h2>
+
+<p>クライアント設定は「既定のクライアント設定」（階層内の全クライアントに適用）と「カスタムクライアント設定」（コレクションに割り当てて既定を上書き）の 2 層構造である。以下、主要グループの仕様を整理する。数値は第II編 <code>CST</code> 区分に収録した。</p>
+
+<h3>15.1 クライアントポリシー</h3>
+<ul>
+  <li><strong>クライアントポリシーポーリング間隔：既定 60 分</strong>。値を下げると全クライアントのポーリングが増え、サイト性能に悪影響を与えうる。<strong>第8章のスケール値はこの既定値を前提としている</strong></li>
+  <li>ユーザーポリシーの有効化、インターネットクライアントからのユーザーポリシー要求の可否</li>
+  <li><strong>複数ユーザーセッションでのユーザーポリシー：既定で無効</strong>。ターミナルサーバーや Azure Virtual Desktop のマルチセッション環境では、ユーザーポリシーを有効にしてもクライアントが既定で無効化する。<strong>新規インストール時に検出した場合のみ</strong>無効化され、既存クライアントの更新では従来の動作が維持される</li>
+</ul>
+
+<h3>15.2 クライアントキャッシュ</h3>
+<ul>
+  <li>「クライアントキャッシュサイズの構成」が <strong>No</strong> の場合、既定サイズは <strong>5,120 MB</strong>。<strong>Yes</strong> にすると最大サイズ（MB）と最大サイズ（ディスクの割合）を指定でき、<strong>両者のうち小さい方</strong>が適用される</li>
+  <li><strong>キャッシュコンテンツを削除できるまでの最小保持時間：既定 1,440 分（24 時間）、最大 10,080 分（1 週間）</strong></li>
+  <li>ピアキャッシュソースとして有効化する場合のポート：<strong>初期ネットワークブロードキャスト UDP 8004</strong>、<strong>ピアからのコンテンツダウンロード TCP 8003</strong>。TCP 8003 は PKI 証明書を使う環境でも<strong>自己署名証明書にバインドされる</strong></li>
+  <li>BranchCache の構成と、ディスクに対する最大キャッシュサイズ（割合）。「BranchCache を構成する」を No にすると ConfigMgr は BranchCache 設定に一切関与しない。無効化したい場合は「構成する＝Yes」かつ「BranchCache を有効にする＝No」とする</li>
+</ul>
+
+<h3>15.3 コンピューターエージェント</h3>
+<ul>
+  <li>必須展開のユーザー通知：期限 24 時間超／24 時間未満／1 時間未満それぞれのリマインド間隔</li>
+  <li><strong>PowerShell 実行ポリシー：既定は All Signed</strong>（Bypass／Restricted／All Signed から選択）。未署名スクリプトが失敗するとエラー ID <code>0x87D00327</code>（Script is not signed）が記録される</li>
+  <li><strong>期限のランダム化の無効化：既定では最大 2 時間の起動遅延が有効</strong>。VDI 環境や同時インストールによる負荷分散のための仕組みで、<strong>手動作成した更新展開にのみ適用され、ADR による展開やアプリケーション展開には適用されない</strong></li>
+  <li><strong>期限後の適用猶予期間：0〜120 時間</strong>。展開側で「ユーザー設定に従って適用を遅延する」を有効にした展開に適用される</li>
+  <li>インストール権限：すべてのユーザー／管理者のみ／管理者と主要ユーザーのみ／ユーザーなし</li>
+  <li>再起動時の BitLocker PIN 入力の一時停止（Always／Never）。Always でも<strong>ユーザーが自分で再起動した場合の PIN 入力は抑止されない</strong></li>
+  <li>「追加のソフトウェアがアプリケーションと更新の展開を管理する」：<strong>該当しない環境で有効化すると、クライアントは更新と必須アプリをインストールしなくなる</strong></li>
+  <li>Endpoint analytics のデータ収集の有効化</li>
+</ul>
+
+<h3>15.4 コンピューターの再起動</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:430px">設定</th><th style="width:120px">既定値</th><th>範囲・備考</th></tr></thead>
+<tbody>
+<tr><td>Configuration Manager がデバイスの再起動を強制できる</td><td>有効</td><td>無効にすると、期限後の再起動時間と最終カウントダウンの設定が指定できなくなる。ユーザーが手動で再起動するまで更新やアプリのインストールが完了しない</td></tr>
+<tr><td>期限後にデバイスが再起動されるまでの時間（分）</td><td><strong>90</strong></td><td>最大 <strong>20,160 分（2 週間）</strong>。適用されるメンテナンスウィンドウのうち<strong>最短のものより短く</strong>する必要がある</td></tr>
+<tr><td>最終カウントダウン通知の提示時間（分）</td><td><strong>15</strong></td><td>同上（最短のメンテナンスウィンドウより短いこと）</td></tr>
+<tr><td>期限後のリマインダー通知の頻度（分）</td><td><strong>240</strong></td><td>「期限後の再起動時間」−「最終カウントダウン時間」より小さくしないとリマインダーが機能しない</td></tr>
+<tr><td>トースト通知の代わりにダイアログを表示する</td><td>—</td><td>アプリ・タスクシーケンス・更新のすべての展開に適用</td></tr>
+</tbody>
+</table>
+</div>
+<p>2309 以降、Windows ネイティブの再起動エクスペリエンス（USO）が再起動設定に追加され、期限（日数）と組織名を指定できる。なお Windows 11 は初回サインオン後 1 時間、既定でフォーカスアシストを有効にするため、その間 Software Center の通知は抑止される。</p>
+
+<h3>15.5 インベントリと計測</h3>
+<ul>
+  <li><strong>ハードウェアインベントリ：既定で有効、スケジュールは 7 日ごと</strong>。<strong>最大ランダム遅延は 0〜480 分、既定 240 分（4 時間）</strong>。<strong>カスタム MIF ファイルの最大サイズは 1〜5,120 KB、既定 250 KB</strong>（既定のクライアント設定でのみ構成可能）</li>
+  <li><strong>ソフトウェアインベントリ：既定で有効、スケジュールは 7 日ごと</strong>。レポート詳細の既定は「Full details」。<strong>ソフトウェアインベントリは 20 MB を超えるファイルを収集しない</strong>。収集ファイルはサイトサーバーの <code>Inboxes\sinv.box\FileCol</code> に<strong>直近 5 世代</strong>保存される</li>
+  <li><strong>ソフトウェア測定：既定で有効、データ収集は 7 日ごと</strong></li>
+</ul>
+
+<h3>15.6 ソフトウェア更新（クライアント側）</h3>
+<ul>
+  <li><strong>更新スキャンスケジュール：既定 7 日ごと</strong>。<strong>1 日未満を指定すると自動的に 1 日に切り上げられる</strong>。実際の開始時刻は<strong>最大 2 時間のランダム遅延</strong>が加算される</li>
+  <li><strong>展開の再評価スケジュール：既定 7 日ごと</strong>（同じく 1 日未満は 1 日）</li>
+  <li><strong>ソフトウェア更新スキャンのユーザープロキシ許可：既定 No</strong>。2020 年 9 月の累積更新以降、HTTP ベースの WSUS はユーザープロキシを既定で使用できない</li>
+  <li><strong>WSUS の TLS 証明書ピン留めの適用：既定 Yes</strong>（2103 以降）。クライアントの <code>WindowsServerUpdateServices</code> 証明書ストアに WSUS の証明書を追加する必要がある</li>
+  <li>期限到達時に指定期間内の他の展開も同時にインストールする設定：<strong>既定 No</strong>、期間は 1〜23 時間または 1〜365 日、<strong>既定 7 日</strong></li>
+  <li><strong>差分コンテンツのダウンロード</strong>：有効にすると Windows Update エージェントが必要な差分のみを取得する。<strong>受信ポートは既定 8005</strong>（クライアントのファイアウォールで開放する必要はない）。CMG をコンテンツ格納に使う場合、この設定を有効にするとサードパーティ更新のコンテンツがダウンロードされない</li>
+  <li>「現在の境界グループの DP から差分コンテンツを取得できない場合に即時フォールバックする」（2010 以降、<strong>既定 No</strong>）：差分コンテンツのダウンロードジョブは<strong>タイムアウトが 5 分</strong>であるため、境界グループのフォールバック時間を待つとタイムアウトする可能性がある</li>
+  <li>機能更新のスレッド優先度：<strong>既定は「構成しない」</strong>（Normal／Low も選択可）</li>
+  <li>Dynamic Update の有効化：<strong>既定は「構成しない」</strong>。UUP ベースの機能更新では <code>/DynamicUpdate NoDrivers</code> のみが適用対象となる</li>
+  <li>「サービシングで導入された機能を既定でオフにする」（2303 で統合）：<strong>既定は「構成しない」</strong></li>
+</ul>
+
+<h3>15.7 その他のグループ</h3>
+<ul>
+  <li><strong>状態メッセージ</strong>：状態メッセージ報告サイクルは<strong>既定 15 分</strong></li>
+  <li><strong>ユーザーとデバイスのアフィニティ</strong>：使用量しきい値は<strong>既定 2,880 分（2 日）</strong>、対象期間は<strong>既定 30 日</strong>、<strong>使用状況からの自動構成は既定 No</strong></li>
+  <li><strong>従量制インターネット接続</strong>：<strong>既定は Block</strong>（Allow／Limit／Block）。Limit ではポリシーのダウンロード、状態メッセージ送信、Software Center からのインストール要求、期限到達時の必須展開のコンテンツ取得のみが許可される。<strong>Software Center からのユーザー操作によるインストールは、設定にかかわらず常に許可される</strong></li>
+  <li><strong>コンプライアンス設定</strong>：評価の有効化と評価スケジュール。<strong>スクリプト実行タイムアウトは 60〜600 秒</strong>（2207 以降、既定は 60 秒）</li>
+  <li><strong>リモートツール</strong>：リモートコントロールは<strong>既定で無効</strong>。アクセスレベル（No Access／View Only／Full Control）、リモートアシスタンスのレベル（既定 None）、セッション音（既定「セッションの開始と終了時」）などを構成する</li>
+  <li><strong>ソフトウェア展開</strong>：展開の再評価スケジュールは<strong>既定 7 日ごと</strong>。既定より短くすることは推奨されない</li>
+  <li><strong>Software Center</strong>：組織名、配色（既定は Microsoft blue：R0 G120 B212）、前景色（既定は白）、ロゴ（JPG／PNG／BMP、<strong>400×100 ピクセル、最大 750 KB</strong>、ファイル名に空白不可）、通知用ロゴ（正方形、<strong>最大 2 MB</strong>）。タブは既定 6 種に加えて<strong>カスタムタブを最大 5 つ</strong>追加できる。2103 以降は Microsoft Edge WebView2 ランタイム（<strong>100 MB 超</strong>）でカスタムタブを表示できる</li>
+  <li><strong>電源管理</strong>：ウェイクアッププロキシポート（<strong>既定 UDP 25536</strong>）、Wake On LAN ポート（<strong>既定 UDP 9</strong>、サイトのプロパティの値と一致させる必要があり、<strong>片方を変えても自動反映されない</strong>）</li>
+  <li><strong>Endpoint Protection</strong>：クライアントの管理・インストール、メンテナンスウィンドウ外でのインストール許可（<strong>クライアントインストールにはメンテナンスウィンドウが 30 分以上必要</strong>）、再起動の抑止と延期可能時間</li>
+  <li><strong>配信最適化</strong>：境界グループ ID を配信最適化のグループ ID として使う設定（有効にすると配信最適化のダウンロードモードが Group(2) になる）、Microsoft Connected Cache サーバーの利用</li>
+  <li><strong>クラウドサービス</strong>：CMG の利用許可、クラウド配布ポイントへのアクセス許可、Windows 10 以降のドメイン参加デバイスの Microsoft Entra への自動登録</li>
+</ul>
+
+<h2 id="c16">第16章　コレクションとメンテナンスウィンドウ</h2>
+
+<h3>16.1 組み込みコレクション</h3>
+<p>次の組み込みコレクションは変更できない。</p>
+<ul>
+  <li>All User Groups／All Users／All Users and User Groups</li>
+  <li>All Desktop and Server Clients（メンバーシップはハートビート探索が維持）</li>
+  <li>All Mobile Devices／All Systems／All Unknown Computers</li>
+  <li>Co-management Eligible Devices（2111 で追加）</li>
+</ul>
+<p>All Systems を管理操作に使うことはベストプラクティスではなく、カスタムコレクションの作成が推奨されている。</p>
+
+<h3>16.2 コレクション評価の設計</h3>
+<ul>
+  <li><strong>増分更新を有効にするコレクション数は 200 以下に抑えることが推奨</strong>される。正確な上限は、総コレクション数、階層に追加・変更されるリソースの頻度、クライアント数、メンバーシップ規則の複雑さに依存する</li>
+  <li>増分評価サイクルが設定した更新頻度より長くかかっている場合、ConfigMgr は常時コレクション評価を処理し続けることになり、システム性能に影響する。増分コレクションを減らすか、サイクル間隔を延ばす</li>
+  <li>増分更新はセキュリティスコープ、クライアント設定、メンテナンスウィンドウに使うコレクションなど、<strong>クライアントの挙動やアクセスに影響するものに限定する</strong>運用ポリシーが推奨されている</li>
+  <li>フル評価は対象コレクションだけでなく、それを限定コレクションとするコレクションも評価する。スケジュール未設定のコレクションも、限定コレクションが更新されれば評価される</li>
+  <li><strong>CAS ではコレクション評価を行わない</strong>。CAS からの評価要求は各プライマリサイトへ送られ、全サイトの結果が戻るまで表示されない。大規模ツリーの手動評価を CAS から繰り返さない</li>
+  <li>include／exclude 規則は便利だが性能負荷が高い場合がある。代替として WQL クエリ（<code>SMS_CM_RES_COLL_&lt;CollectionID&gt;</code> のサブクエリ）が公式に提示されている</li>
+  <li>増分評価の間隔はサイトコンポーネント「コレクションメンバーシップの評価」で設定する</li>
+</ul>
+
+<h3>16.3 メンテナンスウィンドウ</h3>
+<p>メンテナンスウィンドウは、デバイスコレクションに対して ConfigMgr が影響のある処理を実行できる時間帯を定義する。対象となるのはアプリケーション／パッケージ展開、ソフトウェア更新展開、コンプライアンス設定の展開と評価、OS およびカスタムタスクシーケンスの展開である。</p>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:300px">項目</th><th>仕様</th></tr></thead>
+<tbody>
+<tr><td>最小／最大の長さ</td><td><strong>最小 5 分、最大 24 時間</strong>。コンソールは 24 時間を超える単一ウィンドウを許可しない（土日を通して許可したい場合は 24 時間のウィンドウを 2 つ作る）</td></tr>
+<tr><td>既定の長さ</td><td><strong>3 時間（01:00〜04:00）</strong></td></tr>
+<tr><td>既定の繰り返し</td><td>週 1 回、作成時の曜日</td></tr>
+<tr><td>UTC</td><td>既定では無効（デバイスのローカルタイムゾーン）。有効にすると全デバイスで同時刻に開始する</td></tr>
+<tr><td>適用対象</td><td>既定は「すべての展開」。「ソフトウェア更新」または「タスクシーケンス」に限定可能</td></tr>
+<tr><td>重複時の扱い</td><td>重複しないウィンドウは独立して扱われ、重複するウィンドウは<strong>結合して 1 つのウィンドウ</strong>として扱われる（6:00-7:00 と 6:30-7:30 は 6:00-7:30 の 90 分になる）</td></tr>
+<tr><td>実行可否の判定</td><td>展開の<strong>最大許容実行時間がウィンドウの長さを超える場合、その展開は実行されない</strong>。クライアントはアラートを生成し、次に十分な時間があるウィンドウで再実行する</td></tr>
+<tr><td>All Systems</td><td><strong>メンテナンスウィンドウを作成できない</strong></td></tr>
+<tr><td>月次のオフセット</td><td>2207 以降、月次スケジュールにオフセットを設定できる（例：第 2 火曜日＋2 日）</td></tr>
+</tbody>
+</table>
+</div>
+<p>複数種類のウィンドウがある場合、クライアントは既定で<strong>「ソフトウェア更新」ウィンドウでのみ更新をインストール</strong>し、「すべての展開」ウィンドウを無視する。クライアント設定「Software Update メンテナンスウィンドウがある場合に All deployments ウィンドウでも更新をインストールする」で挙動を変更できる（この設定はタスクシーケンス用ウィンドウにも適用される）。</p>
+
+<h4>16.3.1 計算上の注意</h4>
+<ul>
+  <li><strong>ソフトウェア更新の既定の最大実行時間は 60 分</strong>で、ConfigMgr はインストール可否の判定時に<strong>再起動を見込んで 5 分を加算</strong>する。すなわちウィンドウの残り時間は「最大実行時間＋5 分」より長い必要がある</li>
+  <li>ユーザーが Software Center からアプリをインストールした場合、クライアントは即座に開始する（利用者の意図が管理者の意図より優先される）。一方、必須アプリ展開の期限がユーザー設定の非業務時間内に到達した場合は管理者の意図が優先される</li>
+  <li><strong>UTC とサマータイム（DST）の既知の問題</strong>：クライアントは「有効日」時点のバイアスを常に使用するため、DST の切り替え後にウィンドウが 1 時間早く／遅く開く</li>
+  <li>月末週のオフセットに関する不具合は<strong>2503 で解消</strong>している</li>
+</ul>
+
+<h2 id="c17">第17章　コンテンツ管理と配布ポイント</h2>
+
+<h3>17.1 コンテンツソースの優先順位</h3>
+<p>クライアントがコンテンツを要求すると、管理ポイントは有効なソースの一覧を返す。クライアントが参照する優先順位は次のとおりである。</p>
+<ol>
+  <li>クライアントと同一コンピューター上の配布ポイント</li>
+  <li>同一サブネット内のピアソース</li>
+  <li>同一サブネット内の配布ポイント</li>
+  <li>同一境界グループ内のピアソース</li>
+  <li>現在の境界グループ内の配布ポイント</li>
+  <li>フォールバック用に構成された近隣境界グループの配布ポイント</li>
+  <li>既定サイト境界グループの配布ポイント</li>
+  <li>Windows Update クラウドサービス</li>
+  <li>インターネット向け配布ポイント</li>
+  <li>Azure 上のコンテンツ対応 CMG</li>
+</ol>
+<p>配信最適化はこの優先順位の対象外である（Windows Update エージェントがコンテンツを取得し、取得できない場合に ConfigMgr クライアントがこの順序で探索する）。BranchCache は「配布ポイントで BranchCache を有効にした場合」にのみ関与し、クライアントはまず BranchCache のメタデータを要求してピアからの取得を試み、失敗した場合に配布ポイント本体、さらに次の候補へ進む。</p>
+
+<h3>17.2 ピアキャッシュ技術の比較</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:230px">機能</th><th style="width:170px">ピアキャッシュ</th><th style="width:190px">配信最適化</th><th>BranchCache</th></tr></thead>
+<tbody>
+<tr><td>サブネットをまたぐ</td><td>可</td><td>可</td><td><strong>不可</strong></td></tr>
+<tr><td>帯域制御</td><td>BITS</td><td>ネイティブ</td><td>BITS</td></tr>
+<tr><td>ピアの発見</td><td>管理ポイント経由（境界グループ）</td><td>配信最適化クラウドサービス</td><td>ブロードキャスト</td></tr>
+<tr><td>ピアソースの指定</td><td>手動（クライアント設定）</td><td>自動</td><td>自動</td></tr>
+<tr><td>対応コンテンツ</td><td><strong>すべての ConfigMgr コンテンツ</strong></td><td>Windows 更新、ドライバー、ストアアプリ</td><td>すべての ConfigMgr コンテンツ</td></tr>
+<tr><td>WAN 利用の制御</td><td>境界グループ</td><td>DO グループ ID</td><td>サブネットのみ</td></tr>
+</tbody>
+</table>
+</div>
+<p>推奨される使い分けは、(1) Intune などモダン管理が中心なら配信最適化、(2) ConfigMgr と共同管理ならピアキャッシュ（オンプレミス DP 向け）と配信最適化（クラウドシナリオ）の併用、(3) BranchCache が既に導入済みなら 3 方式の並行利用、である。</p>
+
+<h3>17.3 バイナリ差分レプリケーション（BDR）と差分レプリケーション</h3>
+<ul>
+  <li><strong>BDR</strong>：Windows のリモート差分圧縮に相当する<strong>ブロックレベル</strong>の差分転送。アプリケーションでは常に有効、レガシーパッケージでは任意（既定無効、パッケージごとに有効化）。<strong>コンテンツセットの増分バージョンは最大 5 つまで</strong>保持され、6 回目の変更で新しいコンテンツセット全体が再配布される</li>
+  <li><strong>差分レプリケーション</strong>：<strong>ファイルレベル</strong>の差分。既定で有効、構成不可。変更されたファイルは BDR で、新規ファイルはそのままコピーされる</li>
+  <li>BDR は階層内の親子サイト間、およびサイト内のサイトサーバーと通常の配布ポイント間でサポートされる。<strong>プル配布ポイントとコンテンツ対応 CMG は BDR をサポートしない</strong>（プル DP はファイル単位の差分のみ）</li>
+</ul>
+
+<h3>17.4 配布ポイントの構成</h3>
+<h4>17.4.1 全般・通信</h4>
+<ul>
+  <li>IIS の自動インストール（新規インストール時のみ選択可能）</li>
+  <li>BranchCache の有効化、<strong>Windows LEDBAT</strong>（未使用帯域のみを使うよう調整）。LEDBAT には Windows Server 1709 以降、または Windows Server 2016＋KB4132216／KB4284833、Windows Server 2019 が必要。2203 以降は<strong>ソフトウェア更新ポイントでも LEDBAT を個別に構成できる</strong></li>
+  <li>事前ステージコンテンツの有効化、Microsoft Connected Cache サーバーとしての有効化</li>
+  <li>HTTP／HTTPS の選択、匿名接続の許可、自己署名証明書または PKI クライアント証明書のインポート。<strong>管理ポイントを HTTPS で構成している場合、配布ポイントに自己署名証明書を使ってはならない</strong>（状態メッセージが送信されないなどの問題が発生する）</li>
+</ul>
+
+<h4>17.4.2 ドライブ設定（新規インストール時のみ）</h4>
+<ul>
+  <li>コンテンツライブラリ用とパッケージ共有用にそれぞれ最大 2 台のディスクを構成できる</li>
+  <li><strong>ドライブ空き容量予約（MB）</strong>：この値に達すると別ドライブへ切り替える</li>
+  <li>コンテンツの場所は既定で<strong>Automatic</strong>。インストール時点で最も空き容量の大きいドライブがプライマリ、次に大きいドライブがセカンダリになる</li>
+  <li>特定ドライブを使わせたくない場合は、インストール前にそのドライブのルートに空の <code>NO_SMS_ON_DRIVE.SMS</code> を配置する</li>
+</ul>
+
+<h4>17.4.3 PXE とマルチキャスト</h4>
+<ul>
+  <li>PXE を有効にすると、必要に応じて WDS が自動インストールされる。「WDS を使用しない PXE レスポンダーを有効にする」を選ぶと WDS サービスが中断され、<strong>IPv6 ネットワークに対応</strong>し、<strong>DHCP サービスと同一サーバーに同居できる</strong></li>
+  <li>不明なコンピューターのサポート、PXE 使用時のパスワード要求、ネットワークインターフェイスの限定（MAC アドレス指定）、<strong>PXE サーバー応答遅延（秒）</strong>（既定は即時応答）</li>
+  <li>ユーザーデバイスアフィニティ：<strong>既定は「ユーザーデバイスアフィニティを許可しない」</strong>。タスクシーケンス変数 <code>SMSTSAssignUsersMode</code> と値を一致させる必要がある</li>
+  <li>マルチキャストは<strong>WDS が必須</strong>。マルチキャストアドレスは既定で DHCP から取得し、239.0.0.0〜239.255.255.255 の範囲を指定できる。最大クライアント数、セッション開始遅延（分）、最小セッションサイズ（クライアント数）を設定する</li>
+  <li><strong>排他制約</strong>：PXE サポート＋マルチキャストを有効にした場合、「WDS を使用しない PXE レスポンダー」は使用できない。逆に「WDS を使用しない PXE レスポンダー」を使う場合はマルチキャストを有効にできない</li>
+</ul>
+
+<h4>17.4.4 コンテンツ検証・スケジュール・レート制限</h4>
+<ul>
+  <li>コンテンツ検証のスケジュールと優先度（<strong>既定は Lowest</strong>）。優先度を上げると CPU／ディスク使用率が上がるが完了は早くなる。<strong>スケジュールはローカル時刻で指定するがコンソールは UTC で表示する</strong></li>
+  <li>スケジュール（リモート DP のみ）：時間帯ごとに「すべての優先度に開放」（既定）／「中・高のみ」／「高のみ」／「閉鎖」を設定する。<strong>基準となるのは送信元サイトのタイムゾーン</strong></li>
+  <li>レート制限（リモート DP のみ）：「無制限」（既定）／「パルスモード」（データブロックサイズと送信間隔を指定）／「時間帯ごとの最大転送率」（帯域ではなく<strong>送信する時間の割合</strong>を制御する）</li>
+</ul>
+
+<h3>17.5 配布ポイントの運用機能</h3>
+<ul>
+  <li><strong>メンテナンスモード</strong>：有効にするとコンテンツが配布されず、管理ポイントはその DP の場所をクライアントに返さない。プロパティは読み取り専用になるが、<strong>コンテンツ検証などのスケジュールタスクは継続する</strong>。サイト更新時は更新対象になる。メンテナンスモード中は「ロールの削除」と「配布ポイントの再割り当て」を行ってはならない。有効化には <code>Site</code> クラスに対する <strong>Modify</strong> 権限が必要</li>
+  <li><strong>配布ポイントの再割り当て</strong>：コンテンツを再配布せずに別のプライマリサイトへ割り当て直せる。<strong>対象サーバーは配布ポイントロールのみをホストしている必要があり</strong>、CMG は再割り当てできない。作業は CAS から行い、完了後は証明書を更新する（更新しないとコンテンツ検証メッセージと PXE サポートが失敗する）。<strong>元サイトの既定境界グループからは外れるため、新サイトの既定境界グループへ手動で追加する</strong></li>
+  <li><strong>オンデマンドコンテンツ配布</strong>：配布ポイントの境界グループタブと、パッケージ／アプリケーションの配布設定タブの<strong>両方</strong>で有効にする必要がある</li>
+  <li><strong>配布ポイントの優先度</strong>：過去の転送所要時間に基づく自己調整値。パッケージの配布優先度とは別で、パッケージ優先度が常に優先される</li>
+</ul>
+
+<h3>17.6 Microsoft Connected Cache</h3>
+<p>配布ポイント上に Microsoft Connected Cache サーバーを導入すると、配信最適化がダウンロードするクラウド管理コンテンツをオンプレミスにキャッシュできる。</p>
+<div class="warn">
+<p><strong>非推奨予告（2026 年 6 月）</strong>：ConfigMgr における Microsoft Connected Cache（MCC）統合は将来のリリースで非推奨となる予定である。非推奨化後は ConfigMgr 内の MCC に対する機能開発・更新は提供されない。<strong>スタンドアロン版の Microsoft Connected Cache への移行を開始する</strong>ことが公式に案内されている。サポート終了時期は TBD。</p>
+</div>
+<p>現行仕様の要点は次のとおり。</p>
+<ul>
+  <li><strong>対象コンテンツはクラウド管理コンテンツのみ</strong>。Intune へ移行した共同管理ワークロード（Windows Update クライアントポリシー、Microsoft 365 Apps、ストアアプリ、Defender の定義更新）と Intune Win32 アプリが対象で、<strong>ConfigMgr 発のコンテンツ（統合された SUP によるソフトウェア更新など）は対象外</strong></li>
+  <li>オンプレミスの配布ポイントが必要で、サポート対象の Windows Server、.NET Framework 4.8 以上、既定 Web サイトのポート 80 有効が前提。<strong>IIS の Application Request Routing（ARR）を事前インストールしてはならない</strong>（MCC が導入・構成する）</li>
+  <li><strong>管理ポイントなど他のロールと同居する配布ポイントでは非サポート</strong>。配布ポイントロール専用のサイトシステムで有効化する</li>
+  <li>ディスク容量は GB または割合で指定し、<strong>既定は 100 GB</strong>。ドライブ選択は既定 Automatic（<code>NO_SMS_ON_DRIVE.SMS</code> を尊重するが、明示指定した場合は無視する）</li>
+  <li>デバイスごとに Windows Enterprise E3／E5（Microsoft 365 F3／E3／E5 に含む）、Windows Education A3／A5、または Windows VDA E3／E5 のいずれかのライセンスが必要</li>
+  <li>クライアントと MCC 有効 DP は<strong>同一境界グループ</strong>に属する必要がある（近隣や既定サイト境界グループの MCC は使用されない）</li>
+  <li>2026 年 6 月 16 日以降、Intune は Win32 アプリのコンテンツ配信を地域ごとに HTTPS へ移行している。対応するには最新の Connected Cache（KB33247081 または 2603）と、<strong>信頼された CA が発行した証明書</strong>（自己署名からの置き換え）が必要。Windows 更新・Microsoft 365 Apps・Edge のキャッシュには PKI 証明書は不要</li>
+</ul>
+
+<h2 id="c18">第18章　アプリケーション管理・スクリプト・CMPivot</h2>
+
+<h3>18.1 アプリケーション展開の設定</h3>
+<ul>
+  <li><strong>目的</strong>：<code>Available</code>（Software Center からユーザーが任意にインストール）または <code>Required</code>（スケジュールに従い自動インストール）。アンインストール動作を選ぶと目的は自動的に <code>Required</code> になり変更できない。<strong>同一アプリに対して Install と Uninstall の展開が併存する場合、Install が優先される</strong></li>
+  <li><strong>展開のアクションは作成後に変更できない</strong></li>
+  <li>「対象オブジェクトがコレクションから外れたらアンインストールする」（2107 以降、デバイス対象かつ Required のみ）</li>
+  <li>「ユーザーの主要デバイスに事前展開する」（Required のみ）、「Wake On LAN パケットを送信する」、「期限後に従量制接続でのダウンロードを許可する」（Required のみ）</li>
+  <li>「置換されたバージョンを自動的にアップグレードする」：<strong>管理者承認の有無にかかわらず動作する</strong>（承認は新規要求にのみ適用され、置換によるアップグレードには不要）</li>
+  <li>承認設定：「デバイスごとにユーザーの要求を承認する」（オプション機能を有効にした場合）または「ユーザーが要求した場合に管理者承認を必須にする」。<strong>いずれも Required 展開やデバイスコレクションへの展開では選択できない</strong></li>
+  <li>猶予期間：クライアント設定の「期限後の適用猶予期間（時間）」は <strong>1〜120 時間</strong>で指定し、展開側で「ユーザー設定に従って適用を遅延する」を有効にした展開に適用される</li>
+</ul>
+<p>複雑な展開では<strong>シミュレート展開</strong>（検出方法・要件・依存関係の適用性のみを評価）を先に実施できる。シミュレートできるのは必須アプリケーションのみで、パッケージやソフトウェア更新は対象外である。複数アプリをまとめて 1 つの展開として送る<strong>アプリケーショングループ</strong>、段階的に展開する<strong>フェーズ展開</strong>も利用できる。</p>
+
+<h3>18.2 Run Scripts（スクリプトの実行）</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:280px">項目</th><th>仕様</th></tr></thead>
+<tbody>
+<tr><td>対応言語</td><td><strong>PowerShell のみ</strong></td></tr>
+<tr><td>クライアント要件</td><td>PowerShell <strong>3.0 以降</strong>（スクリプトが上位バージョンの機能を使う場合はその版）。クライアントは 1706 以降</td></tr>
+<tr><td>パラメーター</td><td><strong>最大 10 個</strong>。型は整数・文字列・リスト。<strong>パラメーター値に単一引用符を含められない</strong></td></tr>
+<tr><td>承認モデル</td><td>スクリプト作成者と承認者を分離。既定では<strong>自分が作成したスクリプトを自分で承認できない</strong>（階層設定の「Script authors require additional script approver」で解除可能だが、本番環境では非推奨）</td></tr>
+<tr><td>必要な権限</td><td>作成・インポート：SMS Scripts の <strong>Create</strong>／承認・拒否：SMS Scripts の <strong>Approve</strong>／実行：Collection の <strong>Run Script</strong></td></tr>
+<tr><td>実行コンテキスト</td><td>対象クライアントの <strong>system（computer）アカウント</strong>。ネットワークアクセスは限定的</td></tr>
+<tr><td>タイムアウト</td><td>高優先度システムで起動され、<strong>1 時間でタイムアウト</strong>する。対象デバイスが電源オフ等で実行されなかった場合は再実行が必要</td></tr>
+<tr><td>出力</td><td>JSON 形式で返される。<strong>出力は 4 KB で切り捨てられる</strong></td></tr>
+<tr><td>スケジュール実行</td><td>2309 以降、UTC で実行時刻を指定可能。<strong>5 分ごとに処理されるスケジュール済みスクリプトは最大 25 件</strong></td></tr>
+<tr><td>フォルダー</td><td>2403 以降、フォルダーでスクリプトを整理できる</td></tr>
+</tbody>
+</table>
+</div>
+<p>スクリプト内でデバイスの再起動や ConfigMgr エージェントの再起動を行うと、連続再起動状態に陥る可能性があるため避ける。マルウェア対策ソフトが <code>%windir%\CCM\ScriptStore</code> に反応することがあり、除外設定が推奨されている。</p>
+
+<h3>18.3 CMPivot</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:280px">項目</th><th>仕様</th></tr></thead>
+<tbody>
+<tr><td>前提</td><td>クライアントは最新版、<strong>PowerShell 4 以上</strong>。Administrators／Connection／IPConfig／SMBConfig エンティティは <strong>PowerShell 5.0</strong> が必要</td></tr>
+<tr><td>権限</td><td>Collection の <strong>Run CMPivot</strong>、Inventory Reports の <strong>Read</strong>。2107 以降は SMS Scripts の Read と既定スコープが不要（管理サービスが 503 でフォールバックする場合は SMS Provider 側に Read が必要）</td></tr>
+<tr><td>対象範囲</td><td><strong>現在のサイトに接続しているクライアントのみ</strong>。他サイトのデバイスを含む場合は CAS から実行する</td></tr>
+<tr><td>結果の上限</td><td>結果ペインは<strong>20,000 行を超えて表示しない</strong></td></tr>
+<tr><td>クエリのタイムアウト</td><td><strong>1 時間</strong>。ウィンドウを開いたままにすると、後からオンラインになったクライアントも結果を返す</td></tr>
+<tr><td>データ量</td><td>InstallSoftware／Process など最大級のエンティティでも<strong>1 クライアントあたりの状態メッセージは 1 KB 未満</strong>（50,000 台でも 50 MB 未満）。1810 以降のハードウェアインベントリ系エンティティ（InstalledExecutable など）は<strong>1 台あたり数 MB</strong>になりうる</td></tr>
+<tr><td>同時実行</td><td>1 台のコンソール端末で<strong>同時に 1 インスタンスのみ</strong></td></tr>
+<tr><td>スタンドアロン版</td><td><code>&lt;サイトインストールパス&gt;\tools\CMPivot\CMPivot.msi</code>。<strong>英語のみ</strong>。Run Scripts、リソースエクスプローラー、Web 検索などの右クリック操作とコミュニティハブは利用できない</td></tr>
+</tbody>
+</table>
+</div>
+<p>CMPivot は Kusto Query Language（KQL）のサブセットを使用し、クライアント通知（fast channel）でクエリを送信、状態メッセージで結果を受け取る。</p>
+
+<h2 id="c19">第19章　ソフトウェア更新管理</h2>
+
+<h3>19.1 ソフトウェア更新ポイント（SUP）の設計</h3>
+<ul>
+  <li>プライマリサイトには複数の SUP を配置でき、障害時にクライアントは別の SUP へ切り替わる。<strong>管理ポイントのような純粋なランダム化ではなく</strong>、クライアントは最後に正常にスキャンできた SUP との親和性を保持する</li>
+  <li>プライマリサイトで最初にインストールした SUP が、そのサイトの他の SUP の同期ソースになる。同期ソースの SUP が障害を起こした場合は<strong>手動でロールを削除し、新しい SUP を同期ソースに選ぶ</strong></li>
+  <li>同一フォレスト内で複数の SUP を配置する場合は<strong>同じ WSUS データベースを共有</strong>することで、切り替え時の性能が改善する</li>
+  <li>クライアントは境界グループを使って SUP を探す。SUP ごとに異なる境界グループへ登録することで、到達可能なサーバーを制御できる</li>
+  <li>セカンダリサイトには SUP を 1 つだけ設置できる（任意）</li>
+  <li><strong>プライマリサイトの SUP にレプリカ構成の WSUS サーバーは使用できない</strong>（構成と同期が失敗する）。サイト内の 2 台目以降の SUP は既定 SUP のレプリカとして構成される</li>
+  <li>WSUS は<strong>カスタム Web サイト</strong>で構成することが推奨される。WSUS コンテンツディレクトリは<strong>ConfigMgr のパッケージソースと重複させてはならない</strong>（WSUS コンテンツディレクトリから誤ってファイルが削除される）</li>
+  <li>「WSUS Configuration Manager」コンポーネントが WSUS へ接続できるよう、<code>SYSTEM</code> を WSUS Administrators グループに追加するか、<code>NT AUTHORITY\SYSTEM</code> を SUSDB のユーザーとして <code>webService</code> ロールに追加する</li>
+</ul>
+
+<h4>19.1.1 SUP 切り替えの動作</h4>
+<ol>
+  <li>スキャンが失敗すると、クライアントは<strong>30 分待って同じ SUP で再試行</strong>する</li>
+  <li><strong>30 分間隔で最低 4 回</strong>再試行し、4 回目の失敗後さらに<strong>2 分待ってから</strong>一覧上の次の SUP へ移動する</li>
+  <li>新しい SUP で同じ処理を繰り返し、成功したらその SUP に接続し続ける</li>
+</ol>
+<p>イントラネットから切断された状態でのスキャン失敗では切り替えは発生しない。スキャン開始後にデバイスの電源が切れた場合は失敗回数にカウントされない。コンソールからは「クライアント通知 → 次のソフトウェア更新ポイントに切り替える」で手動切り替えができる。</p>
+
+<h3>19.2 同期の設定</h3>
+<ul>
+  <li><strong>同期スケジュールは階層最上位サイトの SUP でのみ構成する</strong>。子プライマリサイトはメタデータをレプリケーションで受け取る</li>
+  <li>同期ソースは既定で Microsoft Update。インターネットに接続できない場合は、既存の WSUS サーバー（ConfigMgr 階層外、DMZ など）を同期ソースにするか、<code>WSUSUtil</code> のエクスポート／インポートを使う</li>
+  <li>WSUS レポートイベントは<strong>既定で作成しない</strong>設定になっている</li>
+  <li><strong>分類</strong>：Critical Updates／Definition Updates／Feature Packs／Security Updates／Service Packs／Tools／Update Rollups／Updates／Upgrades の 9 種。<strong>初回同期前にすべての分類をクリアし、初回同期後に必要な分類を選んで再同期する</strong>ことがベストプラクティス</li>
+  <li><strong>製品</strong>：同じく初回同期前にクリアし、同期後に選択する。ConfigMgr のリリース後に登場した製品は、同期を完了するまで選択肢に現れない</li>
+  <li><strong>置換規則</strong>：機能更新と機能更新以外で別々に設定できる。<strong>既定は 3 か月待ってから期限切れにする</strong>。「即時に期限切れ」にすることは推奨されていない</li>
+  <li><strong>言語</strong>：「ソフトウェア更新ファイル」の言語と「概要の詳細（メタデータ）」の言語を分けて設定する。概要詳細の言語を後から変更しても、<strong>既に同期済みの更新のメタデータは（ソース側に変更がない限り）再取得されない</strong></li>
+</ul>
+
+<h3>19.3 最大実行時間</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:400px">対象</th><th>既定値・備考</th></tr></thead>
+<tbody>
+<tr><td>Windows の機能更新（Upgrades／Update Rollups／Service Packs）</td><td>専用の設定値を持つ</td></tr>
+<tr><td>Office 365 更新と Windows の非機能更新（Windows 11／10 全般、Server 2012 R2／2016／2019、Office 365）</td><td>専用の設定値を持つ</td></tr>
+<tr><td>上記以外（サードパーティ更新など）</td><td>2203 以降は<strong>カスタマイズ可能で既定 60 分</strong>、2103〜2111 は 60 分固定、2010 は 10 分</td></tr>
+</tbody>
+</table>
+</div>
+<p>最大実行時間の変更は<strong>変更後に同期された新しい更新にのみ適用</strong>され、既存の更新の実行時間は変わらない。個別に変更する場合は更新のプロパティから設定する。</p>
+
+<h3>19.4 自動展開規則（ADR）</h3>
+<ul>
+  <li>組み込みテンプレートは <strong>Patch Tuesday</strong>、<strong>Office 365 Client Updates</strong>、<strong>SCEP and Windows Defender Antivirus Updates</strong> の 3 種</li>
+  <li><strong>1 つの ADR が扱える更新は 1,000 件まで</strong></li>
+  <li>2107 以降、ADR の展開種別に <code>Available</code> を選択できる（それ以前はすべて Required）。2203 以降は Available 展開でも「この展開のコンテンツを事前ダウンロードする」を選択できる</li>
+  <li><strong>ADR の評価は 1 日最大 3 回まで実行できる</strong>。同期スケジュールを超える頻度に設定してはならない</li>
+  <li>評価スケジュールは基準日からのオフセットを設定できる。<strong>月末週にオフセットが翌月へまたぐ場合は当月末日にスケジュールされる</strong></li>
+  <li>2203 以降、「ソフトウェアの利用可能時刻」と「インストール期限」は<strong>ADR 評価がスケジュールされ開始された時刻</strong>を基準に計算される（従来は評価完了時刻基準）</li>
+  <li>実際のインストール期限は表示上の期限に<strong>最大 2 時間のランダム値</strong>が加算される。クライアント設定の「期限のランダム化を無効にする」ではこの動作を上書きできない</li>
+  <li>展開パッケージ名は <strong>50 文字</strong>、説明は <strong>127 文字</strong>、ADR の説明は <strong>256 文字</strong>まで</li>
+  <li><strong>「展開パッケージなし」を選択して適用すると、後から展開パッケージを追加できない</strong>（他の選択肢がグレーアウトする）。回避用の PowerShell スクリプトがコミュニティハブで提供されている</li>
+  <li>定義更新を展開する場合、詳細レベルは <strong>Error only</strong> にする（大量の状態メッセージによるサイトサーバー性能への影響を避けるため）。ただし Error only では再起動保留の追跡に必要な適用状態メッセージが送信されない</li>
+</ul>
+
+<h3>19.5 オーケストレーショングループ</h3>
+<p>ソフトウェア更新の適用順序を、割合・台数・明示的な順序で制御し、前後に PowerShell スクリプトを実行できる機能である（旧「サーバーグループ」の後継）。</p>
+<ul>
+  <li><strong>メンバーは最大 1,000 台</strong></li>
+  <li>メンバーは<strong>同一サイトに割り当てられている</strong>必要があり、<strong>1 台のデバイスは複数のオーケストレーショングループに所属できない</strong></li>
+  <li>すべてのオーケストレーショングループと更新を参照するには <strong>Full Administrator</strong> が必要（RBA は未対応）。スクリプトの承認には Full Administrator または Operations Administrator が必要（2111 以降）</li>
+  <li><strong>パラメーター付きのスクリプトはサポートされない</strong></li>
+  <li>ユーザーが Software Center から開始した更新はオーケストレーションを<strong>迂回する</strong></li>
+  <li>2103 以降、<strong>Definition 分類の更新はオーケストレーションを常に迂回する</strong></li>
+  <li>オプション機能として有効化が必要で、有効にすると「サーバーグループ」機能は無効化される</li>
+</ul>
+
+<h3>19.6 サードパーティ更新と WSUS 以外の経路</h3>
+<ul>
+  <li><strong>System Center Updates Publisher（SCUP）と ConfigMgr との統合は 2024 年 1 月 31 日でサポート終了</strong>している</li>
+  <li>コンソールの「サードパーティ ソフトウェア更新カタログ」ノードからカタログを購読し、SUP へ発行して展開する方式が現行の手段である。クライアント設定「サードパーティのソフトウェア更新を有効にする」を Yes にすると、署名証明書がクライアントの信頼された発行元ストアへ導入される</li>
+  <li>Windows Update クライアントポリシー（旧 Windows Update for Business）と併用する場合、ConfigMgr は WSUS 経由で更新を取得するコンピューターと、クラウドから直接取得するコンピューターを区別できる</li>
+</ul>
+
+<h3>19.7 UUP と更新配信の注意</h3>
+<ul>
+  <li>2023 年 3 月 28 日以降、オンプレミスの Windows 11 22H2 以降のデバイスは<strong>Unified Update Platform（UUP）</strong>経由で品質更新を受け取る。UUP のオンプレミス管理は WSUS および ConfigMgr と相互運用するが、<strong>Windows のバージョンとプロセッサアーキテクチャの組み合わせごとに追加で 10 GB の領域</strong>が必要になる</li>
+  <li>2002 以降、複数更新のインストールにサービススタック更新（SSU）が含まれる場合、SSU を先にインストールし、その後にソフトウェア更新評価サイクルを実行して残りを適用する。ただし<strong>ユーザーが Software Center から開始したインストールでは SSU が先にならない場合がある</strong></li>
+  <li>インターネット上のクライアントは<strong>常に Microsoft Update からコンテンツを取得する</strong>。コンテンツ対応 CMG へ更新の展開パッケージを配布しないことが公式に案内されている</li>
+</ul>
+
+<h2 id="c20">第20章　OS 展開（OSD）</h2>
+
+<h3>20.1 外部依存</h3>
+<ul>
+  <li><strong>Windows ADK</strong>：階層最上位サイト、各プライマリサイト、<strong>すべての SMS プロバイダー</strong>で必須。<strong>サイトのインストール前に手動でインストール</strong>する。必要な機能は「ユーザー状態移行ツール（USMT）」「Windows 展開ツール」「Windows PE」。<strong>USMT は SMS プロバイダーには不要</strong></li>
+  <li><strong>USMT</strong>：階層最上位サイトのセットアップが USMT パッケージを自動作成する</li>
+  <li><strong>WSUS</strong>：OS 展開中にソフトウェア更新をインストールする場合、SUP のために必要</li>
+  <li><strong>IIS</strong>：配布ポイント、状態移行ポイント、管理ポイントで必要</li>
+  <li><strong>WDS</strong>：PXE 展開に使用できる（WDS を使わない PXE レスポンダーも選択可）</li>
+  <li><strong>DHCP</strong>：PXE 展開には稼働中の DHCP サーバーとアクティブなスコープが必須</li>
+</ul>
+
+<h3>20.2 WDS と DHCP の同居</h3>
+<p>配布ポイントを DHCP サーバーと同居させる場合、次の点を考慮する。</p>
+<ul>
+  <li>WDS には DNS サーバーが必要</li>
+  <li>開放すべき UDP ポートは <strong>67（DHCP）／69（TFTP）／4011（PXE）</strong>。サーバーで DHCP 承認が必要な場合は DHCP クライアントポート 68 も開放する</li>
+  <li><strong>DHCP と WDS はどちらもポート 67 を必要とする</strong>。同居させる場合は、DHCP か PXE 対応配布ポイントを別サーバーへ移すか、WDS を別ポートで待ち受けるよう構成する（<code>HKLM\SYSTEM\CurrentControlSet\Services\WDSServer\Providers\WDSPXE</code> の <code>UseDHCPPorts</code> を 0 にし、<code>WDSUTIL /Set-Server /UseDHCPPorts:No /DHCPOption60:Yes</code> を実行）</li>
+  <li><strong>WDS を使わない PXE レスポンダーを有効にした場合は、DHCP サービスと同一サーバーに配置できる</strong></li>
+  <li>WDS サーバーは Active Directory ドメインのメンバーまたはドメインコントローラーである必要がある</li>
+</ul>
+
+<h3>20.3 サポートされるディスク構成</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:330px">参照コンピューター</th><th>展開先コンピューター</th></tr></thead>
+<tbody>
+<tr><td>ベーシックディスク</td><td>ベーシックディスク</td></tr>
+<tr><td>ダイナミックディスク上のシンプルボリューム</td><td>ダイナミックディスク上のシンプルボリューム</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>スパンボリューム、ストライプボリューム（RAID 0）、ミラーボリューム（RAID 1）、パリティボリューム（RAID 5）はサポートされない</strong>。また、参照ディスクがベーシックディスクの場合、ダイナミックディスクの展開先へイメージを適用することはできない。OS イメージの取得元はシンプルボリュームで構成されたコンピューターに限られる。</p>
+
+<h3>20.4 タスクシーケンスの展開設定</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:280px">設定</th><th>内容</th></tr></thead>
+<tbody>
+<tr><td>目的</td><td><code>Available</code>（Software Center から実行）または <code>Required</code>（スケジュールで自動実行）</td></tr>
+<tr><td>利用可能にする対象</td><td>「ConfigMgr クライアントのみ」「ConfigMgr クライアント、メディア、PXE」「メディアと PXE のみ」「メディアと PXE のみ（非表示）」。<strong>自動化された無人展開には「メディアと PXE のみ（非表示）」を使い、<code>SMSTSPreferredAdvertID</code> 変数をメディアに設定する</strong></td></tr>
+<tr><td>再実行の動作</td><td>「再実行しない」「常に再実行」（<strong>既定</strong>。ただし必須展開を割り当てるまで効果はない）「前回失敗した場合に再実行」「前回成功した場合に再実行」</td></tr>
+<tr><td>展開オプション</td><td>「必要に応じてローカルにダウンロード」「開始前にすべてローカルにダウンロード」「必要に応じて配布ポイントから直接アクセス」。<strong>直接アクセスはパッケージのハッシュ検証を行わない</strong>ためセキュリティ上は非推奨。メディア／PXE 向け展開では「すべてダウンロード」は選択できない</td></tr>
+<tr><td>境界グループ</td><td>近隣境界グループ・既定サイト境界グループの配布ポイント利用可否を個別に指定する</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>WinPE から PXE またはブートメディアで起動したクライアントは、展開スケジュール（開始・期限・有効期限）を評価しない</strong>。スケジュールはフル Windows から起動するクライアント向けに限り構成し、WinPE 側はメンテナンスウィンドウなど別の手段で制御する。</p>
+
+<h3>20.5 高リスク展開</h3>
+<p>OS を展開する必須のタスクシーケンスなど、自動インストールされ意図しない結果を招く可能性がある展開は「高リスク展開」として扱われる。</p>
+<ul>
+  <li>コレクション選択画面には、サイトの展開検証設定を満たすカスタムコレクションのみが表示される。<strong>All Systems などの組み込みコレクションは選択できない</strong>（例外として組み込みの Unknown Computers は選択可能）</li>
+  <li>既定サイズを超えるコレクション、サーバーを含むコレクション、サイトシステムサーバーを含むコレクションは警告またはブロックの対象になる</li>
+  <li>検証は<strong>展開作成時点のメンバーシップ</strong>に基づき、展開後にメンバーシップが変わっても再評価されない</li>
+</ul>
+
+<h3>20.6 2509／2603 における OSD の変更</h3>
+<ul>
+  <li><strong>2509</strong>：ブートイメージのプロパティ（データソースタブ）に「Windows UEFI CA 2023 で署名された Windows ブートローダーを使用する」チェックボックスが追加され、KB5025885 の緩和策を自動適用できる。<strong>この機能は WDS を使わない PXE 対応配布ポイントでのみ動作する</strong></li>
+  <li><strong>2509</strong>：WinPE が境界認識（boundary-aware）になり、境界グループに管理ポイントが必要になった（第12章 12.5）</li>
+  <li><strong>2509</strong>：Windows 11 25H2 の OS 展開とインプレースアップグレードをサポート</li>
+  <li><strong>2603</strong>：<code>Import-CMDriver</code> が INF からのドライバーインポート時に ARM64 を正しく含めるよう修正された</li>
+  <li><strong>2603</strong>：ネットワークアクセスアカウント（NAA）情報へのアクセスが<strong>サポートされる OSD メディアのタスクシーケンスシナリオに限定</strong>され、レガシーのアクセス経路が削除された</li>
+  <li><strong>Windows 11 のオフラインサービシングはサポートされない</strong>（UUP による配信方式の変更のため）。最新のパッチ適用済み Windows 11 ISO を Microsoft 365 管理センターから取得し、<code>install.wim</code> を OS イメージとして、ISO の内容全体を OS アップグレードパッケージとしてインポートする運用が推奨される</li>
+</ul>
+
+<h3>20.7 ネットワークアクセスアカウントが必要となる場面</h3>
+<p>E-HTTP や PKI を構成しても、次の操作では依然としてネットワークアクセスアカウントが必要である。</p>
+<ul>
+  <li>マルチキャスト</li>
+  <li>タスクシーケンス展開オプション「必要に応じて配布ポイントから直接アクセス」</li>
+  <li>「Apply OS Image」ステップの「配布ポイントから直接アクセス」オプション</li>
+  <li>HTTP／HTTPS でのパッケージダウンロードが失敗し、パッケージ共有（SMB）へフォールバックする場合（パッケージのデータアクセスタブで「配布ポイントのパッケージ共有にコンテンツをコピーする」を有効にしている場合のみ発生）</li>
+  <li>「Request State Store」ステップで、デバイスのコンピューターアカウントで状態移行ポイントと通信できない場合</li>
+  <li>タスクシーケンスのプロパティ「別のプログラムを先に実行する」</li>
+</ul>
+
+<h2 id="c21">第21章　コンプライアンス設定・BitLocker・マルウェア対策</h2>
+
+<h3>21.1 コンプライアンス設定</h3>
+<p>前提条件は次の 3 点である。</p>
+<ul>
+  <li>Windows クライアントでコンプライアンス評価を有効化・構成すること（クライアント設定「コンプライアンス設定」グループ）</li>
+  <li>レポートを実行する場合はレポートの構成</li>
+  <li>必要なセキュリティ権限（<strong>Compliance Settings Manager</strong> ロールに、コンプライアンス設定・ユーザーデータとプロファイル構成項目・リモート接続プロファイルの管理権限が含まれる）</li>
+</ul>
+<p>Windows PC 以外のデバイス種別は、コンプライアンス設定の評価に特別な構成を必要としない。構成基準に含めるソフトウェア更新は<strong>1,000 件まで</strong>に制限する（第8章）。スクリプトを使う構成項目の実行タイムアウトは <strong>60〜600 秒</strong>（2207 以降）で指定できる。</p>
+
+<h3>21.2 BitLocker 管理</h3>
+<p>ConfigMgr の BitLocker 管理は、MBAM（Microsoft BitLocker Administration and Monitoring）の代替となるフルライフサイクル管理を提供する。<strong>既定では無効のオプション機能</strong>であり、明示的に有効化する必要がある。</p>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:250px">項目</th><th>仕様</th></tr></thead>
+<tbody>
+<tr><td>対象クライアント</td><td>Windows 8.1／10／11。<strong>仮想マシンとサーバーエディションはサポートされない</strong>（VM の固定ドライブでは暗号化が開始されず、未暗号化でも準拠と表示されることがある）</td></tr>
+<tr><td>デバイス要件</td><td>BIOS で有効化され Windows からリセット可能な TPM チップ。<strong>TPM 2.0 以降を推奨</strong>（1.2 では全機能が正しく動作しない可能性がある）</td></tr>
+<tr><td>必要な権限</td><td>ポリシー作成には <strong>Full Administrator</strong></td></tr>
+<tr><td>レポート</td><td>レポートサービスポイントが必要。<strong>Recovery Audit Report を管理・監視 Web サイトから使うにはプライマリサイトのレポートサービスポイントのみを使用する</strong></td></tr>
+<tr><td>回復サービス</td><td>2010 以前は回復キーの暗号化のため管理ポイントで HTTPS が必要だった。<strong>サイトとクライアントの双方が 2103 以降なら、セキュアなクライアント通知チャネル経由でキーをエスクローする</strong>ため、E-HTTP でも機能する。2103 以降はデータベースレプリカを使う管理ポイントもサポートされる</td></tr>
+<tr><td>ポータル</td><td>セルフサービスポータルと管理・監視 Web サイトには IIS を実行する Windows Server が必要。セルフサービスポータルのホストには <strong>ASP.NET MVC 4.0</strong> と .NET Framework 3.5 を事前インストールする。インストールスクリプトの実行者はサイトデータベースサーバーの <strong>sysadmin</strong> 権限が必要（完了後は削除可能）</td></tr>
+<tr><td>参加形態</td><td>2103 以降、<strong>すべてのクライアント参加形態をサポート</strong>する。ただしクライアント側の BitLocker ユーザーインターフェイスコンポーネントは、Active Directory 参加および Microsoft Entra ハイブリッド参加デバイスのみでサポートされる</td></tr>
+<tr><td>CMG 経由</td><td>2010 以降、CMG 経由での BitLocker ポリシー管理と回復キーのエスクローが可能。<strong>2010 より前に作成したポリシーは、プロパティを開いて「クライアント管理」タブで OK／適用し、ポリシーを改訂する必要がある</strong></td></tr>
+<tr><td>ARM</td><td>2409 以降、BitLocker のタスクシーケンスステップが ARM デバイスに対応。TPM プロテクターによる OS ドライブ暗号化と、自動ロック解除を伴う固定ドライブ暗号化が ARM と互換になった</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>タスクシーケンスの「Enable BitLocker」ステップは既定で使用済み領域のみを暗号化する</strong>のに対し、BitLocker 管理はフルディスク暗号化を使用する。整合させるにはステップ側で「完全ディスク暗号化を使用する」を有効にする。2203 以降は同ステップから OS ボリュームの回復情報を ConfigMgr へエスクローできる。なお <code>Invoke-MbamClientDeployment.ps1</code> はスタンドアロン MBAM 専用であり、ConfigMgr の BitLocker 管理では使用してはならない。</p>
+<p>2107 以降、テナントアタッチしたデバイスの BitLocker 回復キーを Intune 管理センターから取得できる。</p>
+
+<h3>21.3 Endpoint Protection</h3>
+<p>Endpoint Protection ポイントは階層に 1 つ配置し、クライアント設定でマルウェア対策クライアントの管理・インストールを制御する。要点は次のとおり。</p>
+<ul>
+  <li>Windows 10 以降のデバイスには Endpoint Protection エージェントのインストールは不要だが、<strong>「クライアントコンピューターで Endpoint Protection クライアントを管理する」は有効にする必要がある</strong></li>
+  <li>「インストールする」を No にしても<strong>既存のクライアントはアンインストールされない</strong>。アンインストールするには「管理する」を No にしたうえで、アンインストール用のパッケージとプログラムを展開する</li>
+  <li>メンテナンスウィンドウ外でのインストールと再起動を許可する設定がある。<strong>クライアントのインストールにはメンテナンスウィンドウが 30 分以上必要</strong></li>
+  <li>「再起動を抑止する」を No にしている場合、再起動が必要なときは<strong>メンテナンスウィンドウの構成にかかわらず再起動する</strong></li>
+  <li>Windows Embedded の書き込みフィルター環境では、既定でインストールが一時オーバーレイに書かれ、コミットされるまで完全にはインストールされない</li>
+  <li>共同管理環境で Endpoint Protection ワークロードを Intune に切り替えると、暗号化管理も Intune 側（Windows Encryption）で行うことになる</li>
+</ul>
+
+<h2 id="c22">第22章　クラウド接続（CMG・共同管理・テナントアタッチ）</h2>
+
+<h3>22.1 Cloud Management Gateway（CMG）</h3>
+<h4>22.1.1 構成要素</h4>
+<ul>
+  <li><strong>CMG クラウドサービス</strong>（Azure）：クライアント要求を認証し、オンプレミスの CMG 接続ポイントへ転送する</li>
+  <li><strong>CMG 接続ポイント</strong>：オンプレミスから Azure への高性能な接続を確立し、接続情報とセキュリティ設定を CMG へ発行する。URL マッピングに従って管理ポイント・SUP へ要求を転送する</li>
+  <li><strong>サービス接続ポイント</strong>：クラウドサービスマネージャーコンポーネントが CMG の配置処理を担う。<strong>オンラインモードである必要がある</strong></li>
+  <li><strong>Azure ストレージアカウント</strong>：CMG が自動作成する。既定でコンテンツ対応となる。<strong>仮想ネットワーク制限などのカスタマイズはサポートされない</strong></li>
+</ul>
+
+<h4>22.1.2 要件</h4>
+<ul>
+  <li>Azure サブスクリプション（グローバル Azure または Azure 米国政府クラウド）</li>
+  <li>Azure Resource Manager による配置。<strong>2203 以降、クラシック クラウドサービスとしての配置は削除され</strong>、すべて仮想マシンスケールセットを使用する</li>
+  <li>Microsoft Entra ID へのサイトのオンボード。<strong>サイト連携時は Global Administrator</strong>、<strong>CMG 作成時は Azure サブスクリプションの Owner かつ Microsoft Entra Global Administrator</strong> が必要（Global Administrator は高特権ロールであり、他のロールで代替できない場合にのみ使用するよう公式に注意喚起されている）</li>
+  <li>ConfigMgr 側は <strong>Full Administrator または Infrastructure Administrator</strong></li>
+  <li>CMG 接続ポイントをホストするオンプレミス Windows サーバーが 1 台以上必要（他のロールと同居可）</li>
+  <li>管理ポイントは CMG からのトラフィックを許可し、HTTPS を要求するか E-HTTP を構成する</li>
+  <li>CMG 用の<strong>サーバー認証証明書</strong>が必要</li>
+  <li><strong>CMG 名は 3〜24 文字の英数字</strong>。先頭は英字、末尾は英字または数字、連続するハイフンは不可</li>
+  <li><strong>クライアントは IPv4 を使用する必要がある</strong></li>
+  <li>クライアント設定「クラウドサービス」グループで「クラウド管理ゲートウェイの使用を許可する」と「クラウド配布ポイントへのアクセスを許可する」を有効にする</li>
+</ul>
+
+<h4>22.1.3 スケールと制限</h4>
+<ul>
+  <li>1 つの CMG は最大 <strong>16 VM インスタンス</strong>。同時接続クライアント数は VM サイズで決まる（Lab(B2s) 10／Standard(A2_v2) 6,000／Large(A4_v2) 10,000）。<strong>Lab(B2s) は検証用であり本番利用は想定されていない</strong></li>
+  <li>階層では <strong>CAS に CMG を作成する</strong>ことが推奨される</li>
+  <li>CMG 接続ポイント 1 台につき CMG の VM 4 台まで。16 VM の CMG には 4 台の接続ポイントを割り当てる</li>
+  <li>既知の制限：Software Center の操作に<strong>最大 3 秒の遅延</strong>が生じうる、<strong>CMG 経由でのアプリケーション要求の承認・拒否はできない</strong></li>
+  <li><strong>クラウドベース配布ポイント（CDP）は非推奨</strong>で、2107 以降は新規作成できない。インターネット上のデバイスへコンテンツを提供するにはコンテンツ対応 CMG を使用する</li>
+</ul>
+
+<h4>22.1.4 2603 のセキュリティ強化</h4>
+<p>2603 では CMG の弱い DHE 暗号スイートが無効化され、<strong>TLS 1.3（AES_256_GCM／AES_128_GCM）と TLS 1.2 の ECDHE 暗号のみ</strong>が有効になった。また CVE-2013-3900（WinVerifyTrust 署名検証の脆弱性）緩和のため、<code>EnableCertPaddingCheck</code> レジストリキーが CMG の VM スケールセットインスタンスで既定設定されるようになった。</p>
+
+<h3>22.2 共同管理</h3>
+<h4>22.2.1 到達経路</h4>
+<ul>
+  <li><strong>既存の ConfigMgr クライアント</strong>：ハイブリッド Microsoft Entra 参加を構成し、Intune へ登録する</li>
+  <li><strong>新規のインターネットベースデバイス</strong>：Microsoft Entra 参加して Intune へ自動登録し、ConfigMgr クライアントをインストールする</li>
+</ul>
+
+<h4>22.2.2 前提条件</h4>
+<ul>
+  <li>ライセンス：Microsoft Entra ID P1／P2（EMS サブスクリプションに含まれる）。管理者が Intune 管理センターにアクセスするため最低 1 つの Intune ライセンス</li>
+  <li>ConfigMgr：サポート対象の current branch。<strong>複数の ConfigMgr 環境を単一の Intune テナントへ接続できる</strong></li>
+  <li>Microsoft Entra：デバイスは<strong>ハイブリッド参加または Entra 参加</strong>である必要がある。<strong>登録済み（registered／workplace joined）のみのデバイスはサポートされない</strong></li>
+  <li>Intune：セットアップ済みで Windows 自動登録が有効であること</li>
+  <li>権限：CMG のセットアップには Azure の Subscription Manager、Entra アプリの作成には Entra Global Administrator、アプリのインポートは ConfigMgr Full Administrator、共同管理の有効化は Entra ユーザーかつ <strong>All スコープを持つ ConfigMgr Full Administrator</strong></li>
+</ul>
+
+<h4>22.2.3 ワークロード</h4>
+<p>次の 7 ワークロードを ConfigMgr から Intune へ切り替えられる。切り替えていないワークロードと、共同管理がサポートしないすべての機能は ConfigMgr が引き続き管理する。</p>
+<ul>
+  <li>コンプライアンスポリシー</li>
+  <li>Windows Update ポリシー</li>
+  <li>リソースアクセスポリシー</li>
+  <li>Endpoint Protection</li>
+  <li>デバイス構成</li>
+  <li>Office クイック実行アプリ</li>
+  <li>クライアントアプリ</li>
+</ul>
+<p>各ワークロードは「Configuration Manager」「パイロット Intune」「Intune」の 3 状態で制御し、パイロットコレクションで段階的に検証できる。<strong>共同管理そのものはリモート接続の解決策ではなく</strong>、ConfigMgr クライアントは引き続き割り当てサイトと通信する必要がある。リモート環境の管理には CMG を併用する。</p>
+<p>なお、サードパーティ MDM と ConfigMgr の併存は「共存（coexistence）」と呼ばれ、共同管理のようなワークロード調停が行われないため管理機能に制限がある。</p>
+
+<h3>22.3 テナントアタッチ</h3>
+<ul>
+  <li>ConfigMgr のデバイスをクラウドサービスへアップロードし、Intune 管理センターの「デバイス」から操作できるようにする機能。サイトを Intune テナントへ接続すると<strong>より多くのデータが Microsoft へ送信される</strong></li>
+  <li>共同管理が有効な場合は<strong>共同管理のプロパティ（アップロードの構成タブ）</strong>から、無効な場合は<strong>クラウドアタッチ構成ウィザード</strong>からアップロードを有効化する</li>
+  <li>アップロード範囲の既定は「ConfigMgr が管理するすべてのデバイス」。単一のデバイスコレクションに限定でき、その場合<strong>子コレクションも併せてアップロードされる</strong></li>
+  <li>既定で <strong>ConfigMgr の RBAC が Intune の RBAC と併せて適用される</strong>（「Role-based Access Control を適用する」が既定でオン）。Intune の RBAC のみを使う場合やクラウド専用アカウントを使う場合はオフにする</li>
+  <li>オンボード時には <strong>Global Administrator</strong> でのサインインが必要で、サービスプリンシパルと Entra アプリ登録が作成される</li>
+  <li>環境は AzurePublicCloud（2107 以降は AzureUSGovernmentCloud も可）。<strong>Azure China 21Vianet はサポートされない</strong></li>
+  <li>テナントアタッチしたデバイスは Intune の<strong>既定スコープタグ</strong>を受け取る。<strong>既定スコープタグを外すと Intune 管理センターに表示されなくなる</strong>。共同管理デバイスと異なり、テナントアタッチデバイスにスコープタグを割り当てることはできない</li>
+  <li>Intune 管理センターから実行できる操作は「マシンポリシーの同期」「ユーザーポリシーの同期」「アプリ評価サイクル」</li>
+  <li>オフボードはコンソールからの実施が推奨。管理センターから行う場合、<strong>反映に最大 2 時間</strong>かかる（2103 以降でオンライン・正常なサイトなら数分）。Intune のカスタムロールを使う場合は <strong>Organization → Delete</strong> 権限が必要</li>
+  <li>既存の Entra アプリをインポートする場合、App ID URI は <code>api://{tenantId}/{string}</code> または <code>https://{verifiedCustomerDomain}/{string}</code> の形式でなければならない。必要な権限は <code>CmCollectionData.read</code>／<code>CmCollectionData.write</code> と Microsoft Graph の <code>Directory.Read.All</code>（アプリケーション権限と委任権限の両方）。<strong>複数階層で同一の Entra アプリを共有してはならない</strong></li>
+</ul>
+
+<h2 id="c23">第23章　セキュリティとアクセス制御</h2>
+
+<h3>23.1 クライアント通信の保護</h3>
+<p>Microsoft はすべての通信経路で HTTPS を推奨している。PKI の運用負荷が大きい場合の代替が <strong>Enhanced HTTP（E-HTTP）</strong> である。</p>
+<ul>
+  <li>E-HTTP を有効にすると、サイトサーバーが <strong>SMS Issuing</strong> ルート証明書と、そこから発行された <strong>SMS Role SSL Certificate</strong> を生成し、管理ポイントが IIS 既定 Web サイトのポート 443 にバインドする</li>
+  <li>設定箇所はサイトのプロパティ「通信のセキュリティ」タブで、<strong>HTTPS または HTTP</strong> を選び「HTTP サイトシステムに対して Configuration Manager が生成した証明書を使用する」を有効にする。<strong>管理ポイントが新しい証明書を受け取って構成するまで最大 30 分待つ</strong></li>
+  <li>CAS でも有効化できるが、その場合は<strong>CAS の SMS プロバイダーに対してのみ</strong>適用され、階層全体の設定にはならない</li>
+  <li>既に PKI を使っているサイトシステムは PKI 証明書を優先する。混在構成が可能である</li>
+</ul>
+
+<h4>23.1.1 E-HTTP が有効なシナリオと未対応の通信</h4>
+<p>E-HTTP が有効化するシナリオは、(1) Microsoft Entra 参加デバイスや ConfigMgr 発行トークンを持つデバイスから HTTP 管理ポイントへの通信、(2) ワークグループ／Entra 参加クライアントからの配布ポイントのコンテンツ取得（<strong>ネットワークアクセスアカウント不要</strong>）、(3) ユーザーがサインインしていない Entra 参加／ハイブリッド参加デバイスの認証、である。</p>
+<p>一方、次の通信は依然として HTTP のままである。</p>
+<ul>
+  <li>クライアント間のピアツーピアコンテンツ通信</li>
+  <li>状態移行ポイント</li>
+  <li>リモートツール</li>
+  <li>レポートサービスポイント</li>
+</ul>
+<div class="warn">
+<p><strong>HTTP 専用サイトの非推奨</strong>：2103 以降、<strong>HTTP クライアント通信を許可するサイトは非推奨</strong>であり、サポートは「2024 年 4 月 1 日以降の最初のリリース」で終了した。サイトは HTTPS または E-HTTP で構成する。</p>
+</div>
+
+<h3>23.2 役割ベースの管理（RBA）</h3>
+<p>RBA は「セキュリティロール（何ができるか）」「セキュリティスコープ（どのオブジェクトを扱えるか）」「コレクション（どのユーザー・デバイスを扱えるか）」の 3 要素で管理範囲を定義する。設定は階層全体にグローバルデータとしてレプリケートされる。</p>
+
+<h4>23.2.1 組み込みセキュリティロール（16 種）</h4>
+<p>Application administrator／Application author／Application deployment manager／Asset manager／Company resource access manager／Compliance settings manager／Endpoint protection manager／<strong>Full administrator</strong>／Infrastructure administrator／Operating system deployment manager／Operations administrator／Read-only analyst／Remote tools operator／Security administrator／Software update manager。組み込みロールは管理ユーザーの追加以外は変更できず、コピーしてカスタムロールを作成する。</p>
+<p>設計指針として、<strong>複数ロールの権限を組み合わせたカスタムロールを作るのではなく、対象者に複数の組み込みロールを割り当てる</strong>ことが推奨されている。</p>
+
+<h4>23.2.2 セキュリティスコープ</h4>
+<p>組み込みスコープは 2 つある。<strong>All</strong>（すべてのスコープへのアクセスを付与。オブジェクトを割り当てることはできない）と <strong>Default</strong>（インストール時にすべてのオブジェクトが割り当てられる）。スコープは階層構造を持たず、入れ子にできない。</p>
+<p>スコープに含められる主なオブジェクトは、アラートサブスクリプション、アプリケーションとアプリケーショングループ、ブートイメージ、<strong>境界グループ</strong>、構成項目と基準、カスタムクライアント設定、配布ポイントと配布ポイントグループ、ドライバーパッケージ、Endpoint Protection ポリシー、フォルダー、グローバル条件、OS イメージ／アップグレードパッケージ、パッケージ、クエリ、スクリプト、サイト、ソフトウェア測定規則、ソフトウェア更新グループ／パッケージ、タスクシーケンスなどである。</p>
+<p>一方、<strong>スコープを適用できないオブジェクト</strong>には次が含まれる。これらはロールでのみ保護され、サブセットに限定できない。</p>
+<ul>
+  <li>Active Directory フォレスト、管理ユーザー、アラート、<strong>境界（boundary）</strong></li>
+  <li>コンピューターの関連付け、既定のクライアント設定、展開テンプレート、デバイスドライバー</li>
+  <li>移行のサイト間マッピング、セキュリティロール、セキュリティスコープ、サイトアドレス、サイトシステムロール</li>
+  <li><strong>ソフトウェア更新</strong>、状態メッセージ、ユーザーデバイスアフィニティ</li>
+</ul>
+<p>すなわち、「特定サイトに関係する境界だけを扱える管理者」を作ることはできず、境界オブジェクトへのアクセスを与えると階層内のすべての境界にアクセスできる。</p>
+
+<h3>23.3 アカウント</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:270px">アカウント</th><th>用途と制約</th></tr></thead>
+<tbody>
+<tr><td><strong>ネットワークアクセスアカウント</strong></td><td>クライアントが自身のコンピューターアカウントで配布ポイントのコンテンツにアクセスできない場合に使用（ワークグループ、信頼されていないドメイン、OSD 中でドメインアカウントがまだ存在しない場合）。<strong>サイトあたり最大 10 個</strong>。ドメイン名を必ず含める必要があり、パススルーセキュリティは非サポート。<strong>プログラムの実行、更新のインストール、タスクシーケンスの実行のセキュリティコンテキストとしては決して使用されない</strong>。対話型サインイン権限やドメイン参加権限を付与してはならない。パスワード変更ではなく<strong>新しいアカウントを作成して置き換える</strong>運用が推奨される</td></tr>
+<tr><td>クライアントプッシュインストールアカウント</td><td>対象コンピューターの<strong>ローカル Administrators グループのメンバー</strong>である必要がある（Domain Admin 権限は不要）。複数指定でき、順に試行される。「ローカルログオンを拒否する」を明示的に付与することが推奨される</td></tr>
+<tr><td>パッケージアクセスアカウント</td><td>配布ポイント上のパッケージコンテンツへの NTFS 権限を制御する。既定では Users と Administrators にのみアクセスが付与される</td></tr>
+<tr><td>AD 各探索アカウント</td><td>グループ／システム／ユーザー／フォレストの各探索で使用。指定しない場合はサイトサーバーのコンピューターアカウントが使われる</td></tr>
+<tr><td>マルチキャスト接続アカウント／管理ポイント接続アカウント／レポートサービスポイントアカウント／SMTP サーバー接続アカウント／ソフトウェア更新ポイント接続アカウント</td><td>各ロールが外部リソースへ接続する際に使用する</td></tr>
+<tr><td>タスクシーケンスのドメイン参加／ネットワークフォルダー接続／Run As アカウント</td><td>OSD 中の特定処理で使用する</td></tr>
+</tbody>
+</table>
+</div>
+<p>ConfigMgr が自動作成する Windows グループには <code>SMS Admins</code>（SMS プロバイダーへのアクセス）、<code>ConfigMgr_CollectedFilesAccess</code>、<code>ConfigMgr_DViewAccess</code>、<code>ConfigMgr Remote Control Users</code>、サイトシステム間接続用の <code>SMS_SiteSystemToSiteServerConnection_*</code> 各グループなどがある。SQL Server 側にも <code>smsdbuser_*</code> ユーザーと <code>smsdbrole_*</code> ロールが作成される。</p>
+
+<h3>23.4 サイトサーバーへの通信方向</h3>
+<p>既定ではサイトサーバーとサイトシステム間の通信は双方向である。サイトシステムのプロパティで「このサイトシステムへの接続をサイトサーバーが開始する必要がある」を有効にすると、サイトシステム側から通信を開始しなくなり、サイトサーバーがサイトシステムインストールアカウントで認証して接続する。</p>
+
+<h2 id="c24">第24章　運用・保守・可用性</h2>
+
+<h3>24.1 サイト保守タスク</h3>
+<p>サイト保守タスクは、サイト種別ごとに「有効」「無効（存在するが既定で無効）」「利用不可」が決まっている。主要なタスクは次のとおり。</p>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:310px">タスク</th><th style="width:96px">CAS</th><th style="width:110px">プライマリ</th><th style="width:110px">セカンダリ</th><th>備考</th></tr></thead>
+<tbody>
+<tr><td>Backup Site Server</td><td>有効</td><td>無効</td><td>利用不可</td><td><strong>プライマリサイトでは既定で無効</strong>。最低 5 日に 1 回は実行する（SQL 変更追跡の保持期間が 5 日のため）</td></tr>
+<tr><td>Clear Undiscovered Clients（Clear Install Flag）</td><td>利用不可</td><td>無効</td><td>利用不可</td><td><strong>既定値 21 日</strong>。ハートビート探索の間隔（既定 7 日）より<strong>大きく</strong>する必要がある。小さいと不要な再インストールが発生する</td></tr>
+<tr><td>Delete Aged Discovery Data</td><td>利用不可</td><td>有効</td><td>利用不可</td><td>廃止（decommissioned）としてマークされたデバイスも削除する</td></tr>
+<tr><td>Delete Inactive Client Discovery Data</td><td>利用不可</td><td>無効</td><td>利用不可</td><td>有効化する場合、<strong>ハートビート探索より長い間隔</strong>で実行する</td></tr>
+<tr><td>Delete Obsolete Client Discovery Data</td><td>利用不可</td><td>無効</td><td>利用不可</td><td>同上</td></tr>
+<tr><td>Delete Aged Log Data</td><td>有効</td><td>有効</td><td>有効</td><td><strong>毎日実行され、CAS とプライマリでは 30 日より古いデータを削除</strong>。セカンダリで SQL Express を使う場合は 7 日で毎日実行する</td></tr>
+<tr><td>Delete Aged Collected Diagnostic Files</td><td>利用不可</td><td>有効</td><td>利用不可</td><td><strong>既定 14 日</strong>（2010 で追加）</td></tr>
+<tr><td>Delete Aged Task Execution Status Messages</td><td>利用不可</td><td>有効</td><td>利用不可</td><td><strong>既定で土曜日に実行し 30 日より古いデータを削除</strong></td></tr>
+<tr><td>Delete Aged Passcode Records</td><td>有効</td><td>有効</td><td>利用不可</td><td><strong>既定 1 日</strong>。暗号化されているが PIN を含む</td></tr>
+<tr><td>Delete Obsolete Forest Discovery Sites and Subnets</td><td>有効</td><td>有効</td><td>利用不可</td><td><strong>30 日</strong>探索されなかったデータを削除。作成済みの境界には影響しない</td></tr>
+<tr><td>Rebuild Indexes</td><td>無効</td><td>無効</td><td>無効</td><td>断片化 10% 超で再構築、10〜30% は再編成、30% 超は再構築</td></tr>
+<tr><td>Evaluate Collection Members</td><td>利用不可</td><td>有効</td><td>利用不可</td><td>サイトコンポーネント「コレクションメンバーシップの評価」で構成する</td></tr>
+<tr><td>Delete Unused Application Revisions／Delete Aged Application Request Data／Delete Aged Client Operations 他</td><td>—</td><td>—</td><td>—</td><td>いずれも既定で有効</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>24.2 バックアップと復旧</h3>
+<p>サイト復旧にサポートされるバックアップは次の 2 つのみである。</p>
+<ol>
+  <li><strong>Backup Site Server 保守タスクによる成功したバックアップ</strong></li>
+  <li><strong>手動で復旧したサイトデータベースのバックアップ</strong>（SQL メンテナンスプラン、Data Protection Manager など）</li>
+</ol>
+<ul>
+  <li>バックアップ対象はサイトデータベース、特定のレジストリキー、特定のフォルダーとファイル、<strong>CD.Latest フォルダー</strong></li>
+  <li><strong>既定のバックアップタスクは最低 5 日に 1 回実行する</strong>。ConfigMgr は SQL Server の変更追跡保持期間として 5 日を使用するため</li>
+  <li>バックアップタスクは<strong>実行のたびに前回のスナップショットを上書きする</strong>。複数世代を保持するには <code>AfterBackup.bat</code> を <code>&lt;インストールフォルダー&gt;\Inboxes\Smsbkup.box</code> に作成し、Robocopy などでアーカイブする。成功時は状態メッセージ ID <strong>5040</strong> が記録される</li>
+  <li>バックアップ成功時の状態メッセージ ID は <strong>5035</strong>。ログは <code>Smsbkup.log</code></li>
+  <li><strong>バックアップできるのは CAS とプライマリサイトのみ</strong>。セカンダリサイトとサイトシステムサーバーにはバックアップタスクがない</li>
+  <li>コンソールをバックアップ対象のサイトサーバー上で実行した場合はローカル時刻、別のコンピューターから実行した場合は <strong>UTC</strong> でスケジュールされる</li>
+  <li><strong>コンテンツライブラリとパッケージソースはバックアップされない</strong>。別途ファイルシステムのバックアップに含める。パッケージソースは<strong>障害前と同じ場所へ復元する</strong>必要がある</li>
+  <li>カスタムレポート（SSRS のソースファイル、暗号化キー、カスタムアセンブリ、構成ファイル、カスタムビュー、ストアドプロシージャ）、状態移行ポイントのユーザー状態データも別途バックアップする</li>
+  <li><strong>名前付きインスタンスを使う SQL Always On フェールオーバークラスターインスタンスに対する DPM バックアップはサポートされない</strong>（既定インスタンスならサポート）</li>
+  <li>SMS Writer サービス（Writer ID <code>03ba67dd-dc6d-4729-a038-251f7018463b</code>）は Local System で実行される必要があり、VSS 連携でバックアップを行う。制御ファイルは <code>Inboxes\Smsbkup.box\Smsbkup.ctl</code> で、変更は <code>SMS_SITE_VSS_WRITER</code> サービスの再起動後に反映される</li>
+  <li>バックアップデータは<strong>暗号化されない</strong>。ローカルドライブに保存して NTFS 権限で保護することが最も安全とされている</li>
+</ul>
+
+<h3>24.3 高可用性</h3>
+<ul>
+  <li><strong>パッシブモードのサイトサーバー</strong>：CAS またはプライマリサイトに追加配置し、必要時に即座に利用できる。<strong>リモートコンテンツライブラリが必須要件</strong></li>
+  <li><strong>SQL Server Always On</strong>：可用性グループ（CAS・プライマリ）とフェールオーバークラスターインスタンス（CAS・プライマリ）をサポート。<strong>セカンダリサイトは Always On を使用できず、バックアップ／復元もサポートされない</strong></li>
+  <li>冗長化すべきロール：配布ポイント、管理ポイント、ソフトウェア更新ポイント、状態移行ポイント。レポートについては複数のレポートサービスポイントを配置する</li>
+  <li><strong>NLB クラスターによる SUP のフェールオーバーは 1702 で非推奨</strong>。冗長化には SUP 切り替えを使う</li>
+  <li>SMS プロバイダーを複数配置してコンソール接続の可用性を高める。<strong>セカンダリサイトの管理ポイントは高可用構成とは見なされない</strong></li>
+  <li>高可用性を持てないロール（Asset Intelligence 同期ポイント、Endpoint Protection ポイント、登録ポイント、フォールバックステータスポイント、サービス接続ポイント）は、障害時に原因を解消するか、ロールを削除して別サーバーへ再インストールする。<strong>フォールバックステータスポイントはクライアントインストール時に割り当てられるため、サーバーを変えた場合は既存クライアントの変更が必要</strong></li>
+</ul>
+
+<h3>24.4 クライアントの正常性</h3>
+<p>クライアント状態は次の観点で把握する。</p>
+<ul>
+  <li><strong>オンライン状態</strong>：クライアントは管理ポイントへ ping 相当のメッセージを送る。<strong>5 分間メッセージが届かないとオフラインと見なす</strong></li>
+  <li><strong>クライアントアクティビティ</strong>：<strong>過去 7 日以内</strong>にポリシー要求・ハートビート・ハードウェアインベントリのいずれかを行っていればアクティブ</li>
+  <li><strong>クライアントチェック</strong>：<code>CcmEval</code> による定期評価。<strong>Windows のメンテナンスウィンドウ中に自動実行される</strong>。業務上重要なサーバーなどは自動修復の除外設定ができる</li>
+  <li><strong>Obsolete（旧式）</strong>：同一ハードウェア ID の新しいレコードが見つかった場合に旧レコードが旧式となる。<strong>90 日間ハートビートがないと「Delete Obsolete Client Discovery Data」で削除される</strong></li>
+  <li><strong>Decommissioned（廃止）</strong>：削除対象としてマークされ、「Delete Aged Discovery Data」で削除される</li>
+</ul>
+<p>CcmEval が実施する主なチェックは、クライアントの正常なインストール、前提条件（<code>%WinDir%\ccmsetup\ccmsetup.xml</code> を参照）、<strong>C ドライブの空き容量が 1% 超</strong>であること、SMS Agent Host（CcmExec）サービスの存在・スタートアップ種別（自動）・実行状態、<strong>CcmEval タスクが過去 3 日以内に 1 回以上実行されたこと</strong>、クライアントデータベース（SQL Server Compact Edition）の健全性、WMI サービスとリポジトリ整合性・イベントシンク、マルウェア対策サービス、Windows Update サービス、Microsoft Policy Platform（lppsvc）、BITS、リモートコントロールサービス、ウェイクアッププロキシサービスである。</p>
+<p>報告される失敗で最も多いのは「CcmEval タスクが直近サイクルで実行されていない」であり、次いで前提条件、Windows Update サービスのスタートアップ種別、リモートコントロールサービスの順である。</p>
+
+<h3>24.5 ログ</h3>
+<p>クライアントのログは既定で <code>%WinDir%\CCM\Logs</code>、サイトサーバーのログは <code>&lt;インストールフォルダー&gt;\Logs</code>、管理ポイントのログは <code>C:\SMS_CCM\Logs</code> に出力される。ログサイズは <code>CCMLOGMAXSIZE</code>（既定 250,000 バイト）と <code>CCMLOGMAXHISTORY</code>（既定 1）で制御する。運用上よく参照するログは次のとおり。</p>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:250px">ログ</th><th>内容</th></tr></thead>
+<tbody>
+<tr><td><code>ccmsetup.log</code></td><td>クライアントのインストール（<code>%WinDir%\ccmsetup\Logs</code>）</td></tr>
+<tr><td><code>CcmExec.log</code></td><td>クライアントと SMS Agent Host サービスの動作</td></tr>
+<tr><td><code>CcmEval.log</code>／<code>CcmEvalTask.log</code></td><td>クライアント正常性評価</td></tr>
+<tr><td><code>PolicyAgent.log</code>／<code>PolicyEvaluator.log</code></td><td>ポリシーの要求と評価</td></tr>
+<tr><td><code>LocationServices.log</code></td><td>管理ポイント・SUP・配布ポイントの検出</td></tr>
+<tr><td><code>ContentTransferManager.log</code>／<code>DataTransferService.log</code>／<code>CAS.log</code></td><td>コンテンツのダウンロードとローカルキャッシュ</td></tr>
+<tr><td><code>execmgr.log</code></td><td>パッケージとタスクシーケンスの実行</td></tr>
+<tr><td><code>InventoryAgent.log</code></td><td>ハードウェア／ソフトウェアインベントリとハートビート探索</td></tr>
+<tr><td><code>RebootCoordinator.log</code>／<code>SCNotify.log</code></td><td>再起動と利用者通知</td></tr>
+<tr><td><code>Scripts.log</code>／<code>CcmNotificationAgent.log</code>／<code>StateMessage.log</code></td><td>Run Scripts・CMPivot のクライアント側</td></tr>
+<tr><td><code>DeltaDownload.log</code></td><td>Express 更新・配信最適化による差分ダウンロード</td></tr>
+<tr><td><code>smsts.log</code></td><td>タスクシーケンスの実行</td></tr>
+<tr><td><code>distmgr.log</code>／<code>SMSdpmon.log</code></td><td>配布ポイントの管理とコンテンツ監視（サイトサーバー）</td></tr>
+<tr><td><code>Smsbkup.log</code></td><td>サイトバックアップ</td></tr>
+<tr><td><code>ruleengine.log</code></td><td>自動展開規則</td></tr>
+<tr><td><code>CCM_STS_ManagedBase.log</code></td><td>管理ポイントの Entra トークン検証（2603 の MISE 関連）</td></tr>
+<tr><td><code>AdminService.log</code>／<code>SmsProv.log</code>／<code>adminui.log</code></td><td>管理サービス・SMS プロバイダー・コンソール</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="c25">第25章　廃止／非推奨機能、時間軸、未確認事項</h2>
+
+<h3>25.1 非推奨（将来サポート終了予定）</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:330px">機能</th><th style="width:150px">非推奨の告知</th><th>サポート終了予定</th></tr></thead>
+<tbody>
+<tr><td><strong>ConfigMgr における Microsoft Connected Cache（MCC）統合</strong></td><td>2026 年 6 月</td><td>TBD。スタンドアロン版 MCC への移行が案内されている</td></tr>
+<tr><td><strong>MDT の ConfigMgr 統合およびスタンドアロン</strong></td><td>2024 年 12 月</td><td>2025 年 10 月 10 日以降の最初のリリース。<strong>タスクシーケンスの破損や変更失敗を避けるため、MDT のタスクシーケンスステップを削除してから MDT 統合を解除する</strong></td></tr>
+<tr><td>Office 365 クライアント管理ダッシュボードのアドイン</td><td>2024 年 4 月</td><td>2025 年 4 月 1 日以降の最初のリリース</td></tr>
+<tr><td>Windows Information Protection</td><td>2022 年 7 月</td><td>TBD</td></tr>
+<tr><td>登録プロキシポイントと登録ポイント</td><td>2022 年 1 月</td><td>2024 年 3 月 31 日</td></tr>
+<tr><td>Microsoft Store for Business and Education</td><td>2021 年 11 月</td><td>2023 年 3 月 1 日以降の最初のリリース</td></tr>
+<tr><td>Asset Intelligence／オンプレミス MDM</td><td>2021 年 11 月</td><td>2022 年 11 月 1 日以降の最初のリリース</td></tr>
+<tr><td>承認されていない旧形式のコンソール拡張</td><td>2021 年 4 月</td><td>TBD</td></tr>
+<tr><td>MBAM ベースの BitLocker 回復サービス実装</td><td>2021 年 3 月</td><td>2025 年 3 月以降の最初のリリース</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>25.2 サポート終了・削除済み（抜粋）</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:400px">機能</th><th>サポート終了</th></tr></thead>
+<tbody>
+<tr><td>System Center Updates Publisher（SCUP）と ConfigMgr の統合</td><td>2024 年 1 月 31 日</td></tr>
+<tr><td><strong>HTTP クライアント通信を許可するサイト</strong></td><td>2024 年 4 月 1 日以降の最初のリリース</td></tr>
+<tr><td>System Center 2012 Configuration Manager からのアップグレード</td><td>バージョン 2303</td></tr>
+<tr><td>CMG のクラシック クラウドサービス配置</td><td>作成は 2203 で削除、機能自体は 2403</td></tr>
+<tr><td>会社リソースアクセス（証明書・VPN・Wi-Fi・Windows Hello for Business 設定・メールプロファイル）と共同管理のリソースアクセスワークロード</td><td>バージョン 2203</td></tr>
+<tr><td>macOS 向け ConfigMgr クライアント</td><td>2022 年 12 月 31 日</td></tr>
+<tr><td>コミュニティハブサービスと ConfigMgr の統合</td><td>2023 年 3 月 1 日以降の最初のリリース</td></tr>
+<tr><td>監視ワークスペースのサイト階層ノードの地理ビュー</td><td>2023 年 9 月以降の最初のリリース</td></tr>
+<tr><td>Desktop Analytics</td><td>2022 年 11 月 30 日</td></tr>
+<tr><td>Azure Monitor 用 Log Analytics コネクタ（OMS コネクタ）</td><td>バージョン 2107</td></tr>
+<tr><td>コレクション評価ビューアー（CEViewer の統合版）</td><td>バージョン 2103</td></tr>
+<tr><td>アプリケーションカタログ、Company Portal アプリ、デバイス正常性構成証明</td><td>バージョン 1910</td></tr>
+<tr><td>ハイブリッド MDM／オンプレミス条件付きアクセス</td><td>2019 年 9 月 1 日</td></tr>
+<tr><td>NLB クラスターによるソフトウェア更新ポイント</td><td>バージョン 1702</td></tr>
+<tr><td>VHD の管理、Convert Disk to Dynamic／Install Deployment Tools ステップ</td><td>バージョン 1710</td></tr>
+<tr><td>ネットワークアクセス保護（NAP）、帯域外管理（AMT）、SCOM 管理パック</td><td>バージョン 1511</td></tr>
+</tbody>
+</table>
+</div>
+<p>加えて、2603 では<strong>デバイスコンプライアンスチェックに必要な内部サービスが 2026 年 10 月に非推奨となる</strong>ことが告知されている。非推奨後、コンプライアンスワークロードを Intune が管理する共同管理環境では Software Center のコンプライアンスチェックが失敗する可能性があるため、<strong>2026 年 10 月より前に 2603 を適用する</strong>必要がある。また 2603 では<strong>ソフトウェア更新正常性トラブルシューティングダッシュボードが、大規模環境での性能問題のため非表示</strong>になっている。</p>
+
+<h3>25.3 時間軸で管理すべき確定事項</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:160px">時期</th><th>事項</th></tr></thead>
+<tbody>
+<tr><td><strong>2026-09-30</strong></td><td>バージョン <strong>2503 のサポート終了</strong>。2509 または 2603 への更新が必要</td></tr>
+<tr><td><strong>2026-10</strong></td><td>デバイスコンプライアンスチェック用の内部サービスが非推奨化。<strong>それ以前に 2603 を適用する</strong></td></tr>
+<tr><td>2026-06 以降</td><td>Intune の Win32 アプリコンテンツ配信が地域ごとに HTTPS へ移行中。MCC 利用時は信頼された CA の証明書へ置き換える</td></tr>
+<tr><td><strong>2027-05-12</strong></td><td>バージョン 2509 のサポート終了</td></tr>
+<tr><td><strong>2027-11-05</strong></td><td>バージョン 2603 のサポート終了</td></tr>
+<tr><td>継続</td><td>MCC 統合の非推奨化（時期 TBD）に備え、スタンドアロン MCC への移行方針を決めておく</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>25.4 未確認事項</h3>
+<p>本書の作成にあたり、次の事項については Microsoft Learn 上で数値・原文を確認できなかった。設計に必要な場合は実機検証またはサポート窓口での確認を推奨する。</p>
+<ol>
+  <li><span class="tag dt">未確認</span> コレクションの<strong>最大作成数</strong>。増分更新を有効にするコレクション数の推奨値（200）は確認できたが、コレクション総数の上限は記載を確認できなかった</li>
+  <li><span class="tag dt">未確認</span> <strong>タスクシーケンスの最大ステップ数・最大ネスト段数</strong></li>
+  <li><span class="tag dt">未確認</span> アプリケーションの<strong>展開タイプ数の上限</strong>、依存関係のネスト段数の上限</li>
+  <li><span class="tag dt">未確認</span> <strong>境界・境界グループの最大数</strong></li>
+  <li><span class="tag dt">未確認</span> アプリケーション展開の<strong>「最大許容実行時間」の既定値</strong>（ソフトウェア更新側の既定 60 分は確認済み）</li>
+  <li><span class="tag dt">未確認</span> クライアントプッシュの<strong>リトライ回数と間隔の内訳</strong>（「最大 7 日間リトライする」という記述のみ確認）</li>
+  <li><span class="tag dt">未確認</span> 2026 年 9 月時点で、2603 より新しい current branch（2609 など）のリリース有無。公式のバージョン一覧には 2603 までしか記載がない</li>
+  <li><span class="tag dt">未確認</span> Microsoft Connected Cache 統合のサポート終了日（公式には TBD）</li>
+  <li><span class="tag dt">未確認</span> Windows Information Protection および旧形式コンソール拡張のサポート終了日（いずれも TBD）</li>
+</ol>
+
+<footer>
+<p>Microsoft Configuration Manager 技術仕様書（MCM-SPEC-2026-01 v1.0）／作成日 2026-09-19。<br>
+本書の記述はすべて Microsoft Learn 公式ドキュメント（参照日 2026-09-19）に基づく。仕様は更新されうるため、別冊 出典一覧表の URL で最新の記載を確認すること。</p>
+</footer>
+
+</div>
+</body>
+</html>

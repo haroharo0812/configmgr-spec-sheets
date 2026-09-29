@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>別冊 出典一覧表 — Microsoft Configuration Manager</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="doc">
+
+<nav class="nav">
+  <a href="index.html">表紙・構成</a>
+  <a href="01_technical_spec.html">第I編 技術仕様書</a>
+  <a href="02_parameter_sheet.html">第II編 パラメータシート</a>
+  <a href="03_source_list.html" class="current">別冊 出典一覧表</a>
+</nav>
+
+<div class="docmeta">
+  <p class="kicker">APPENDIX / SOURCE LIST</p>
+  <h1>Microsoft Configuration Manager<br>技術仕様書・パラメータシート 出典一覧表</h1>
+  <table>
+    <tr><th>文書番号</th><td>MCM-SRC-2026-01（v1.0）</td></tr>
+    <tr><th>作成日・参照日</th><td>2026-09-19（すべての出典の参照日）</td></tr>
+    <tr><th>収録件数</th><td>57 件（すべて Microsoft Learn）</td></tr>
+    <tr><th>用途</th><td>第I編・第II編の各記述の一次情報への追跡、および定期的な値の再確認</td></tr>
+  </table>
+</div>
+
+<h2>1. 出典の採用方針</h2>
+<ol>
+  <li><strong>一次情報のみ</strong>：Microsoft Learn の記載だけを採用した。ベンダーブログ、コミュニティ記事、第三者メディア、Microsoft Q&amp;A の回答は値の根拠として採用していない。Configuration Manager チームブログについては、公式ドキュメントが「ブログでの告知がドキュメント更新に先行することがある」と明記しているため、本文で参照している範囲（MDT 提供終了、MCC の HTTPS 移行など）はすべて Learn 側の記述で裏づけている。</li>
+  <li><strong>ドキュメントの所在</strong>：ConfigMgr のドキュメントは <code>learn.microsoft.com/en-us/intune/configmgr/</code> 配下にある。旧 <code>/mem/configmgr/</code> の URL は現在この配下へ解決される。本表には<strong>正規 URL（canonical URL）</strong>を記載した。</li>
+  <li><strong>「文書更新日」の記載</strong>：各ページが持つ <code>ms.date</code>（著者による日付）と <code>updated_at</code>（ページ更新日）の両方を確認し、「<em>ms.date</em>（更新 <em>updated_at</em>）」の形で併記した。<strong>ms.date が数年前でも、現行ドキュメントとして維持されているページ</strong>（規模とスケール、推奨ハードウェアなど）は根拠として採用している。</li>
+  <li><strong>取得方法の明示</strong>：本文全体を取得したものを「本文取得」、分量の都合で主要な節のみを取得したものを「部分取得」、見出しと概要（description）のみを取得したものを「概要のみ」と記載した。<strong>「部分取得」「概要のみ」の出典に依拠した記述は、本表の備考に対象範囲を明示している</strong>。</li>
+  <li><strong>言語</strong>：すべて英語版（<code>/en-us/</code>）を参照した。日本語版は翻訳反映に時間差があるため、数値の確認は英語版で行うことを推奨する。</li>
+  <li><strong>採用しなかった情報</strong>：ConfigMgr・SQL Server・Windows Server の各ライセンス価格、パートナー製ツールの仕様、System Center 2012 からの移行手順、LTSB のサポート構成詳細、Intune 単独機能の仕様。これらは本書の対象外とした。</li>
+</ol>
+
+<h2>2. 出典一覧</h2>
+
+<h3>2.1 サポート構成（S-01 〜 S-08）</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr>
+<th style="width:58px">ID</th><th style="width:260px">原題</th><th style="width:110px">文書更新日</th><th style="width:96px">取得方法</th><th>URL／主な参照箇所</th>
+</tr></thead>
+<tbody>
+<tr><td class="id">S-01</td><td>Supported configurations</td><td>2021-10-05<br>（更新 2026-08-31）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/intune/configmgr/core/plan-design/configs/supported-configurations" target="_blank" rel="noopener">learn.microsoft.com/en-us/intune/configmgr/core/plan-design/configs/supported-configurations</a><br>サポート構成の全体像、他製品のライフサイクルを延長しない旨、ESU 対象製品の扱い、記載のない製品はサポート対象外である旨（第2章 2.1）</td></tr>
+<tr><td class="id">S-02</td><td>Supported site system servers</td><td>2024-12-19<br>（更新 2026-08-31）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/intune/configmgr/core/plan-design/configs/supported-operating-systems-for-site-system-servers" target="_blank" rel="noopener">…/configs/supported-operating-systems-for-site-system-servers</a><br>Windows Server 2025／2022／2019／2016 ごとのサイトサーバーとロールの対応、Server Core とクライアント OS の配布ポイント、PXE／マルチキャストの制限、2309 の通知と 2403 のブロック、RODC・DC の制約（第6章・CFG-001〜012）</td></tr>
+<tr><td class="id">S-03</td><td>Supported clients and devices</td><td>2024-12-19<br>（更新 2026-08-31）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/intune/configmgr/core/plan-design/configs/supported-operating-systems-for-clients-and-devices" target="_blank" rel="noopener">…/configs/supported-operating-systems-for-clients-and-devices</a><br>クライアント OS／サーバー OS／Server Core／Windows Embedded の対応、Azure Virtual Desktop とマルチセッション時のユーザーポリシー、ESU の 3 シナリオ、macOS とオンプレミス MDM の非推奨、Exchange コネクタ対応版（第6章・CFG-013〜028）</td></tr>
+<tr><td class="id">S-04</td><td>Support for Windows 11</td><td>2025-07-31<br>（更新 2026-08-31）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/intune/configmgr/core/plan-design/configs/support-for-windows-11" target="_blank" rel="noopener">…/configs/support-for-windows-11</a><br>Windows 11 25H2／24H2／23H2 と ConfigMgr 2503／2509／2603 の対応表、OS プロパティによる判別不可と Build での判別、ARM64、オフラインサービシング非サポート、WHfB 認証時のコンソール接続問題（第6章・CFG-014〜020、SEC-023）</td></tr>
+<tr><td class="id">S-05</td><td>Console support</td><td>2024-12-19<br>（更新 2026-08-31）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/intune/configmgr/core/plan-design/configs/supported-operating-systems-consoles" target="_blank" rel="noopener">…/configs/supported-operating-systems-consoles</a><br>コンソールをインストールできる OS 一覧（第6章 6.3・CFG-029）</td></tr>
+<tr><td class="id">S-06</td><td>Supported SQL Server versions</td><td>2026-07-28<br>（更新 2026-08-31）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/intune/configmgr/core/plan-design/configs/support-for-sql-server-versions" target="_blank" rel="noopener">…/configs/support-for-sql-server-versions</a><br>SQL Server 2025／2022／2019／2017／2016 の対応と最低 CU、Express の適用範囲、互換性レベル、サポートされない構成、<strong>CAS の Standard エディションによる 50,000 台制限</strong>（第6章 6.4・CFG-030〜042、SCL-009）</td></tr>
+<tr><td class="id">S-07</td><td>Support for the Windows ADK</td><td>2024-12-06<br>（更新 2026-08-31）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/intune/configmgr/core/plan-design/configs/support-for-windows-adk" target="_blank" rel="noopener">…/configs/support-for-windows-adk</a><br>ADK バージョンと ConfigMgr 2503／2509／2603 の対応表、ADK 10.1.25398.1 の既知の問題、BlackLotus 対策済みブートイメージ、32 ビット WinPE の最終版、ARM64 の要件（第6章 6.5・OSD-004〜009）</td></tr>
+<tr><td class="id">S-08</td><td>Site prerequisites</td><td>2026-09-14<br>（更新 2026-09-15）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/intune/configmgr/core/plan-design/configs/site-and-site-system-prerequisites" target="_blank" rel="noopener">…/configs/site-and-site-system-prerequisites</a><br>64 ビット必須・Server Core 制限・導入後の変更禁止、.NET 4.8 要件と再起動管理、<strong>ODBC 18.4.1.1 と 18.6.1.1／18.7.1.1 の警告</strong>、VC++ 再頒布可能、ロール別の Windows 機能と IIS 構成、HTTP 動詞（第7章・PRQ 区分）</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>2.2 規模・ハードウェア・ネットワーク（S-09 〜 S-12）</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr>
+<th style="width:58px">ID</th><th style="width:260px">原題</th><th style="width:110px">文書更新日</th><th style="width:96px">取得方法</th><th>URL／主な参照箇所</th>
+</tr></thead>
+<tbody>
+<tr><td class="id">S-09</td><td>Size and scale</td><td>2021-04-05<br>（更新 2026-08-31）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/intune/configmgr/core/plan-design/configs/size-and-scale-numbers" target="_blank" rel="noopener">…/configs/size-and-scale-numbers</a><br>CAS 25／セカンダリ 250、階層 825,000／スタンドアロン 175,000、MP 15 台・25,000 台、DP 250＋プル 2,000・4,000 クライアント・10,000 パッケージ、SUP 25,000／150,000、FSP 100,000、CMG の VM サイズ別接続数、AdminService 5,000 req/s、更新 1,000 件・スコープ 580（第8章・SCL 区分）</td></tr>
+<tr><td class="id">S-10</td><td>Recommended hardware</td><td>2021-03-04<br>（更新 2026-08-31）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/intune/configmgr/core/plan-design/configs/recommended-hardware" target="_blank" rel="noopener">…/configs/recommended-hardware</a><br>サイトサーバー・リモートロールの CPU／メモリ、ディスク容量表、クライアント 1 台あたり 5〜10 MB、tempdb 25〜30%・4 ファイル、SQL Express 10 GB、クライアント／コンソール／ラボの要件（第9章・HWR 区分）</td></tr>
+<tr><td class="id">S-11</td><td>Ports used for connections</td><td>2025-12-08<br>（更新 2026-08-31）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/intune/configmgr/core/plan-design/hierarchy/ports" target="_blank" rel="noopener">…/hierarchy/ports</a><br>構成可能／不可能なポートの切り分け、経路別のポート一覧、WSUS 8530／8531 の規則、TFTP と動的高位ポート、SQL 1433／4022／1434 と動的ポート非サポート、サイトサーバー起点通信のオプション（第10章・PRT 区分）</td></tr>
+<tr><td class="id">S-12</td><td>Internet access requirements</td><td>2026-06-08<br>（更新 2026-08-31）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/intune/configmgr/core/plan-design/network/internet-endpoints" target="_blank" rel="noopener">…/network/internet-endpoints</a><br>aka.ms／go.microsoft.com、更新とサービシングのエンドポイント、configmgrbits の移行と TLS 1.2 要件、<strong>2603 の管理ポイント要件</strong>、CMG のエンドポイント表、ソフトウェア更新、テナントアタッチ（3 分のタイムアウト推奨）、Endpoint analytics（第11章・NET 区分）</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>2.3 バージョン・ブランチ・ライセンス・変更履歴（S-13 〜 S-19）</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr>
+<th style="width:58px">ID</th><th style="width:260px">原題</th><th style="width:110px">文書更新日</th><th style="width:96px">取得方法</th><th>URL／主な参照箇所</th>
+</tr></thead>
+<tbody>
+<tr><td class="id">S-13</td><td>Updates and servicing</td><td>2024-12-04<br>（更新 2026-08-31）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/intune/configmgr/core/servers/manage/updates" target="_blank" rel="noopener">…/servers/manage/updates</a><br><strong>バージョン一覧（2603／2509／2503 と提供開始日・サポート終了日・ベースライン区分）</strong>、履歴版、ベースラインとコンソール内更新、CD.Latest、ホットフィックスの置換、更新登録ツールとホットフィックスインストーラー（第3章・VER 区分）</td></tr>
+<tr><td class="id">S-14</td><td>Current branch versions</td><td>2022-04-08<br>（更新 2026-08-31）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/intune/configmgr/core/servers/manage/current-branch-versions-supported" target="_blank" rel="noopener">…/servers/manage/current-branch-versions-supported</a><br>18 か月のサポート期間、2 つのサービシングフェーズ、クリティカル更新は最新版のみ、サポート終了後のアップグレード支援（第3章 3.1・VER-001〜004）</td></tr>
+<tr><td class="id">S-15</td><td>Which branch should I use</td><td>2019-11-29<br>（更新 2026-08-31）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/intune/configmgr/core/understand/which-branch-should-i-use" target="_blank" rel="noopener">…/understand/which-branch-should-i-use</a><br>3 ブランチの位置づけ、ブランチ混在の禁止、評価版 180 日、LTSB の 10 年と利用不可機能、テクニカルプレビューの 10 台制限、変換可否（第2章 2.2・VER-018〜025）</td></tr>
+<tr><td class="id">S-16</td><td>Product and licensing FAQ</td><td>2024-12-16<br>（更新 2026-08-31）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/intune/configmgr/core/understand/product-and-licensing-faq" target="_blank" rel="noopener">…/understand/product-and-licensing-faq</a><br>SA／L&amp;SA、ConfigMgr が含まれるプラン（M365 Business Premium は対象外）、共同管理ライセンスの範囲と Autopilot の除外、同梱 SQL Server の 5 用途（第2章 2.3・VER-030、CLD-020）</td></tr>
+<tr><td class="id">S-17</td><td>Deprecated features</td><td>2024-12-04<br>（更新 2026-08-31）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/intune/configmgr/core/plan-design/changes/deprecated/removed-and-deprecated-cmfeatures" target="_blank" rel="noopener">…/changes/deprecated/removed-and-deprecated-cmfeatures</a><br><strong>MCC 統合の非推奨（2026 年 6 月）</strong>、MDT 統合の終了、非推奨・削除済み機能の全表（HTTP 専用サイト、SCUP、CRP、会社リソースアクセス、CDP、クラシック CMG、macOS、Desktop Analytics ほか）（第25章）</td></tr>
+<tr><td class="id">S-18</td><td>What's new in version 2603</td><td>2026-08-05<br>（更新 2026-08-31）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/intune/configmgr/core/plan-design/changes/whats-new-in-version-2603" target="_blank" rel="noopener">…/changes/whats-new-in-version-2603</a><br>NAA のアクセス制限、CMG の弱い暗号の無効化と EnableCertPaddingCheck、SQL Server 2025 対応、SQL Native Client 依存の除去、SMO 更新、ARM64 の修正、<strong>管理ポイントの MISE によるインターネット要件</strong>、2026 年 10 月のコンプライアンス用内部サービス非推奨、AI 同期ポイントの UI 削除（第3章・第25章）</td></tr>
+<tr><td class="id">S-19</td><td>What's new in version 2509</td><td>2025-11-11<br>（更新 2026-08-31）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/intune/configmgr/core/plan-design/changes/whats-new-in-version-2509" target="_blank" rel="noopener">…/changes/whats-new-in-version-2509</a><br>Windows 11 25H2 対応、<strong>WinPE の境界認識</strong>、Windows UEFI CA 2023 ブートローダーのチェックボックス、サービス接続ツールの改善、<strong>AdminService の NTLM 拒否</strong>、ODBC 18.4.1.1 の前提条件化（第12章・第20章・SEC-024）</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>2.4 境界・探索・コレクション（S-20 〜 S-24）</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr>
+<th style="width:58px">ID</th><th style="width:260px">原題</th><th style="width:110px">文書更新日</th><th style="width:96px">取得方法</th><th>URL／主な参照箇所</th>
+</tr></thead>
+<tbody>
+<tr><td class="id">S-20</td><td>About boundary groups</td><td>2021-08-02<br>（更新 2026-08-31）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/intune/configmgr/core/servers/deploy/configure/boundary-groups" target="_blank" rel="noopener">…/configure/boundary-groups</a><br>境界グループの用途、<strong>フォールバック既定 120 分</strong>、暗黙リンク、状態移行ポイントの例外、サイト割り当ての挙動、2207 の <code>Set-CMDefaultBoundaryGroup</code>（第12章・BND 区分）</td></tr>
+<tr><td class="id">S-21</td><td>Discovery methods</td><td>2022-03-23<br>（更新 2026-08-31）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/intune/configmgr/core/servers/deploy/configure/about-discovery-methods" target="_blank" rel="noopener">…/configure/about-discovery-methods</a><br>各探索方式の既定状態とログ、<strong>ハートビート 7 日・DDR 約 1 KB</strong>、<strong>差分探索 5 分</strong>と削除を検出できない制約、古いレコードのフィルター（OR 動作）、ネットワーク探索の 3 レベルとホップ数（第13章・DSC 区分）</td></tr>
+<tr><td class="id">S-22</td><td>Collections introduction</td><td>2021-12-01<br>（更新 2026-08-31）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/intune/configmgr/core/clients/manage/collections/introduction-to-collections" target="_blank" rel="noopener">…/collections/introduction-to-collections</a><br>組み込みコレクション 8 種と変更不可の旨、All Systems を管理操作に使わない推奨、コレクションの用途一覧（第16章 16.1・COL-004〜006）</td></tr>
+<tr><td class="id">S-23</td><td>Collections best practices</td><td>2021-04-13<br>（更新 2026-08-31）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/intune/configmgr/core/clients/manage/collections/best-practices-for-collections" target="_blank" rel="noopener">…/collections/best-practices-for-collections</a><br><strong>増分更新は 200 以下</strong>、評価グラフと限定コレクションの連鎖、CAS からの大規模評価を避ける、include／exclude と WQL の代替、<strong>更新の最大実行時間 60 分＋5 分</strong>（第16章・COL-001〜003、COL-015）</td></tr>
+<tr><td class="id">S-24</td><td>Use maintenance windows</td><td>2025-07-25<br>（更新 2026-08-31）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/intune/configmgr/core/clients/manage/collections/use-maintenance-windows" target="_blank" rel="noopener">…/collections/use-maintenance-windows</a><br>最小 5 分・最大 24 時間・既定 3 時間、重複時の結合、最大実行時間との関係、All Systems 不可、2207 のオフセットと 2503 での修正、<strong>UTC と DST の既知の問題</strong>（第16章 16.3・COL-007〜021）</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>2.5 クライアント（S-25 〜 S-30）</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr>
+<th style="width:58px">ID</th><th style="width:260px">原題</th><th style="width:110px">文書更新日</th><th style="width:96px">取得方法</th><th>URL／主な参照箇所</th>
+</tr></thead>
+<tbody>
+<tr><td class="id">S-25</td><td>Client settings</td><td>2025-12-08<br>（更新 2026-08-31）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/intune/configmgr/core/clients/deploy/about-client-settings" target="_blank" rel="noopener">…/clients/deploy/about-client-settings</a><br>全クライアント設定グループの既定値と範囲（ポリシー 60 分、キャッシュ 5,120 MB／1,440 分・上限 10,080 分、ピアキャッシュ 8003／8004、インベントリ 7 日・遅延 240 分・MIF 250 KB、更新スキャン 7 日と 2 時間ランダム、差分 8005 とタイムアウト 5 分、状態メッセージ 15 分、UDA 2,880 分／30 日、従量制 Block 既定ほか）（第15章・CST 区分）</td></tr>
+<tr><td class="id">S-26</td><td>Device restart notifications</td><td>2023-09-18<br>（更新 2026-08-31）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/intune/configmgr/core/clients/deploy/device-restart-notifications" target="_blank" rel="noopener">…/clients/deploy/device-restart-notifications</a><br><strong>再起動 90 分（最大 20,160 分）／最終カウントダウン 15 分／リマインダー 240 分</strong>、強制再起動の既定有効、USO（2309）、Windows 11 のフォーカスアシスト、構成例（第15章 15.4・CST-019〜025）</td></tr>
+<tr><td class="id">S-27</td><td>Client installation parameters and properties</td><td>2022-04-05<br>（更新 2026-08-31）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/intune/configmgr/core/clients/deploy/about-client-installation-properties" target="_blank" rel="noopener">…/clients/deploy/about-client-installation-properties</a><br>CCMSetup の全パラメーターと client.msi の全プロパティ、戻り値、<strong>/downloadtimeout 1440 分、CCMEVALINTERVAL 1440 分、CCMLOGMAXSIZE 250,000 バイト、SMSCACHESIZE 5,120 MB</strong>、PROVISIONTS の注意、クライアントプッシュで使えるパラメーター（第14章・CLI 区分）</td></tr>
+<tr><td class="id">S-28</td><td>Client installation methods</td><td>2024-10-18<br>（更新 2026-08-31）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/intune/configmgr/core/clients/deploy/plan/client-installation-methods" target="_blank" rel="noopener">…/clients/deploy/plan/client-installation-methods</a><br>6 方式の利点と制約、<strong>クライアントプッシュは 7 日間リトライしキャンセル不可</strong>、SUP 経由は同一サーバー・プライマリサイト必須、Intune MDM 経由はインターネット必須（第14章 14.1・CLI-001〜005）</td></tr>
+<tr><td class="id">S-29</td><td>Monitor clients</td><td>2021-11-15<br>（更新 2026-08-31）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/intune/configmgr/core/clients/manage/monitor-clients" target="_blank" rel="noopener">…/clients/manage/monitor-clients</a><br><strong>オンライン判定 5 分・アクティブ判定 7 日・Obsolete の 90 日</strong>、クライアントチェックは Windows のメンテナンスウィンドウ中に実行、Decommissioned の扱い（第24章 24.4・OPS-022〜025）</td></tr>
+<tr><td class="id">S-30</td><td>Client health checks</td><td>2022-04-01<br>（更新 2026-08-31）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/intune/configmgr/core/clients/manage/client-health-checks" target="_blank" rel="noopener">…/clients/manage/client-health-checks</a><br>CcmEval の全チェック項目と修復、<strong>C ドライブ 1% 超・CcmEval 3 日以内</strong>、対象サービス一覧、失敗の多いチェックの件数（第24章 24.4・OPS-026〜029）</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>2.6 コンテンツ管理（S-31 〜 S-33）</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr>
+<th style="width:58px">ID</th><th style="width:260px">原題</th><th style="width:110px">文書更新日</th><th style="width:96px">取得方法</th><th>URL／主な参照箇所</th>
+</tr></thead>
+<tbody>
+<tr><td class="id">S-31</td><td>Content management fundamentals</td><td>2022-04-08<br>（更新 2026-08-31）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/intune/configmgr/core/plan-design/hierarchy/fundamental-concepts-for-content-management" target="_blank" rel="noopener">…/hierarchy/fundamental-concepts-for-content-management</a><br><strong>コンテンツソース優先順位 10 段階</strong>、ピアキャッシュ／配信最適化／BranchCache の比較表、<strong>BDR の 5 世代</strong>と差分レプリケーションの違い、LEDBAT、オンデマンド配布、配布ポイント優先度（第17章・CNT 区分）</td></tr>
+<tr><td class="id">S-32</td><td>Manage distribution points</td><td>2025-07-17<br>（更新 2026-08-31）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/intune/configmgr/core/servers/deploy/configure/install-and-configure-distribution-points" target="_blank" rel="noopener">…/configure/install-and-configure-distribution-points</a><br>インストール時のみ／編集時のみ設定できる項目、ドライブ設定と <code>NO_SMS_ON_DRIVE.SMS</code>、PXE とマルチキャストの排他制約、コンテンツ検証（Lowest・UTC 表示）、スケジュールとレート制限、メンテナンスモード、再割り当ての制約、ファイアウォール規則（第17章 17.4・17.5・CNT 区分）</td></tr>
+<tr><td class="id">S-33</td><td>Microsoft Connected Cache</td><td>2026-06-22<br>（更新 2026-08-31）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/intune/configmgr/core/plan-design/hierarchy/microsoft-connected-cache" target="_blank" rel="noopener">…/hierarchy/microsoft-connected-cache</a><br>対象コンテンツ（クラウド管理のみ）、前提（.NET 4.8、ポート 80、ARR 事前導入禁止、他ロールとの同居不可）、<strong>ディスク既定 100 GB</strong>、境界グループ要件、ライセンス要件、2026 年 6 月以降の Intune Win32 アプリ HTTPS 移行と証明書要件、バージョン履歴（第17章 17.6・CNT-035〜040）</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>2.7 ソフトウェア更新（S-34 〜 S-37）</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr>
+<th style="width:58px">ID</th><th style="width:260px">原題</th><th style="width:110px">文書更新日</th><th style="width:96px">取得方法</th><th>URL／主な参照箇所</th>
+</tr></thead>
+<tbody>
+<tr><td class="id">S-34</td><td>Plan for software updates</td><td>2022-04-08<br>（更新 2026-09-02）</td><td><strong>部分取得</strong></td>
+<td><a href="https://learn.microsoft.com/en-us/intune/configmgr/sum/plan-design/plan-for-software-updates" target="_blank" rel="noopener">…/sum/plan-design/plan-for-software-updates</a><br>取得範囲：SUP インフラの決定、SUP 一覧と切り替え（30 分×4 回＋2 分）、untrusted forest、同期ソース、WSUS 導入計画とファイアウォール、同期設定（分類 9 種・製品・置換規則 3 か月・言語）、最大実行時間、メンテナンスウィンドウ、SSU の先行インストール。<strong>冒頭の概要節は未取得</strong>（第19章・SUM 区分）</td></tr>
+<tr><td class="id">S-35</td><td>Automatically deploy software updates</td><td>2022-08-12<br>（更新 2026-05-19）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/intune/configmgr/sum/deploy-use/automatically-deploy-software-updates" target="_blank" rel="noopener">…/sum/deploy-use/automatically-deploy-software-updates</a><br>ADR の全設定、<strong>更新 1,000 件の上限</strong>、テンプレート 3 種、評価は 1 日 3 回まで、期限の 2 時間ランダム、2203 の計算基準変更、パッケージ名 50 文字・説明 127 文字、「展開パッケージなし」の非可逆性（第19章 19.4・SUM 区分）</td></tr>
+<tr><td class="id">S-36</td><td>Orchestration groups</td><td>2021-12-01<br>（更新 2026-01-29）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/intune/configmgr/sum/deploy-use/orchestration-groups" target="_blank" rel="noopener">…/sum/deploy-use/orchestration-groups</a><br><strong>メンバー上限 1,000</strong>、重複所属不可、Full Administrator 必須（RBA 未対応）、パラメーター付きスクリプト非サポート、Software Center 起動と Definition 分類の迂回（第19章 19.5・SUM-035〜039）</td></tr>
+<tr><td class="id">S-37</td><td>Integrate Windows Update client policies</td><td>2026-08-31<br>（更新 2026-09-02）</td><td><strong>概要のみ</strong></td>
+<td><a href="https://learn.microsoft.com/en-us/intune/configmgr/sum/deploy-use/integrate-windows-update-client-policies" target="_blank" rel="noopener">…/sum/deploy-use/integrate-windows-update-client-policies</a><br>Windows Update クライアントポリシー（旧 Windows Update for Business）との併用に関する一次情報。<strong>本書では本文の数値を引用していない</strong>（第19章 19.6 では S-34 の記述に基づき、ConfigMgr が WSUS 経由とクラウド直接取得のコンピューターを区別できる点のみを扱った）。WUfB の遅延日数など具体的な設定値を設計する場合は本ページを直接参照すること</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>2.8 OS 展開・アプリケーション（S-38 〜 S-44）</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr>
+<th style="width:58px">ID</th><th style="width:260px">原題</th><th style="width:110px">文書更新日</th><th style="width:96px">取得方法</th><th>URL／主な参照箇所</th>
+</tr></thead>
+<tbody>
+<tr><td class="id">S-38</td><td>OSD infrastructure requirements</td><td>2021-09-08<br>（更新 2026-08-31）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/intune/configmgr/osd/plan-design/infrastructure-requirements-for-operating-system-deployment" target="_blank" rel="noopener">…/osd/plan-design/infrastructure-requirements-for-operating-system-deployment</a><br>ADK が必要なサイトシステムと必要機能、USMT・WSUS・IIS・WDS・DHCP、<strong>WDS と DHCP のポート競合と回避手順</strong>、サポートされるディスク構成（RAID 系は非サポート）、OSD 関連のセキュリティ権限（第20章・OSD 区分）</td></tr>
+<tr><td class="id">S-39</td><td>Deploy a task sequence</td><td>2021-04-05<br>（更新 2026-08-31）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/intune/configmgr/osd/deploy-use/deploy-a-task-sequence" target="_blank" rel="noopener">…/osd/deploy-use/deploy-a-task-sequence</a><br>展開の目的・対象・再実行動作、<strong>WinPE はスケジュールを評価しない</strong>、3 つの展開オプションと選択条件、ハッシュ検証の有無、高リスク展開の制約（第20章 20.4・20.5・OSD-016〜023）</td></tr>
+<tr><td class="id">S-40</td><td>Deploy applications</td><td>2024-12-16<br>（更新 2026-08-31）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/intune/configmgr/apps/deploy-use/deploy-applications" target="_blank" rel="noopener">…/apps/deploy-use/deploy-applications</a><br>目的と動作の組み合わせ、Install 優先、2107 の暗黙アンインストール、承認設定の制約、<strong>猶予期間 1〜120 時間</strong>、シミュレート展開の対象、アプリグループとフェーズ展開（第18章 18.1・APP-001〜011）</td></tr>
+<tr><td class="id">S-41</td><td>Create and run scripts</td><td>2024-12-16<br>（更新 2026-08-31）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/intune/configmgr/apps/deploy-use/create-deploy-scripts" target="_blank" rel="noopener">…/apps/deploy-use/create-deploy-scripts</a><br>PowerShell 3.0 以降、<strong>パラメーター最大 10・単一引用符不可</strong>、承認モデルと 3 つのロール、system アカウントでの実行、<strong>1 時間タイムアウト・出力 4 KB</strong>、スケジュール実行は 5 分あたり 25 件（第18章 18.2・APP-012〜024）</td></tr>
+<tr><td class="id">S-42</td><td>CMPivot for real-time data</td><td>2021-08-27<br>（更新 2026-08-31）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/intune/configmgr/core/servers/manage/cmpivot" target="_blank" rel="noopener">…/servers/manage/cmpivot</a><br>PowerShell 4／5.0 要件、バージョン別の権限、<strong>結果 20,000 行・クエリ 1 時間</strong>、現在のサイトのみという制約、状態メッセージのサイズ、スタンドアロン版の制限（第18章 18.3・APP-025〜030）</td></tr>
+<tr><td class="id">S-43</td><td>Plan for and configure compliance settings</td><td>2016-10-06<br>（更新 2026-08-28）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/intune/configmgr/compliance/plan-design/plan-for-and-configure-compliance-settings" target="_blank" rel="noopener">…/compliance/plan-design/plan-for-and-configure-compliance-settings</a><br>コンプライアンス設定の前提条件（クライアント設定・レポート・Compliance Settings Manager ロール）、Windows PC 以外は追加構成不要（第21章 21.1）。<em>ms.date は古いが現行ドキュメントとして維持されている</em></td></tr>
+<tr><td class="id">S-44</td><td>Plan for BitLocker management</td><td>2024-12-04<br>（更新 2026-08-31）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/intune/configmgr/protect/plan-design/bitlocker-management" target="_blank" rel="noopener">…/protect/plan-design/bitlocker-management</a><br>オプション機能としての有効化、TPM 要件、<strong>VM とサーバーエディションは非サポート</strong>、回復サービスの 2103 での変更、ポータルの前提（ASP.NET MVC 4.0・sysadmin）、2103 の参加形態拡大、2409 の ARM 対応、タスクシーケンスの暗号化範囲の差（第21章 21.2）</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>2.9 クラウド接続（S-45 〜 S-47）</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr>
+<th style="width:58px">ID</th><th style="width:260px">原題</th><th style="width:110px">文書更新日</th><th style="width:96px">取得方法</th><th>URL／主な参照箇所</th>
+</tr></thead>
+<tbody>
+<tr><td class="id">S-45</td><td>Plan for CMG</td><td>2022-04-08<br>（更新 2026-08-31）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/intune/configmgr/core/clients/manage/cmg/plan-cloud-management-gateway" target="_blank" rel="noopener">…/clients/manage/cmg/plan-cloud-management-gateway</a><br>CMG の構成要素、Azure Resource Manager と VM スケールセット、必要な Azure／Entra／ConfigMgr 権限、<strong>CMG 名 3〜24 文字</strong>、IPv4 要件、必要なクライアント設定、既知の制限（3 秒の遅延・アプリ要求の承認不可）、CDP の非推奨（第22章 22.1・CLD 区分）</td></tr>
+<tr><td class="id">S-46</td><td>Co-management for Windows devices</td><td>2024-12-04<br>（更新 2026-08-31）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/intune/configmgr/comanage/overview" target="_blank" rel="noopener">…/comanage/overview</a><br>2 つの到達経路、ライセンス（Entra ID P1／P2）、<strong>登録済みのみのデバイスは非サポート</strong>、7 ワークロードと 3 状態、必要な権限、複数階層から単一テナントへの接続、共存（coexistence）との違い（第22章 22.2・CLD-020〜025）</td></tr>
+<tr><td class="id">S-47</td><td>Enable Microsoft Intune tenant attach</td><td>2024-12-16<br>（更新 2026-08-31）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/intune/configmgr/tenant-attach/device-sync-actions" target="_blank" rel="noopener">…/tenant-attach/device-sync-actions</a><br>共同管理の有無による有効化手順の違い、アップロード範囲と子コレクション、<strong>RBAC 適用の既定オン</strong>、Global Administrator 要件、対応クラウド、スコープタグの制約、実行できる 3 操作、オフボードの所要時間、Entra アプリのインポート要件（第22章 22.3・CLD-026〜032）</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>2.10 セキュリティ・基盤（S-48 〜 S-51）</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr>
+<th style="width:58px">ID</th><th style="width:260px">原題</th><th style="width:110px">文書更新日</th><th style="width:96px">取得方法</th><th>URL／主な参照箇所</th>
+</tr></thead>
+<tbody>
+<tr><td class="id">S-48</td><td>Enhanced HTTP</td><td>2021-12-20<br>（更新 2026-08-31）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/intune/configmgr/core/plan-design/hierarchy/enhanced-http" target="_blank" rel="noopener">…/hierarchy/enhanced-http</a><br>3 つのシナリオ、E-HTTP を利用する機能、<strong>HTTP のまま残る通信</strong>、構成手順と 30 分の待機、SMS Issuing／SMS Role SSL Certificate、CAS での適用範囲、<strong>HTTP 専用サイトの非推奨（2103）</strong>（第23章 23.1・SEC-001〜007）</td></tr>
+<tr><td class="id">S-49</td><td>Role-based administration fundamentals</td><td>2021-04-15<br>（更新 2026-08-31）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/intune/configmgr/core/understand/fundamentals-of-role-based-administration" target="_blank" rel="noopener">…/understand/fundamentals-of-role-based-administration</a><br>組み込みセキュリティロール一覧、All／Default スコープ、<strong>スコープを適用できるオブジェクトとできないオブジェクト（境界・ソフトウェア更新を含む）</strong>、複数ロール割り当ての推奨、サイトを管理境界にしない設計（第23章 23.2・SEC-008〜013、BND-014）</td></tr>
+<tr><td class="id">S-50</td><td>Accounts used</td><td>2024-09-04<br>（更新 2026-08-31）</td><td><strong>部分取得</strong></td>
+<td><a href="https://learn.microsoft.com/en-us/intune/configmgr/core/plan-design/hierarchy/accounts" target="_blank" rel="noopener">…/hierarchy/accounts</a><br>取得範囲：Windows グループと全アカウントの見出し一覧、<strong>クライアントプッシュインストールアカウント</strong>と<strong>ネットワークアクセスアカウント（サイトあたり 10、NAA が必要な操作の一覧）</strong>、パッケージアクセスアカウントの本文。その他のアカウント（AD 探索用、マルチキャスト接続、SMTP 等）は見出しのみの確認（第23章 23.3・SEC-014〜020）</td></tr>
+<tr><td class="id">S-51</td><td>Plan for the SMS Provider</td><td>2021-10-19<br>（更新 2026-08-31）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/intune/configmgr/core/plan-design/hierarchy/plan-for-the-sms-provider" target="_blank" rel="noopener">…/hierarchy/plan-for-the-sms-provider</a><br>CAS・プライマリに最低 1 つ、セカンダリ不可、1 台 1 インスタンス、<strong>ADK 用 650 MB</strong>、配置先の長短、<strong>3 つの認証レベル</strong>、複数配置時のランダム割り当て、名前空間、管理サービス（第5章 5.3・5.4・SEC-021〜025）</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>2.11 運用・可用性（S-52 〜 S-57）</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr>
+<th style="width:58px">ID</th><th style="width:260px">原題</th><th style="width:110px">文書更新日</th><th style="width:96px">取得方法</th><th>URL／主な参照箇所</th>
+</tr></thead>
+<tbody>
+<tr><td class="id">S-52</td><td>High availability</td><td>2021-12-01<br>（更新 2026-08-31）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/intune/configmgr/core/servers/deploy/configure/high-availability-options" target="_blank" rel="noopener">…/configure/high-availability-options</a><br>パッシブモードのサイトサーバーとリモートコンテンツライブラリ、SQL Always On の適用範囲、<strong>セカンダリサイトの制約</strong>、冗長化すべきロール、NLB による SUP の非推奨、高可用性を持てないロールの扱い、クライアントの自律動作（第24章 24.3・OPS-030〜033）</td></tr>
+<tr><td class="id">S-53</td><td>Backup sites</td><td>2020-10-08<br>（更新 2026-08-31）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/intune/configmgr/core/servers/manage/backup-and-recovery" target="_blank" rel="noopener">…/servers/manage/backup-and-recovery</a><br>サポートされる 2 つのバックアップ方式、<strong>5 日ルール（SQL 変更追跡）</strong>、バックアップ対象と対象外、AfterBackup.bat と状態メッセージ 5035／5040、UTC とローカル時刻、DPM の制約、SMS Writer、バックアップが暗号化されない旨（第24章 24.2・OPS-001〜013）</td></tr>
+<tr><td class="id">S-54</td><td>Reference for maintenance tasks</td><td>2021-04-27<br>（更新 2026-08-31）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/intune/configmgr/core/servers/manage/reference-for-maintenance-tasks" target="_blank" rel="noopener">…/servers/manage/reference-for-maintenance-tasks</a><br>全保守タスクのサイト別の既定状態、<strong>Clear Undiscovered Clients 21 日</strong>、Delete Aged Log Data 30 日、診断ファイル 14 日、Task Execution Status 30 日・土曜、Passcode 1 日、Forest Discovery 30 日、Rebuild Indexes の閾値（第24章 24.1・OPS-014〜021）</td></tr>
+<tr><td class="id">S-55</td><td>Log file reference</td><td>2025-08-11<br>（更新 2026-08-31）</td><td><strong>部分取得</strong></td>
+<td><a href="https://learn.microsoft.com/en-us/intune/configmgr/core/plan-design/hierarchy/log-files" target="_blank" rel="noopener">…/hierarchy/log-files</a><br>取得範囲：全体の節構成（クライアント／サーバー／機能別）と<strong>クライアント操作ログの一覧</strong>。サーバー側ログの一覧は見出しのみ確認。第24章 24.5 の表は、この範囲と他出典（S-32／S-41／S-42／S-53 等）で個別に確認できたログ名のみで構成した</td></tr>
+<tr><td class="id">S-56</td><td>Data transfers between sites</td><td>2019-08-09<br>（更新 2026-08-31）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/intune/configmgr/core/plan-design/hierarchy/data-transfers-between-sites" target="_blank" rel="noopener">…/hierarchy/data-transfers-between-sites</a><br>ファイルベースレプリケーションとデータベースレプリケーションの区分（第4章 4.2）。<em>本ページは概要のみを扱う短いページで、レプリケーショングループごとの同期間隔などの詳細は配下の個別ページにある</em></td></tr>
+<tr><td class="id">S-57</td><td>Site components</td><td>2024-03-28<br>（更新 2026-08-31）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/intune/configmgr/core/servers/deploy/configure/site-components" target="_blank" rel="noopener">…/configure/site-components</a><br>構成できるサイトコンポーネント 7 種、<strong>同時配布設定の最大パッケージ数 3（CMG 配布時は引き上げない）</strong>、コレクションメンバーシップ評価の設定場所、管理ポイントの AD 公開要件、Service Manager（第16章 16.2・CNT-034、COL-002）</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>3. 更新時の確認手順</h2>
+<p>本書の値は製品更新により変わりうる。次の手順で定期的に確認することを推奨する。</p>
+<ol>
+  <li><strong>四半期ごと</strong>：S-13（Updates and servicing）のバージョン一覧を確認し、新しい current branch の提供とサポート終了日の変化を第I編第3章・第25章へ反映する。合わせて S-18／S-19 に相当する「What's new」ページの有無を確認する。</li>
+  <li><strong>四半期ごと</strong>：S-17（Deprecated features）を確認し、非推奨・サポート終了の追加を第25章へ反映する。特に「Planned end of support」が TBD の項目（MCC 統合、Windows Information Protection、旧形式コンソール拡張）に日付が入っていないかを見る。</li>
+  <li><strong>半期ごと</strong>：S-02／S-03／S-04／S-06／S-07 のサポート構成表を確認する。これらは Windows／SQL Server／ADK の新バージョン提供に合わせて更新される。</li>
+  <li><strong>半期ごと</strong>：S-09（Size and scale）と S-10（Recommended hardware）を確認する。ms.date は 2021 年だが <code>updated_at</code> は更新され続けているため、差分の有無は <code>updated_at</code> で判断する。</li>
+  <li><strong>変更時</strong>：CMG・共同管理・テナントアタッチを使う環境では、S-12（Internet access requirements）を Azure／Intune 側の変更告知に合わせて確認する。2603 の管理ポイント要件のように、<strong>既存環境の動作に影響する新しい前提条件</strong>が追加されることがある。</li>
+  <li><strong>アップグレード前</strong>：対象バージョンの「Checklist for installing update &lt;version&gt;」と「Summary of changes」を必ず確認する。本書は各版の詳細なチェックリストを収録していない。</li>
+</ol>
+
+<h2>4. 本書が扱わなかった領域</h2>
+<ul>
+  <li><strong>各版のインストールチェックリストと既知の問題の全量</strong>：バージョンごとの <code>checklist-for-installing-update-&lt;version&gt;</code> と <code>hotfix/&lt;version&gt;/&lt;KB&gt;</code> は参照していない。アップグレード計画では必ず参照すること。</li>
+  <li><strong>タスクシーケンスステップの個別仕様</strong>：<code>task-sequence-steps</code>（全ステップの引数とオプション）と <code>task-sequence-variables</code> は対象外とした。第20章では展開設定と基盤要件のみを扱っている。</li>
+  <li><strong>PowerShell コマンドレットのリファレンス</strong>：本文中で言及したコマンドレット（<code>Set-CMDefaultBoundaryGroup</code>、<code>Set-CMDistributionPoint</code> ほか）の全パラメーターは扱っていない。</li>
+  <li><strong>レポート・Power BI・データウェアハウスの詳細</strong>：組み込みレポートの一覧、データウェアハウスの保持期間などは対象外とした。</li>
+  <li><strong>証明書の詳細要件</strong>：<code>pki-certificate-requirements</code>（各ロールの証明書要件表）と展開例は対象外とした。HTTPS 構成を設計する場合は別途参照が必要である。</li>
+  <li><strong>移行（migration）機能</strong>：別階層からのデータ移行（<code>migration/</code> 配下）は対象外とした。</li>
+  <li><strong>LTSB のサポート構成詳細</strong>：<code>supported-configurations-for-ltsb</code> は参照していない。LTSB を採用する場合は必ず確認すること。</li>
+  <li><strong>Endpoint Protection／Defender ポリシーの設定項目</strong>：マルウェア対策ポリシーの個別設定値は対象外とし、第21章ではクライアント設定側の挙動のみを扱った。</li>
+</ul>
+
+<h2>5. 未確認事項の一覧</h2>
+<p>第I編第25章 25.4 と第II編の <span class="tag dt">未確認</span> 表記に対応する。これらは公式ドキュメント上で原文を確認できなかった項目である。</p>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:130px">対応 ID</th><th style="width:300px">項目</th><th>状況</th></tr></thead>
+<tbody>
+<tr><td class="id">COL-022</td><td>コレクションの最大作成数</td><td>増分更新を有効にするコレクション数の推奨（200、S-23）は確認できたが、総数の上限は記載を確認できなかった</td></tr>
+<tr><td class="id">BND-016</td><td>境界・境界グループの最大数</td><td>S-09（Size and scale）に記載がない</td></tr>
+<tr><td class="id">OSD-026</td><td>タスクシーケンスの最大ステップ数・ネスト段数</td><td>本書が参照した範囲では記載を確認できなかった</td></tr>
+<tr><td class="id">APP-011</td><td>アプリケーション展開の最大許容実行時間の既定値</td><td>ソフトウェア更新側の既定 60 分（S-23／S-34）は確認できたが、アプリケーション側の既定値は S-40 に記載がない</td></tr>
+<tr><td class="id">—</td><td>アプリケーションの展開タイプ数・依存関係のネスト段数の上限</td><td>S-40 の範囲では確認できなかった</td></tr>
+<tr><td class="id">CLI-001</td><td>クライアントプッシュのリトライ回数と間隔の内訳</td><td>S-28 には「最大 7 日間リトライする」とのみ記載</td></tr>
+<tr><td class="id">VER-005</td><td>2603 より新しい current branch の有無</td><td>S-13 のバージョン一覧は 2603 が最新（参照日 2026-09-19 時点）</td></tr>
+<tr><td class="id">—</td><td>MCC 統合・Windows Information Protection・旧形式コンソール拡張のサポート終了日</td><td>S-17 でいずれも TBD</td></tr>
+</tbody>
+</table>
+</div>
+
+<footer>
+<p>Microsoft Configuration Manager 出典一覧表（MCM-SRC-2026-01 v1.0）／作成日・参照日 2026-09-19。<br>
+すべての出典は Microsoft Learn（英語版）。URL は正規 URL を記載している。</p>
+</footer>
+
+</div>
+</body>
+</html>

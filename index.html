@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Microsoft Configuration Manager 技術仕様書・パラメータシート 一式</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="doc">
+
+<nav class="nav">
+  <a href="index.html" class="current">表紙・構成</a>
+  <a href="01_technical_spec.html">第I編 技術仕様書</a>
+  <a href="02_parameter_sheet.html">第II編 パラメータシート</a>
+  <a href="03_source_list.html">別冊 出典一覧表</a>
+</nav>
+
+<div class="docmeta">
+  <p class="kicker">DOCUMENT SET / MICROSOFT CONFIGURATION MANAGER</p>
+  <h1>Microsoft Configuration Manager（current branch）<br>技術仕様書・パラメータシート 一式</h1>
+  <table>
+    <tr><th>文書体系</th><td>第I編 技術仕様書（MCM-SPEC-2026-01）／第II編 パラメータシート（MCM-PARAM-2026-01）／別冊 出典一覧表（MCM-SRC-2026-01）</td></tr>
+    <tr><th>版・作成日</th><td>v1.0／2026-09-19</td></tr>
+    <tr><th>調査対象</th><td>Microsoft Configuration Manager current branch（サポート対象版 2503／2509／2603）の全体。ブランチとライセンス、バージョンとサービシング、階層とサイト、サイトシステムロール、サポート構成（OS・SQL Server・ADK）、規模とスケール、ハードウェア、ポートとインターネットエンドポイント、境界グループ、探索、クライアント展開と設定、コレクションとメンテナンスウィンドウ、コンテンツ管理、アプリケーション・スクリプト・CMPivot、ソフトウェア更新、OS 展開、コンプライアンス設定と BitLocker、クラウド接続（CMG・共同管理・テナントアタッチ）、セキュリティと RBAC、運用保守と可用性、廃止・非推奨機能</td></tr>
+    <tr><th>出典</th><td>Microsoft 公式ドキュメント 57 件（すべて Microsoft Learn 英語版／参照日 2026-09-19）</td></tr>
+  </table>
+</div>
+
+<h2>文書構成</h2>
+<div class="cards">
+  <div class="card">
+    <h3>第I編　技術仕様書</h3>
+    <p>全 25 章。製品の位置づけとブランチ、サービシング、階層設計、サイトシステムロール、サポート構成、前提コンポーネント、規模とスケール、ハードウェア、ポート、インターネットエンドポイント、境界グループ、探索、クライアント展開・設定、コレクション、コンテンツ管理、アプリ・スクリプト、ソフトウェア更新、OSD、BitLocker、クラウド接続、セキュリティ、運用保守、廃止機能までを叙述形式で整理。未確認事項も明記。</p>
+    <a href="01_technical_spec.html">→ 01_technical_spec.html を開く</a>
+  </div>
+  <div class="card">
+    <h3>第II編　パラメータシート</h3>
+    <p>19 区分・626 パラメータ。「ID／パラメータ／既定値／設定可能範囲・上限／単位／適用スコープ／出典」の 7 列で一覧化。キーワード検索と区分フィルタを内蔵。</p>
+    <a href="02_parameter_sheet.html">→ 02_parameter_sheet.html を開く</a>
+  </div>
+  <div class="card">
+    <h3>別冊　出典一覧表</h3>
+    <p>全 57 出典の書誌情報（原題／文書更新日／取得方法／URL／主な参照箇所）。採用方針、部分取得・概要のみ取得の 3 件の明示、更新時の確認手順、扱わなかった領域、未確認事項の一覧を収録。</p>
+    <a href="03_source_list.html">→ 03_source_list.html を開く</a>
+  </div>
+</div>
+
+<h2>サポート対象バージョン（第I編 第3章）</h2>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:160px">バージョン</th><th style="width:120px">提供開始</th><th style="width:130px">サポート終了</th><th style="width:96px">ベースライン</th><th>適用元バージョン・備考</th></tr></thead>
+<tbody>
+<tr><td><strong>2603</strong>（5.00.9146.1000）</td><td>2026-05-05</td><td>2027-11-05</td><td>No</td><td>2409 以降から適用可。最新版。SQL Server 2025 対応、管理ポイントのインターネット要件追加</td></tr>
+<tr><td><strong>2509</strong>（5.00.9141）</td><td>2025-11-12</td><td>2027-05-12</td><td><span class="tag ok">Yes</span></td><td>2403 以降から適用可。現行のベースラインメディア。WinPE の境界認識、AdminService の NTLM 拒否</td></tr>
+<tr><td><strong>2503</strong>（5.00.9135）</td><td>2025-03-31</td><td><strong>2026-09-30</strong></td><td>No</td><td><span class="tag dt">残り 11 日</span>（本書作成日時点）。ODBC 18.4.1.1 を必須化</td></tr>
+<tr><td>2409（5.00.9132）</td><td>2024-12-04</td><td>2026-06-04</td><td>No</td><td><span class="tag na">サポート終了済</span></td></tr>
+<tr><td>2403（5.00.9128）</td><td>2024-04-22</td><td>2025-10-22</td><td>Yes</td><td><span class="tag na">サポート終了済</span>。.NET 4.8 を必須化した版</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>サイトシステムロールの状態（第I編 第5章）</h2>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:44px">#</th><th style="width:250px">ロール</th><th style="width:110px">状態</th><th>要点</th></tr></thead>
+<tbody>
+<tr><td class="num">1</td><td>管理ポイント（MP）</td><td><span class="tag ok">現役</span></td><td>プライマリ 15 台／セカンダリ 1 台。1 台で 25,000 デバイス。<strong>2603 以降は Entra 認証環境でインターネットアクセスが必要</strong></td></tr>
+<tr><td class="num">2</td><td>配布ポイント（DP）</td><td><span class="tag ok">現役</span></td><td>サイトあたり 250＋プル 2,000。1 台で 4,000 クライアント・10,000 パッケージ</td></tr>
+<tr><td class="num">3</td><td>ソフトウェア更新ポイント（SUP）</td><td><span class="tag ok">現役</span></td><td>同居 25,000／リモート＋最適化 150,000 クライアント</td></tr>
+<tr><td class="num">4</td><td>SMS プロバイダー</td><td><span class="tag ok">現役</span></td><td>セカンダリ不可。ADK 用 650 MB。管理サービスは 5,000 req/s</td></tr>
+<tr><td class="num">5</td><td>サービス接続ポイント</td><td><span class="tag ok">現役</span></td><td>階層に 1 つ。更新検出・CMG 配置・テナントアタッチの窓口</td></tr>
+<tr><td class="num">6</td><td>CMG 接続ポイント</td><td><span class="tag ok">現役</span></td><td>1 台で CMG の VM 4 台まで</td></tr>
+<tr><td class="num">7</td><td>レポートサービスポイント</td><td><span class="tag ok">現役</span></td><td>冗長化のため複数配置可</td></tr>
+<tr><td class="num">8</td><td>フォールバックステータスポイント</td><td><span class="tag ok">現役</span></td><td>1 台で 100,000 クライアント。クライアント導入時に割り当てられる</td></tr>
+<tr><td class="num">9</td><td>状態移行ポイント（SMP）</td><td><span class="tag ok">現役</span></td><td><strong>境界グループのフォールバックを使用しない</strong></td></tr>
+<tr><td class="num">10</td><td>データウェアハウスサービスポイント</td><td><span class="tag ok">現役</span></td><td>SQL Server 2012 以降の別データベース</td></tr>
+<tr><td class="num">11</td><td>Endpoint Protection ポイント</td><td><span class="tag ok">現役</span></td><td>階層に 1 つ。ミッションクリティカル扱いではない</td></tr>
+<tr><td class="num">12</td><td>証明書登録ポイント（CRP）</td><td><span class="tag na">非サポート</span></td><td>2203 以降サポートされない</td></tr>
+<tr><td class="num">13</td><td>登録ポイント／登録プロキシポイント</td><td><span class="tag dt">非推奨</span></td><td>サポート終了予定 2024-03-31</td></tr>
+<tr><td class="num">14</td><td>Asset Intelligence 同期ポイント</td><td><span class="tag dt">非推奨</span></td><td><strong>2603 でロール選択 UI から削除</strong></td></tr>
+<tr><td class="num">15</td><td>アプリケーションカタログ</td><td><span class="tag na">削除済</span></td><td>1910 でサポート終了</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>パラメータ区分一覧（第II編）</h2>
+<table class="tbl">
+<thead><tr><th style="width:80px">区分</th><th style="width:280px">対象</th><th style="width:66px">件数</th><th>主な収録内容</th></tr></thead>
+<tbody>
+<tr><td class="id">VER</td><td>バージョン・サービシング・ライフサイクル</td><td class="num">30</td><td>18 か月、2 つのサービシングフェーズ、各版の日付、ベースライン、CD.Latest、ライセンス</td></tr>
+<tr><td class="id">CFG</td><td>サポート構成（OS・SQL・ADK・コンソール）</td><td class="num">42</td><td>サーバー／クライアント／コンソール OS、Windows 11 対応表、SQL 各版と互換性レベル、ADK 対応表</td></tr>
+<tr><td class="id">PRQ</td><td>前提コンポーネント・インストール要件</td><td class="num">30</td><td>.NET 4.8、ODBC 18.4.1.1 と禁止バージョン、VC++、SQL Native Client の除去、IIS 構成</td></tr>
+<tr><td class="id">SCL</td><td>規模・スケール上限</td><td class="num">34</td><td>階層 825,000／スタンドアロン 175,000、ロール別上限、更新 1,000 件、スコープ 580</td></tr>
+<tr><td class="id">HWR</td><td>推奨ハードウェア・ディスク</td><td class="num">30</td><td>サイトサーバーの CPU／メモリ、ディスク容量表、tempdb、クライアント・コンソール要件</td></tr>
+<tr><td class="id">PRT</td><td>ポート・通信経路</td><td class="num">46</td><td>経路別ポート、WSUS 8530／8531、10123、8003／8004、1433／4022、PXE 系</td></tr>
+<tr><td class="id">NET</td><td>インターネットエンドポイント・プロキシ</td><td class="num">22</td><td>サービス接続ポイント、2603 の管理ポイント要件、CMG、更新、テナントアタッチ</td></tr>
+<tr><td class="id">BND</td><td>境界・境界グループ</td><td class="num">16</td><td>フォールバック 120 分、暗黙リンク、SMP の例外、2509 の WinPE 境界認識</td></tr>
+<tr><td class="id">DSC</td><td>探索（ディスカバリ）</td><td class="num">20</td><td>各方式の既定状態、ハートビート 7 日、差分探索 5 分、古いレコードのフィルター</td></tr>
+<tr><td class="id">CLI</td><td>クライアント展開・ccmsetup</td><td class="num">40</td><td>6 方式の制約、CCMSetup パラメーター、client.msi プロパティ、戻り値</td></tr>
+<tr><td class="id">CST</td><td>クライアント設定</td><td class="num">62</td><td>ポリシー 60 分、キャッシュ 5,120 MB、再起動 90／15／240 分、インベントリ 7 日ほか全グループ</td></tr>
+<tr><td class="id">COL</td><td>コレクション・メンテナンスウィンドウ</td><td class="num">22</td><td>増分 200、組み込みコレクション、ウィンドウ 5 分〜24 時間、重複時の結合、DST の問題</td></tr>
+<tr><td class="id">CNT</td><td>コンテンツ管理・配布ポイント</td><td class="num">40</td><td>ソース優先順位 10 段階、BDR 5 世代、DP の全設定、メンテナンスモード、MCC</td></tr>
+<tr><td class="id">APP</td><td>アプリ・スクリプト・CMPivot</td><td class="num">30</td><td>展開設定、Run Scripts（10 パラメーター・1 時間・4 KB）、CMPivot（20,000 行・1 時間）</td></tr>
+<tr><td class="id">SUM</td><td>ソフトウェア更新管理</td><td class="num">42</td><td>ADR、SUP 切り替え（30 分×4＋2 分）、分類 9 種、置換 3 か月、最大実行時間、オーケストレーション</td></tr>
+<tr><td class="id">OSD</td><td>OS 展開</td><td class="num">26</td><td>ADK 要件、WDS と DHCP の競合、ディスク構成、TS 展開設定、高リスク展開、NAA が必要な操作</td></tr>
+<tr><td class="id">CLD</td><td>クラウド接続（CMG・共同管理・テナントアタッチ）</td><td class="num">32</td><td>CMG の VM 数と接続数、権限、共同管理の 7 ワークロード、テナントアタッチの制約</td></tr>
+<tr><td class="id">SEC</td><td>セキュリティ・RBAC・アカウント</td><td class="num">28</td><td>E-HTTP、HTTP 専用の終了、スコープの適用可否、NAA 10 個、SMS プロバイダー認証</td></tr>
+<tr><td class="id">OPS</td><td>運用・保守・可用性</td><td class="num">34</td><td>保守タスクの既定、バックアップ 5 日ルール、クライアント正常性、パッシブモード、ログ</td></tr>
+</tbody>
+</table>
+
+<h2>本文書一式の使い方</h2>
+<ol>
+  <li><strong>現状評価フェーズ</strong>：第I編 第3章のバージョン表で、稼働中の版がサポート期間内かを確認する。第25章の時間軸表で、期限が近い事項を洗い出す。</li>
+  <li><strong>設計フェーズ</strong>：第I編 第4〜9章で階層構成・ロール配置・規模・ハードウェアを決め、第II編の <code>SCL</code>／<code>HWR</code> 区分で設計値を確定する。</li>
+  <li><strong>構築準備フェーズ</strong>：第I編 第6・7章と第II編の <code>CFG</code>／<code>PRQ</code> 区分で、OS・SQL・ADK・前提コンポーネントのバージョンを固定する。ネットワーク設計は第10・11章と <code>PRT</code>／<code>NET</code> 区分を使う。</li>
+  <li><strong>運用設計フェーズ</strong>：第I編 第12〜21章と対応する区分で、境界グループ・探索・クライアント設定・更新管理・OSD の設計値を決める。</li>
+  <li><strong>レビューフェーズ</strong>：第II編のパラメータ ID を設計書の根拠欄に記載し、別冊の URL で一次情報まで遡れる状態にする。</li>
+  <li><strong>保守フェーズ</strong>：別冊 3 章の手順で四半期ごとに出典の更新日を確認し、差分があれば第II編を改訂する。</li>
+</ol>
+
+<div class="warn">
+<p><strong>設計・運用でとくに注意すべき 12 点</strong></p>
+<ol style="margin-bottom:0">
+  <li><strong>バージョン 2503 は 2026 年 9 月 30 日でサポート終了</strong>する。2603 は 2409 以降からしか適用できないため、<strong>2403 以前の環境は 2509 を経由</strong>する必要がある（<code>VER-008</code>／<code>VER-012</code>／<code>VER-015</code>）。</li>
+  <li><strong>クリティカル更新を受け取れるのは最新版だけ</strong>。旧版はサポート期間内でもセキュリティ更新のみになる（<code>VER-003</code>／<code>VER-004</code>）。</li>
+  <li><strong>2603 以降、管理ポイントにインターネットアクセスが必要になる</strong>（Entra 認証環境）。しかも<strong>プロキシはシステムコンテキストで構成</strong>する必要があり、サイトシステムのプロパティや WinHTTP のプロキシは使われない（<code>NET-007</code>／<code>NET-008</code>）。</li>
+  <li><strong>2509 以降、WinPE の境界グループに管理ポイントが必須</strong>。含まれていないと OSD がポリシー取得で失敗する（<code>BND-013</code>）。</li>
+  <li><strong>ODBC ドライバー 18.6.1.1／18.7.1.1 は導入してはならない</strong>。サイト構成がブロックされる。検証済みは 18.4.1.1（<code>PRQ-009</code>／<code>PRQ-010</code>）。</li>
+  <li><strong>CAS のデータベースを SQL Standard にすると階層全体が 50,000 台に制限される</strong>。この制限は CAS のみに適用される（<code>SCL-009</code>）。</li>
+  <li><strong>スケール値はクライアント設定が既定であることが前提</strong>。インベントリを 7 日より高頻度にするなど積極的な設定を行うと、記載のサポート水準を満たさない（<code>SCL-001</code> 以下の前提、<code>CST-001</code>）。</li>
+  <li><strong>境界グループのフォールバック既定は 120 分</strong>で、暗黙リンクにも同じ値が入る。設計せずに使うと、障害時に 2 時間コンテンツが取得できない（<code>BND-002</code>／<code>BND-003</code>）。</li>
+  <li><strong>増分更新を有効にするコレクションは 200 以下に抑える</strong>。超過すると評価が常時走り、サイト性能に影響する（<code>COL-001</code>）。</li>
+  <li><strong>メンテナンスウィンドウは「最大実行時間＋5 分」より長くする</strong>。ソフトウェア更新の既定最大実行時間は 60 分（<code>COL-015</code>／<code>SUM-032</code>）。また再起動関連のクライアント設定（既定 90 分）は<strong>最短のウィンドウより短く</strong>する（<code>CST-019</code>）。</li>
+  <li><strong>Backup Site Server はプライマリサイトでは既定で無効</strong>。有効化したうえで<strong>最低 5 日に 1 回</strong>実行する（SQL 変更追跡の保持期間が 5 日のため）。<strong>コンテンツライブラリとパッケージソースはバックアップされない</strong>（<code>OPS-002</code>／<code>OPS-004</code>／<code>OPS-009</code>）。</li>
+  <li><strong>Microsoft Connected Cache の ConfigMgr 統合は 2026 年 6 月に非推奨が告知された</strong>。スタンドアロン版 MCC への移行方針を早めに決める（第I編 第17章 17.6・第25章）。</li>
+</ol>
+</div>
+
+<h2>時間軸で管理すべき主要な確定事項</h2>
+<table class="tbl">
+<thead><tr><th style="width:170px">時期</th><th style="width:300px">事項</th><th>影響と対応</th></tr></thead>
+<tbody>
+<tr><td><strong>2026-09-30</strong></td><td>バージョン 2503 のサポート終了</td><td>2509 または 2603 へ更新しないと、セキュリティ更新も有人サポートも受けられなくなる</td></tr>
+<tr><td><strong>2026-10</strong></td><td>デバイスコンプライアンスチェック用の内部サービスが非推奨化</td><td>Intune がコンプライアンスを管理する共同管理環境で Software Center のチェックが失敗しうる。<strong>それ以前に 2603 を適用する</strong></td></tr>
+<tr><td>2026-06 以降（進行中）</td><td>Intune の Win32 アプリコンテンツ配信が地域ごとに HTTPS へ移行</td><td>MCC 有効 DP は信頼された CA の証明書へ置き換え、最新の Connected Cache（KB33247081 または 2603）を適用する</td></tr>
+<tr><td>2026-06（告知）</td><td>MCC の ConfigMgr 統合の非推奨</td><td>サポート終了時期は TBD。スタンドアロン版 MCC への移行計画を立てる</td></tr>
+<tr><td><strong>2027-05-12</strong></td><td>バージョン 2509 のサポート終了</td><td>次期版への更新計画を前倒しで用意する</td></tr>
+<tr><td><strong>2027-11-05</strong></td><td>バージョン 2603 のサポート終了</td><td>同上</td></tr>
+<tr><td>済（2024-04 以降）</td><td>HTTP クライアント通信を許可するサイトのサポート終了</td><td>HTTPS または E-HTTP へ移行済みであることを確認する</td></tr>
+<tr><td>済（2025-10-10 以降）</td><td>MDT 統合のサポート終了</td><td><strong>MDT のタスクシーケンスステップを削除してから MDT 統合を解除</strong>する（順序を誤るとタスクシーケンスが破損する）</td></tr>
+</tbody>
+</table>
+
+<footer>
+<p>Microsoft Configuration Manager 技術仕様書・パラメータシート一式（v1.0）／作成日 2026-09-19。<br>
+記述はすべて Microsoft Learn 公式ドキュメント（英語版・参照日 2026-09-19）に基づく。値は製品更新により変わりうるため、別冊 出典一覧表の URL で最新の記載を確認すること。</p>
+</footer>
+
+</div>
+</body>
+</html>
